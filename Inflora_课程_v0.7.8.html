@@ -524,49 +524,75 @@
 
 
 <h2>第九课　越高阶越强大：命题、概念与"性质的性质"</h2>
-<div class="goal"><b>本课目标：</b>理解"把句子打包成东西"（ko）、概念（na），以及为什么 Inflora 能"谈论性质本身"（高阶），还能一次量尽宇宙（fe）。</div>
+<div class="goal"><b>本课目标：</b>把"高阶"这件听着玄的事落地：认清 <b>ko / na / lu / fe</b> 四件工具各干什么，学会算一句话的"阶"，并能读懂解析器吐出的逻辑式——谁是被量的变量、量词在扫哪一层。</div>
 
-<div class="kcard logic"><span class="tag">逻辑入门</span><h4>一阶 vs 高阶</h4>
-<p>一阶逻辑只对"个体"（猫、鱼）说"所有/存在"。<b>高阶</b>逻辑还能对"性质""关系""命题"本身量化：比如"<b>所有性质</b> P，猫都有 P"。Inflora 能一路往上：对个体、对性质、对"性质的性质"……没有上限，这叫<b>无穷阶</b>。</p>
-</div>
+<div class="kcard logic"><span class="tag">逻辑入门</span><h4>一阶 vs 高阶：差别只在"量词的射程"</h4>
+<p><b>一阶</b>逻辑的"所有／存在"只扫过<b>个体</b>（猫、鱼）。<b>更高阶</b>就是让同一副"所有／存在"去扫<b>更高层的东西</b>——性质、关系、命题，再往上扫"性质的性质"……没有天花板，这叫<b>无穷阶（ω 阶）</b>。要点：<b>不是新造词、也不是更难的句式</b>，只是把量词的射程抬高。</p>
+<p class="sv">对比着看：<span class="ifx">kom le kat le pis</span>（谈猫和鱼，全在个体层）↔ <span class="ifx">ma ta lu le kat ta</span>（"所有<b>性质</b> P，猫都有 P"，量词扫的是性质，不是猫）。</p></div>
 
-<div class="kcard gram"><span class="tag">语法</span><h4>打包与量化</h4>
+<div class="kcard gram"><span class="tag">语法</span><h4>四件工具：ko · na · lu · fe</h4>
 <ul>
-<li><span class="ifx">ko F</span>：把句子 F "打包"成命题对象（p）。</li>
-<li><span class="ifx">na T</span>：把<b>任意一项</b> T 变"概念"（内涵，c）。最常用 <span class="ifx">na R</span>（R 这个概念）；也能接任意项：<span class="ifx">na ko F</span>（命题这个概念＝"思想"）、<span class="ifx">na si ta kom ta</span>（某个集合的概念）、<span class="ifx">na le kat</span>（那只猫的个体概念）。<b>阶升一级</b>，逐层 <span class="ifx">na na …</span> 都合法。</li>
-<li><b>变量当性质</b>：<span class="ifx">lu le kat ta</span> 表示"<b>性质</b> ta 用在猫身上"——让 ta 变成"猫的一个性质"。对 ta 量化，就是"所有/存在性质"。</li>
-<li><span class="ifx">fe</span>：把量词的范围顶到"整个宇宙"（任意阶）。<span class="ifx">ma fe ta …</span> = "对宇宙里一切 x，……"。</li>
+<li><span class="ifx">ko F</span> —— <b>打包</b>：把一句话 F 变成一个"命题对象"（p），好拿它去"知道、说、相信"。例 <span class="ifx">sif le mik ko kom le kat le pis</span>＝我知道"猫吃鱼"这件事。</li>
+<li><span class="ifx">na T</span> —— <b>概念化</b>：把任一项 T 变成"内涵／概念"（c），<b>阶升一级</b>。<span class="ifx">na R</span>＝"R 这个概念"（c(e)）；也能接任意项：<span class="ifx">na ko F</span>（命题这个概念＝思想）、<span class="ifx">na le kat</span>（那只猫的个体概念）；<span class="ifx">na na pif</span>＝"火这个概念的概念"（c(c(e))，再升一级）。</li>
+<li><span class="ifx">lu T V</span> —— <b>施用</b>：把"性质 V"套到项 T 上，即 V(T)。<b>这是升阶的发动机</b>：正因为你把 ta 当"性质"用（<span class="ifx">lu le kat ta</span>＝"ta 这条性质适用于猫"），ta 才被定成性质（e→p）；不这么用它，它就默认是个体。</li>
+<li><span class="ifx">fe</span> —— <b>换射程</b>：把量词的射程顶到<b>整个累积宇宙 U</b>（任何阶的东西都算）。<span class="ifx">ma fe ta …</span>＝"对宇宙里一切 x（不管几阶），……"。</li>
+</ul></div>
+
+<div class="kcard gram"><span class="tag">语法</span><h4>阶的阶梯：同一件事，一级一级往上爬</h4>
+<ul class="small">
+<li><b>0 阶（个体）</b>：<code>le kat</code> 那只猫（e）；<code>ku le mik le tik</code> 有序对（e×e）。</li>
+<li><b>1 阶（性质／集合／概念）</b>：<code>si pop</code> 人类集合（e→p）；<code>na pif</code> "火"这个概念（c(e)）。</li>
+<li><b>2 阶（性质的性质／概念的概念）</b>：<code>na na pif</code>（c(c(e))）；量化"猫的性质"时那个 ta 就住在 1 阶，量它 → 二阶。</li>
+<li><b>ω／全宇宙</b>：<code>fe</code> 让量词横跨所有阶。</li>
 </ul>
-</div>
+<p class="sv">口诀：<b>阶 = 一个东西"能装多高"</b>；<code>na</code> 每加一层 +1 阶，<code>lu</code> 把性质往个体上套、于是把变量的阶"顶上去"。</p></div>
 
 <div class="ex">
-<div><span class="k">sif le mik ko kom le kat le pis</span>　<span class="t">"猫吃鱼"这件事（命题对象）。</span></div>
+<div><span class="k">kom le kat le pis</span>　<span class="t">猫吃鱼：全是 0 阶个体。</span></div>
+<div class="g">∃!x(kat(x)) ∧ ∃!y(pis(y)) ∧ kom(ι⟨kat⟩, ι⟨pis⟩)</div>
 <div><span class="k">ma ta lu le kat ta</span>　<span class="t">猫的一切性质都成立（∀性质 P，P(猫)）。</span></div>
-<div><span class="k">ma ta pi lu le mik ta lu le tik ta</span>　<span class="t">人和你拥有完全相同的性质 ⇒ 相等（莱布尼茨）。</span></div>
-<div><span class="k">ma fe ta la ta ta</span>　<span class="t">宇宙里一切东西都等于自己（fe 顶到全域 U）。</span></div>
+<div class="g">∃!y(kat(y)) ∧ ∀x((ι⟨kat⟩ ∈ x))　— x 是"性质"，读作 P(猫)</div>
+<div><span class="k">me ta lu le kat ta</span>　<span class="t">猫至少具备某个性质（∃性质 P，P(猫)）。</span></div>
+<div><span class="k">ma ta po ta no ta</span>　<span class="t">对一切命题：p 或非 p（命题量化，第三层公民）。</span></div>
+<div class="g">∀x((x ∨ ¬(x)))　— x 是"命题"，不是个体</div>
+<div><span class="k">ma fe ta la ta ta</span>　<span class="t">宇宙里一切东西都等于自己（射程 = 全宇宙 U）。</span></div>
+<div class="g">∀x:U((x = x))</div>
+<div><span class="k">sif le mik na pif</span>　<span class="t">我知道"火"这个概念（na 给的是内涵 c(e)）。</span></div>
 </div>
 
-<div class="dlg a-miko"><div class="av">米</div><div class="bub"><span class="who">米可</span>所以 <span class="ifx">lu le kat ta</span> 里那个 <span class="ifx">ta</span>，居然是个"性质"？可它长得跟普通变量一样啊！</div></div>
-<div class="dlg a-ke"><div class="av">柯</div><div class="bub"><span class="who">柯老师</span>正是 Inflora 的精髓：<b>变量本身不标类型，靠"你怎么用它"来定</b>。它被当集合用于论元（<span class="ifx">lu le kat ta</span>），它就是"性质"；它只是被喂给别人，它就是"个体"。默认情况下当个体处理——所以老句子意思一点不变。</div></div>
+<div class="dlg a-miko"><div class="av">米</div><div class="bub"><span class="who">米可</span>可 <span class="ifx">lu le kat ta</span> 里那个 <span class="ifx">ta</span>，长得跟普通变量一模一样，凭什么说它是"性质"？</div></div>
+<div class="dlg a-ke"><div class="av">柯</div><div class="bub"><span class="who">柯老师</span>就看你怎么用它：你把它<b>当性质去套在猫身上</b>（<span class="ifx">lu le kat ta</span>），它就被定成性质（e→p）；你若只把它当个东西喂给别人（<span class="ifx">kom le kat ta</span>），它就是个体。变量本身不贴类型标签——<b>用法即类型</b>。</div></div>
+<div class="dlg a-ayan"><div class="av">岩</div><div class="bub"><span class="who">阿岩</span>那我不想它变性质呢？</div></div>
+<div class="dlg a-ke"><div class="av">柯</div><div class="bub"><span class="who">柯老师</span>那就<b>别用 lu 去施用它</b>，让它只作普通论元——它自然退回个体。老句子一个意思都不会变。</div></div>
 
-<div class="kcard logic"><span class="tag">逻辑入门</span><h4>为什么这样很强大</h4>
-<p>因为"命题""性质"都成了一等公民，能用变量直接<b>量化性质/关系</b>——例如把"人和你性质全同，则相等"（莱布尼茨同一）写成 <span class="ifx">ma ta pi lu le mik ta lu le tik ta</span>（对一切性质 ta，人和你有它当且仅当你也有）。普通一阶语言对"性质"本身没法这样量化。至于 <span class="ifx">nes</span>／<span class="ifx">pos</span> 这类<b>算子模态</b>，它只是记号性算子（见第十一、十八课），要严格谈论"□p 与 p"得把可能世界摆成个体（<span class="ifx">ma ti pe akc te ti …</span>）——别把它当成"对命题逐条量化"的现成公理。</p>
-</div>
+<div class="kcard logic"><span class="tag">逻辑入门</span><h4>读逻辑式小抄（看懂解析器在说什么）</h4>
+<ul class="small">
+<li><code>ι⟨kat⟩</code>＝"那只猫"这个个体；前面的 <code>∃!y(kat(y)) ∧</code> 是 <code>le</code> 自带的"存在且唯一"预设（顶层合取，否定下也保留）。</li>
+<li><code>ι⟨kat⟩ ∈ x</code>＝"猫 ∈ x"；而 x 被 <code>lu … ta</code> 逼成"性质"，所以这就是 P(猫)。</li>
+<li><code>∀x( … )</code> 里的 x 是几阶，看它被怎么用：被 <code>∈</code> 当集合 → 性质／集合；当命题连词 → 命题。</li>
+<li><code>∀x:U( … )</code>＝x 取自全宇宙 U（任何阶）。</li>
+<li><code>c⟨pif⟩</code>＝"火"这个概念（内涵）；它和集合 <code>{x | pif(x)}</code> 是两层，别混。</li>
+</ul></div>
+
+<div class="kcard logic"><span class="tag">逻辑入门</span><h4>别踩这几个坑</h4>
+<ul class="small">
+<li><b>高阶 ≠ 生僻词</b>：句式不变，变的是量词射程。别把它想成另一门语法。</li>
+<li><b><code>si</code> 与 <code>na</code> 一字之差、两层</b>：<code>si pop</code> 是集合（e→p，可"属于"）；<code>na pop</code> 是概念（c(e)，内涵，不能"属于"）。详见第二十一课。</li>
+<li><b><code>fe</code> 不是新量词</b>：它只是把已有量词的射程换大（到 U）。</li>
+<li><b>∀P∃Q 要老实</b>：<span class="ifx">ma ta me te pa lu le kat ta lu ta te</span> 的真正意思是 <b>∀P∃Q( P(猫) ∧ Q(P) )</b>——"每个性质 P，猫都有它；且总有个 P 的性质 Q"，<b>不只是</b> Q(P)。别把前半句 P(猫) 漏掉。</li>
+</ul></div>
 
 <div class="kcard gram"><span class="tag">语法</span><h4>用 vs 提：ko、结构化引述与纯文本引述</h4>
-<p>前面 <span class="ifx">ko F</span> 是把<b>内容</b>打包成命题（"他说<b>我吃了</b>"＝间接转述）。要逐字引用<b>原文/词形本身</b>，用引用词 <span class="ifx">pu</span> 包起来：<span class="ifx">pu F+ fu；fu 只关闭最近一个 pu；位于输入末尾的 pu 可省略其 fu</span> 或 <span class="ifx">yu D 原文 D</span>，它产出"那段文本"本身（一个项）。</p>
+<p><span class="ifx">ko F</span> 提的是<b>命题内容</b>（"他说<b>我吃了</b>"＝间接转述）；要逐字引用<b>原文／词形本身</b>，用引述词：<span class="ifx">pu F+ fu</span>（fu 关最近一个 pu，末尾 pu 可省 fu）或 <span class="ifx">yu D 原文 D</span>，产出"那段文本"本身（一个项）。</p>
 <ul><li><span class="ifx">dik le hil ko kom le mik</span> 他说我吃了（提命题）。</li>
-<li><span class="ifx">dik le hil pu kom le mik fu</span> 他说出结构化引述“kom le mik”。</li>
-<li><span class="ifx">vok yu pu kat pu</span> 引述纯文本“kat”。</li></ul>
+<li><span class="ifx">dik le hil pu kom le mik fu</span> 他说出结构化引述 "kom le mik"。</li>
+<li><span class="ifx">vok yu pu kat pu</span> 引述纯文本 "kat"。</li></ul>
 <p><b>规矩：</b>引文里不能再出现裸 <span class="ifx">pu</span>（否则分不清开合）。</p></div>
+
 <details class="prac"><summary>▸ 小练习 9</summary>
-<p>用 <span class="ifx">ma ta</span>（对一切性质 ta）说"每个性质，鱼都有"。（提示：用 <span class="ifx">lu …</span> 把 ta 施于那条鱼。）</p>
-<p class="sv">答案：<span class="ifx">ma ta lu le pis ta</span>。</p>
-</details>
-
+<p>把"鱼有某个性质"写成高阶句，并说出量词扫的是哪一层。（提示：用 <span class="ifx">me ta</span>＝存在某性质 ta，再用 <span class="ifx">lu …</span> 套到鱼上。）</p>
+<p class="sv">答案：<span class="ifx">me ta lu le pis ta</span>——"存在某性质 ta，ta 适用于那条鱼"。量词扫的是<b>性质层</b>（ta:e→p），所以是<b>二阶</b>；整句仍是一个命题（0 阶）。</p></details>
 <hr class="hr">
-
-
 
 <h2>第十课　把话说得漂亮：语气、复数与"话外之意"</h2>
 <div class="goal"><b>本课目标：</b>用语气标记（<span class="ifx">ha ho ya ye …</span>）表达祈使/疑问/话题/焦点，用 <span class="ifx">du da</span> 做跨句指代，用 <span class="ifx">de sa</span> 处理"复数"。</div>
@@ -881,43 +907,70 @@
 <hr class="hr">
 
 <h2>第二十一课　类型与阶：为什么它"单解析、单主类型"</h2>
-<div class="goal"><b>本课目标：</b>把前面零散见过的"类型 / 阶"收成体系——认识六种类型、阶怎么算、"集合 ≠ 概念"的跨层铁律，以及为什么每句只有一个结构、一个主类型，还能一路升到无穷阶。</div>
+<div class="goal"><b>本课目标：</b>把前面零散的"类型／阶"收成体系——六种类型、阶怎么一步步算、"集合 ≠ 概念"的跨层铁律，以及"一句只有一种结构、一个主类型"到底靠什么保证。</div>
 
 <div class="dlg a-ayan"><div class="av">岩</div><div class="bub"><span class="who">阿岩</span>我发现有些东西能"属于"，有些不能；有些能"知道"，有些不行。这是不是背后有一套"类型"？</div></div>
-<div class="dlg a-ke"><div class="av">柯</div><div class="bub"><span class="who">柯老师</span>对，这就是 Inflora 的骨架。你一直在用，只是没点名。今天把它点清楚。</div></div>
+<div class="dlg a-ke"><div class="av">柯</div><div class="bub"><span class="who">柯老师</span>对，这就是 Inflora 的骨架。你一直在用，只是没点名。今天把它点清楚——而且你会看到，它怎么替你把错误挡在门外。</div></div>
 
-<div class="kcard logic"><span class="tag">逻辑入门</span><h4>六种类型</h4>
-<p><b>个体 e</b>（猫、鱼、事件）· <b>命题 p</b>（真/假）· <b>概念 c(τ)</b>（内涵）· <b>函数 τ→ρ</b>（谓词/关系）· <b>有序对 τ×ρ</b> · <b>累积宇宙 U</b>。其中 <b>集合 = 性质 = 关系 = τ→p</b>（谓词就是集合）；<b>概念 c(τ)</b> 单独一层，内涵≠外延。</p>
-</div>
+<div class="kcard logic"><span class="tag">逻辑入门</span><h4>六种类型（一句话 + 一个例子）</h4>
+<ul class="small">
+<li><b>个体 <code>e</code></b>：猫、鱼、事件。<code>le kat</code>。</li>
+<li><b>命题 <code>p</code></b>：可真可假的东西。<code>ko kom le kat le pis</code>。</li>
+<li><b>概念 <code>c(τ)</code></b>：内涵（"…这个概念"）。<code>na pif</code>＝"火"。</li>
+<li><b>函数／谓词 <code>τ→ρ</code></b>：把东西映到东西；谓词就是"集合"。<code>si pop</code>（e→p）。</li>
+<li><b>有序对 <code>τ×ρ</code></b>：<code>ku le mik le tik</code>。</li>
+<li><b>累积宇宙 <code>U</code></b>：所有有限阶之并，无穷阶。</li>
+</ul>
+<p class="sv"><b>关键等式：集合 = 性质 = 关系 = <code>τ→p</code></b>（谓词即集合）；<b>概念 <code>c(τ)</code> 是另一层</b>（内涵 ≠ 外延）。这一条吞下去，后面全顺。</p></div>
 
-<div class="kcard gram"><span class="tag">语法</span><h4>阶（order）怎么算</h4>
-<p><code>ord(e)=0</code>、<code>ord(p)=0</code>；<code>ord(c(τ))=ord(τ)+1</code>；<code>ord(τ→ρ)=max(ord τ+1, ord ρ)</code>；<code>ord(U)=ω</code>。<br>
-所以 <code>e</code>、<code>p</code> 是 0 阶；<code>e→p</code>（集合/性质）1 阶；<code>(e→p)→p</code> 2 阶……<b>没有最大阶</b>——这就是"<b>无穷阶 / ω 阶</b>"。</p>
-</div>
+<div class="kcard gram"><span class="tag">语法</span><h4>阶计算器：套四条公式</h4>
+<ul class="small">
+<li><code>ord(e)=0</code>、<code>ord(p)=0</code>：个体和命题都是 0 阶。</li>
+<li><code>ord(c(τ))=ord(τ)+1</code>：概念永远比它包着的东西高 1 阶。</li>
+<li><code>ord(τ→ρ)=max(ord(τ)+1, ord(ρ))</code>：先看输入抬 1，再看输出。</li>
+<li><code>ord(U)=ω</code>：宇宙无穷阶。</li>
+</ul>
+<p>逐条算给你看（term → 类型 → 阶）：</p>
+<ul class="small">
+<li><code>le kat</code> → e → <b>0 阶</b></li>
+<li><code>ku le mik le tik</code> → e×e → max(0,0)=<b>0 阶</b></li>
+<li><code>si pop</code> → e→p → max(0+1, 0)=<b>1 阶</b></li>
+<li><code>na pif</code> → c(e) → 0+1=<b>1 阶</b></li>
+<li><code>na na pif</code> → c(c(e)) → <b>2 阶</b>（概念的概念）</li>
+<li><code>(e→p)→p</code> → "性质的性质" → max(1+1, 0)=<b>2 阶</b></li>
+</ul>
+<p class="sv">所以 <code>e</code>、<code>p</code> 是 0 阶；<code>e→p</code> 1 阶；<code>(e→p)→p</code> 2 阶……<b>没有最大阶</b>，这就是"<b>无穷阶／ω 阶</b>"。口诀同上一课：<b>阶＝一个东西能装多高</b>。</p></div>
+
+<div class="kcard gram"><span class="tag">语法</span><h4>单解析 / 单主类型：合一（MGU）怎么走</h4>
+<p>变量不贴类型，靠"施用"生成约束，再一口气解方程：</p>
+<ul class="small">
+<li><b>读到 <code>lu T V</code></b>：约束 <code>T:τ</code>、<code>V:τ→p</code>（V 是作用在 τ 上的性质）。</li>
+<li><b>读到 <code>R T*</code></b>：实词结果固定为 <code>p</code>，各 T 各领一个新鲜类型变量。</li>
+<li><b>解最一般合一（MGU）</b>：把等式并起来求唯一主解；<b>解不出来 → 静态类型错</b>（不回溯）；<b>剩下没约束的 → 默认个体 e</b>。</li>
+</ul>
+<p><b>走一遍</b> <span class="ifx">lu le kat ta</span>：<code>le kat : e</code>，于是 <code>ta : e→p</code>——所以 ta 是"猫的性质"。<br>
+<b>再走一遍</b> <span class="ifx">ma ta lu le mik ta lu le tik ta</span>：ta 同时施于 mik、tik（都 e），约束一致 → <code>ta : e→p</code>，全句 <code>p</code>。<b>若两处逼它成不相容类型，就直接报类型错</b>——这就是"唯一主类型"的意思：同一句不允许有两种互相矛盾的读法。</p></div>
 
 <div class="ex">
-<div><span class="k">kom le kat le pis</span>　<span class="t">猫吃鱼：三项都当个体 e，0 阶。</span></div>
-<div><span class="k">sif le mik na pif</span>　<span class="t">我知道"火"：na pif 是概念 c(e)，1 阶。</span></div>
-<div><span class="k">sif le mik ko kom le kat le pis</span>　<span class="t">我知道"猫吃鱼"：ko F 把命题 p 打包成对象。</span></div>
-<div><span class="k">no la ku le mik le tik ku le tik le mik</span>　<span class="t">有序对 e×e：⟨我,你⟩≠⟨你,我⟩。</span></div>
-</div>
-
-<div class="kcard gram"><span class="tag">语法</span><h4>跨层铁律 + 单解析 / 单主类型</h4>
-<p><b>集合</b>能"属于"（lu）：<code>lu le mik si pop</code> ✓。<b>概念</b>不能属于：<code>lu le mik na pop</code> ✗——语法能解析，但类型层判错（概念不是 <code>τ→p</code>）。<br>
-<b>单解析 / 单主类型</b>：变量不标类型，靠"施用"定阶（<code>lu le kat ta</code> → ta 是性质）；没约束就默认个体；<b>合一（MGU）</b>保证一句只有<b>一个结构、一个主类型</b>。所以老句子意思一点不变。</p>
-</div>
-
-<div class="ex">
-<div><span class="k">lu le mik si pop</span>　<span class="t">✓ 我∈人类（si pop 是集合 τ→p）。</span></div>
-<div><span class="k">lu le mik na pop</span>　<span class="t">✗ 类型错：na pop 是概念 c，不是集合（能读，但不合类型）。</span></div>
+<div><span class="k">lu le mik si pop</span>　<span class="t">✓ 我 ∈ 人类（si pop 是集合 e→p，能"属于"）。</span></div>
+<div class="g">∃!y(mik(y)) ∧ (ι⟨mik⟩ ∈ {x | pop(x)})</div>
+<div><span class="k">lu le mik na pop</span>　<span class="t">✗ 类型错：na pop 是概念 c(e)，不是集合（能读，但不合类型）。</span></div>
+<div><span class="k">sif le mik na pif</span>　<span class="t">✓ 概念可以当"知道"的宾语（内涵动词收 c(e)，不是对象）。</span></div>
 </div>
 
 <div class="dlg a-miko"><div class="av">米</div><div class="bub"><span class="who">米可</span>可 <code>lu le mik na pop</code> 机器都能读出来，凭什么叫它错？</div></div>
-<div class="dlg a-ke"><div class="av">柯</div><div class="bub"><span class="who">柯老师</span>因为"能不能读（语法）"和"合不合类型"是两回事。解析器只管结构；类型检查是另一层。Inflora 把这两件事<b>老实分开</b>：能读，不代表类型对——这比"糊里糊涂算成假"诚实得多。</div></div>
+<div class="dlg a-ke"><div class="av">柯</div><div class="bub"><span class="who">柯老师</span>因为"能不能读（结构／语法）"和"合不合类型"是两回事。解析器先把结构读出来，再做类型检查；它报的是<b>类型错</b>（"concept 与 set 不相容"），不是"看不懂"。Inflora 把这两层<b>老实分开</b>：能读，不代表类型对——比"糊里糊涂算成假"诚实得多。</div></div>
 
-<details class="prac"><summary>▸ 小练习 21</summary><p>写出"我属于人类"，并说明为什么不能用 na（提示：人类是集合还是概念？）。</p><p class="sv">答案：<span class="ifx">lu le mik si pop</span>。人类要作<b>集合</b>（<span class="ifx">si pop</span>，τ→p）；<span class="ifx">na pop</span> 是概念（内涵，c），属另一层，lu 不接受——跨层会报类型错。</p></details>
+<div class="kcard logic"><span class="tag">逻辑入门</span><h4>跨层铁律 + 三个常见坑</h4>
+<ul class="small">
+<li><b>集合能"属于"（<code>lu</code>），概念不能</b>：<code>si pop</code> vs <code>na pop</code> 一字之差、两层。跨层会报类型错，而不是悄悄变假。</li>
+<li><b><code>na</code> 每加一层 +1 阶</b>：<code>na pif</code> 是 c(e)（1 阶）、<code>na na pif</code> 是 c(c(e))（2 阶）。阶不是"难度"，是"能装多高"。</li>
+<li><b>自指被挡</b>：<code>lu ta ta</code>（x∈x）会触发"自施用要求无限递归类型"报错——<b>罗素悖论进不来</b>。这正是类型系统的价值：坏句子在类型层就被拦下。</li>
+<li class="sv">概念不是没用：<code>sif</code>／<code>put</code> 这类内涵动词正需要概念（<span class="ifx">sif le mik na pif</span>＝知道火这个概念）。</li>
+</ul></div>
+
+<details class="prac"><summary>▸ 小练习 21</summary><p>写"我属于人类"，并说明为什么这里不能用 <span class="ifx">na</span>。（提示：人类是集合还是概念？）</p><p class="sv">答案：<span class="ifx">lu le mik si pop</span>。人类要作<b>集合</b>（<span class="ifx">si pop</span>，e→p）；<span class="ifx">na pop</span> 是概念（内涵 c(e)），属另一层，<code>lu</code> 不接受——跨层会报类型错。</p></details>
 <hr class="hr">
-
 
 <h2>第二十二课　寒暄与语气：交际词与感叹词</h2>
 <div class="goal"><b>本课目标：</b>学会打招呼、道谢、道歉这类"没有内容、只完成交际动作"的词，以及 ah / mh / 笑 这样的语气词；理解它们"无真值、只作整句话语"。</div>

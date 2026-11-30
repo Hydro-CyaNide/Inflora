@@ -494,45 +494,74 @@ Truth itself: <span class="ifx">fi</span> (true ⊤), <span class="ifx">fa</span
 <hr class="hr">
 
 <h2>Lesson 9 · Higher is mightier: propositions, concepts, and "properties of properties"</h2>
-<div class="goal"><b>Goal:</b> understand "packing a sentence into a thing" (ko), concepts (na), and why Inflora can "talk about properties themselves" (higher order), and can quantify over the whole universe at once (fe).</div>
+<div class="goal"><b>Goal:</b> make the airy word "higher order" concrete — what each of <b>ko / na / lu / fe</b> does, how to compute a sentence's <b>order</b>, and how to read the logical form the parser spits out (who is a variable, and which layer the quantifier sweeps over).</div>
 
-<div class="kcard logic"><span class="tag">Logic primer</span><h4>First order vs higher order</h4>
-<p>First-order logic only says "all/exists" over <b>individuals</b> (cats, fish). <b>Higher-order</b> logic can also quantify over "properties", "relations", "propositions" themselves: e.g. "<b>all properties</b> P, the cat has P". Inflora can go up and up: over individuals, over properties, over "properties of properties"… with no ceiling — this is <b>unbounded order</b>.</p>
-</div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>First order vs higher order: only the quantifier's reach differs</h4>
+<p>In <b>first-order</b> logic "all / exists" sweeps only over <b>individuals</b> (cats, fish). <b>Higher order</b> just lets the same "all / exists" sweep over <b>higher-layer things</b> — properties, relations, propositions, then "properties of properties"… with no ceiling. That is <b>unbounded order (ω order)</b>. The point: <b>no new words, no harder sentence shape</b> — you only widen the reach of the quantifier.</p>
+<p class="sv">Compare: <span class="ifx">kom le kat le pis</span> (talking about cats and fish, all at the individual layer) ↔ <span class="ifx">ma ta lu le kat ta</span> ("for every <b>property</b> P, the cat has P" — the quantifier sweeps over properties, not cats).</p></div>
 
-<div class="kcard gram"><span class="tag">Grammar</span><h4>Packing and quantification</h4>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Four tools: ko · na · lu · fe</h4>
 <ul>
-<li><span class="ifx">ko F</span>: "pack" sentence F into a proposition object (p).</li>
-<li><span class="ifx">na T</span>: turn <b>any term</b> T into a "concept" (intension, c). Most common <span class="ifx">na R</span> (the concept R); also any term: <span class="ifx">na ko F</span> (the concept of a proposition = "thought"), <span class="ifx">na si ta kom ta</span> (the concept of a set), <span class="ifx">na le kat</span> (the individual concept of that cat). <b>Order rises one</b>; <span class="ifx">na na …</span> is legal layer by layer.</li>
-<li><b>A variable as a property</b>: <span class="ifx">lu le kat ta</span> says "<b>property</b> ta applies to the cat" — making ta "a property of the cat". Quantifying over ta is "all/some properties".</li>
-<li><span class="ifx">fe</span>: push a quantifier's range up to "the whole universe" (any order). <span class="ifx">ma fe ta …</span> = "for everything x in the universe, …".</li>
+<li><span class="ifx">ko F</span> — <b>pack</b>: turn a sentence F into a "proposition object" (p), so you can know/say/believe it. E.g. <span class="ifx">sif le mik ko kom le kat le pis</span> = I know the fact "the cat eats fish".</li>
+<li><span class="ifx">na T</span> — <b>conceptualize</b>: turn any term T into a "concept / intension" (c), <b>rising one order</b>. <span class="ifx">na R</span> = "the concept R" (c(e)); also any term: <span class="ifx">na ko F</span> (the concept of a proposition = a thought), <span class="ifx">na le kat</span> (that cat's individual concept); <span class="ifx">na na pif</span> = "the concept of the concept of fire" (c(c(e)), one order higher).</li>
+<li><span class="ifx">lu T V</span> — <b>apply</b>: put "property V" onto term T, i.e. V(T). <b>This is the order engine</b>: precisely because you use ta as a <b>property</b> (applied to the cat in <span class="ifx">lu le kat ta</span> = "ta holds of the cat"), ta is fixed as a property (e→p); use it otherwise and it defaults to an individual.</li>
+<li><span class="ifx">fe</span> — <b>widen the reach</b>: push a quantifier's range to the <b>whole cumulative universe U</b> (objects of any order). <span class="ifx">ma fe ta …</span> = "for everything x in the universe (whatever its order), …".</li>
+</ul></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>The order ladder: the same thing, climbing one rung at a time</h4>
+<ul class="small">
+<li><b>Order 0 (individual)</b>: <code>le kat</code> that cat (e); <code>ku le mik le tik</code> an ordered pair (e×e).</li>
+<li><b>Order 1 (property / set / concept)</b>: <code>si pop</code> the set humanity (e→p); <code>na pif</code> the concept "fire" (c(e)).</li>
+<li><b>Order 2 (property of properties / concept of concepts)</b>: <code>na na pif</code> (c(c(e))); the ta that quantifies "properties of the cat" lives at order 1 — quantifying it gives order 2.</li>
+<li><b>ω / whole universe</b>: <code>fe</code> lets a quantifier span all orders.</li>
 </ul>
-</div>
+<p class="sv">Mnemonic: <b>order = how high a thing can hold</b>; <code>na</code> adds +1 per layer, <code>lu</code> applies a property to an individual and thereby pushes the variable's order up.</p></div>
 
 <div class="ex">
-<div><span class="k">sif le mik ko kom le kat le pis</span>　<span class="t">the fact "the cat eats fish" (a proposition object).</span></div>
+<div><span class="k">kom le kat le pis</span>　<span class="t">the cat eats fish: all order-0 individuals.</span></div>
+<div class="g">∃!x(kat(x)) ∧ ∃!y(pis(y)) ∧ kom(ι⟨kat⟩, ι⟨pis⟩)</div>
 <div><span class="k">ma ta lu le kat ta</span>　<span class="t">every property of the cat holds (∀ property P, P(cat)).</span></div>
-<div><span class="k">ma ta pi lu le mik ta lu le tik ta</span>　<span class="t">you and I have exactly the same properties ⇒ equal (Leibniz).</span></div>
-<div><span class="k">ma fe ta la ta ta</span>　<span class="t">everything in the universe is equal to itself (fe spans the whole domain U).</span></div>
+<div class="g">∃!y(kat(y)) ∧ ∀x((ι⟨kat⟩ ∈ x))　— x is a "property"; read as P(cat)</div>
+<div><span class="k">me ta lu le kat ta</span>　<span class="t">the cat has at least some property (∃ property P, P(cat)).</span></div>
+<div><span class="k">ma ta po ta no ta</span>　<span class="t">for every proposition: p or not p (propositional quantification, third-class citizens).</span></div>
+<div class="g">∀x((x ∨ ¬(x)))　— x is a "proposition", not an individual</div>
+<div><span class="k">ma fe ta la ta ta</span>　<span class="t">everything in the universe equals itself (reach = the whole universe U).</span></div>
+<div class="g">∀x:U((x = x))</div>
+<div><span class="k">sif le mik na pif</span>　<span class="t">I know the concept "fire" (na yields an intension c(e)).</span></div>
 </div>
 
-<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>So that <span class="ifx">ta</span> in <span class="ifx">lu le kat ta</span> is actually a "property"? But it looks just like an ordinary variable!</div></div>
-<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>That's Inflora's essence: <b>a variable carries no type; how you use it decides</b>. Used as a set over an argument (<span class="ifx">lu le kat ta</span>), it is a "property"; merely fed to something, it is an "individual". By default it's treated as an individual — so old sentences keep their meaning.</div></div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>But that <span class="ifx">ta</span> in <span class="ifx">lu le kat ta</span> looks exactly like an ordinary variable — why call it a "property"?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>It depends on how you use it: use it <b>as a property applied to the cat</b> (<span class="ifx">lu le kat ta</span>) and it is fixed as a property (e→p); merely feed it as a thing (<span class="ifx">kom le kat ta</span>) and it is an individual. A variable carries no type label — <b>usage is the type</b>.</div></div>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>And if I don't want it to become a property?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Then <b>don't apply it with lu</b>; let it be an ordinary argument — it falls back to an individual. Old sentences keep their meaning exactly.</div></div>
 
-<div class="kcard logic"><span class="tag">Logic primer</span><h4>Why this is powerful</h4>
-<p>Because "proposition" and "property" become first-class citizens, you can <b>quantify over properties/relations</b> with variables — e.g. write "if two things have all the same properties they are equal" (Leibniz identity) as <span class="ifx">ma ta pi lu le mik ta lu le tik ta</span> (for every property ta, I have it iff you do). An ordinary first-order language cannot quantify over "properties" like that. As for operator modality <span class="ifx">nes</span>/<span class="ifx">pos</span>, it is only a notational operator (Lessons 11, 18); to talk strictly about "□p vs p" you must make possible worlds individuals (<span class="ifx">ma ti pe akc te ti …</span>) — don't treat it as a ready-made "quantify over propositions one by one" axiom.</p>
-</div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Cheat-sheet for reading logical forms</h4>
+<ul class="small">
+<li><code>ι⟨kat⟩</code> = "that cat" as an individual; the preceding <code>∃!y(kat(y)) ∧</code> is the "exists and is unique" presupposition that <code>le</code> carries (a top-level conjunct, surviving negation).</li>
+<li><code>ι⟨kat⟩ ∈ x</code> = "cat ∈ x"; since <code>lu … ta</code> forces x to be a <b>property</b>, this is P(cat).</li>
+<li>In <code>∀x( … )</code>, x's order is read from its use: used with <code>∈</code> as a set → property/set; used as a connective → proposition.</li>
+<li><code>∀x:U( … )</code> = x ranges over the whole universe U (any order).</li>
+<li><code>c⟨pif⟩</code> = the concept "fire" (intension); it and the set <code>{x | pif(x)}</code> are two layers — don't mix them.</li>
+</ul></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Pitfalls to avoid</h4>
+<ul class="small">
+<li><b>Higher order ≠ rare words</b>: the sentence shape is unchanged; only the quantifier's reach grows. Don't imagine it's a second grammar.</li>
+<li><b><code>si</code> vs <code>na</code> — one letter, two layers</b>: <code>si pop</code> is a set (e→p, can be "belonged to"); <code>na pop</code> is a concept (c(e), intension, cannot). See Lesson 21.</li>
+<li><b><code>fe</code> is not a new quantifier</b>: it just widens an existing quantifier's reach (to U).</li>
+<li><b>Be honest about ∀P∃Q</b>: <span class="ifx">ma ta me te pa lu le kat ta lu ta te</span> really means <b>∀P∃Q( P(cat) ∧ Q(P) )</b> — "for every property P, the cat has it, and there is always a property-of-P Q" — <b>not merely</b> Q(P). Don't drop the P(cat) half.</li>
+</ul></div>
 
 <div class="kcard gram"><span class="tag">Grammar</span><h4>Use vs mention: ko, structured quotation, plain-text quotation</h4>
-<p>Earlier, <span class="ifx">ko F</span> packs the <b>content</b> into a proposition ("he said <b>I ate</b>" = indirect report). To quote the <b>original wording/shape itself</b> verbatim, wrap it with the quotation word <span class="ifx">pu</span>: <span class="ifx">pu F+ fu; fu closes only the nearest pu; a pu at end of input may omit its fu</span> or <span class="ifx">yu D original D</span>, producing "that piece of text" itself (a term).</p>
+<p><span class="ifx">ko F</span> mentions the <b>propositional content</b> ("he said <b>I ate</b>" = indirect report); to quote the <b>original wording itself</b>, use the quotation words: <span class="ifx">pu F+ fu</span> (fu closes the nearest pu; a trailing pu may omit fu) or <span class="ifx">yu D original D</span>, yielding "that piece of text" (a term).</p>
 <ul><li><span class="ifx">dik le hil ko kom le mik</span> he said I ate (mentioning a proposition).</li>
 <li><span class="ifx">dik le hil pu kom le mik fu</span> he uttered the structured quotation "kom le mik".</li>
 <li><span class="ifx">vok yu pu kat pu</span> quote the plain text "kat".</li></ul>
 <p><b>Rule:</b> a bare <span class="ifx">pu</span> may not appear again inside a quotation (else open/close is ambiguous).</p></div>
+
 <details class="prac"><summary>▸ Exercise 9</summary>
-<p>Using <span class="ifx">ma ta</span> (for every property ta), say "every property, the fish has it". (Hint: use <span class="ifx">lu …</span> to apply ta to that fish.)</p>
-<p class="sv">Answer: <span class="ifx">ma ta lu le pis ta</span>.</p>
-</details>
+<p>Write "the fish has some property" as a higher-order sentence, and say which layer the quantifier sweeps over. (Hint: use <span class="ifx">me ta</span> = there is some property ta, then <span class="ifx">lu …</span> onto the fish.)</p>
+<p class="sv">Answer: <span class="ifx">me ta lu le pis ta</span> — "there is some property ta, and ta holds of that fish". The quantifier sweeps the <b>property layer</b> (ta:e→p), so it is <b>second order</b>; the whole sentence is still a proposition (order 0).</p></details>
 <hr class="hr">
 
 <h2>Lesson 10 · Speaking well: force, plurality, and "reading between the lines"</h2>
@@ -848,33 +877,69 @@ Arithmetic (open content words): <span class="ifx">vak</span> add, <span class="
 <hr class="hr">
 
 <h2>Lesson 21 · Types and orders: why it "single-parses, single principal type"</h2>
-<div class="goal"><b>Goal:</b> gather the scattered "types / orders" into a system — the six types, how order is computed, the cross-layer iron law "set ≠ concept", and why each sentence has one structure and one principal type, and can climb to unbounded order.</div>
+<div class="goal"><b>Goal:</b> gather the scattered "types / orders" into a system — the six types, how order is computed step by step, the cross-layer iron law "set ≠ concept", and what actually guarantees "one structure, one principal type per sentence".</div>
+
 <div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>I notice some things can "belong to", some can't; some can be "known", some can't. Is there a "type" system behind this?</div></div>
-<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Exactly — this is Inflora's skeleton. You've been using it all along, just unnamed. Today we name it.</div></div>
-<div class="kcard logic"><span class="tag">Logic primer</span><h4>Six types</h4>
-<p>Individual e (cat, fish, event) · proposition p (true/false) · concept c(τ) (intension) · function τ→ρ (predicate/relation) · ordered pair τ×ρ · cumulative universe U. Here set = property = relation = τ→p (a predicate is a set); concept c(τ) is a separate layer (intension ≠ extension).</p>
-</div>
-<div class="kcard gram"><span class="tag">Grammar</span><h4>How order is computed</h4>
-<p>ord(e)=0, ord(p)=0; ord(c(τ))=ord(τ)+1; ord(τ→ρ)=max(ord τ+1, ord ρ); ord(U)=ω.<br>
-So e, p are order 0; e→p (set/property) order 1; (e→p)→p order 2… no maximum — this is "unbounded order / ω order".</p>
-</div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Exactly — this is Inflora's skeleton. You've been using it all along, just unnamed. Today we name it — and you'll see how it blocks your errors at the door.</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Six types (one line + one example each)</h4>
+<ul class="small">
+<li><b>Individual <code>e</code></b>: cat, fish, event. <code>le kat</code>.</li>
+<li><b>Proposition <code>p</code></b>: something true or false. <code>ko kom le kat le pis</code>.</li>
+<li><b>Concept <code>c(τ)</code></b>: intension ("the concept of …"). <code>na pif</code> = "fire".</li>
+<li><b>Function / predicate <code>τ→ρ</code></b>: maps things to things; a predicate is a "set". <code>si pop</code> (e→p).</li>
+<li><b>Ordered pair <code>τ×ρ</code></b>: <code>ku le mik le tik</code>.</li>
+<li><b>Cumulative universe <code>U</code></b>: union of all finite orders, order ω.</li>
+</ul>
+<p class="sv"><b>Key equation: set = property = relation = <code>τ→p</code></b> (a predicate is a set); <b>concept <code>c(τ)</code> is a separate layer</b> (intension ≠ extension). Swallow this and the rest flows.</p></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Order calculator: apply four formulas</h4>
+<ul class="small">
+<li><code>ord(e)=0</code>, <code>ord(p)=0</code>: individuals and propositions are order 0.</li>
+<li><code>ord(c(τ))=ord(τ)+1</code>: a concept is always one order above what it wraps.</li>
+<li><code>ord(τ→ρ)=max(ord(τ)+1, ord(ρ))</code>: first bump the input by 1, then look at the output.</li>
+<li><code>ord(U)=ω</code>: the universe is order ω.</li>
+</ul>
+<p>Worked through (term → type → order):</p>
+<ul class="small">
+<li><code>le kat</code> → e → <b>order 0</b></li>
+<li><code>ku le mik le tik</code> → e×e → max(0,0)=<b>order 0</b></li>
+<li><code>si pop</code> → e→p → max(0+1, 0)=<b>order 1</b></li>
+<li><code>na pif</code> → c(e) → 0+1=<b>order 1</b></li>
+<li><code>na na pif</code> → c(c(e)) → <b>order 2</b> (concept of a concept)</li>
+<li><code>(e→p)→p</code> → "property of a property" → max(1+1, 0)=<b>order 2</b></li>
+</ul>
+<p class="sv">So <code>e</code>, <code>p</code> are order 0; <code>e→p</code> order 1; <code>(e→p)→p</code> order 2… <b>no maximum</b> — that is "<b>unbounded / ω order</b>". Same mnemonic as last lesson: <b>order = how high a thing can hold</b>.</p></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Single parse / single principal type: how unification (MGU) runs</h4>
+<p>Variables carry no type; "application" generates constraints, then you solve them all at once:</p>
+<ul class="small">
+<li><b>On <code>lu T V</code></b>: constrain <code>T:τ</code>, <code>V:τ→p</code> (V is a property over τ).</li>
+<li><b>On <code>R T*</code></b>: a content word's result is fixed to <code>p</code>; each T gets a fresh type variable.</li>
+<li><b>Solve the most general unifier (MGU)</b>: join the equalities into a unique principal solution; <b>no solution ⇒ static type error</b> (no backtracking); <b>leftover unconstrained → default individual e</b>.</li>
+</ul>
+<p><b>Walk one:</b> <span class="ifx">lu le kat ta</span> — <code>le kat : e</code>, so <code>ta : e→p</code>: ta is "a property of the cat".<br>
+<b>Walk another:</b> <span class="ifx">ma ta lu le mik ta lu le tik ta</span> — ta applies to both mik and tik (both e), constraints agree → <code>ta : e→p</code>, whole sentence <code>p</code>. <b>If two spots demanded incompatible types, it would be a type error</b> — that is what "one principal type" means: a sentence may not have two contradictory readings.</p></div>
+
 <div class="ex">
-<div><span class="k">kom le kat le pis</span>　<span class="t">the cat eats fish: three items as individuals e, order 0.</span></div>
-<div><span class="k">sif le mik na pif</span>　<span class="t">I know "fire": na pif is a concept c(e), order 1.</span></div>
-<div><span class="k">sif le mik ko kom le kat le pis</span>　<span class="t">I know "the cat eats fish": ko F packs the proposition p into an object.</span></div>
-<div><span class="k">no la ku le mik le tik ku le tik le mik</span>　<span class="t">ordered pair e×e: ⟨me,you⟩≠⟨you,me⟩.</span></div>
+<div><span class="k">lu le mik si pop</span>　<span class="t">✓ I ∈ humanity (si pop is the set e→p, can be "belonged to").</span></div>
+<div class="g">∃!y(mik(y)) ∧ (ι⟨mik⟩ ∈ {x | pop(x)})</div>
+<div><span class="k">lu le mik na pop</span>　<span class="t">✗ type error: na pop is a concept c(e), not a set (readable, but ill-typed).</span></div>
+<div><span class="k">sif le mik na pif</span>　<span class="t">✓ a concept can be the object of "know" (an intension verb takes c(e), not an object).</span></div>
 </div>
-<div class="kcard gram"><span class="tag">Grammar</span><h4>Cross-layer iron law + single parse / single principal type</h4>
-<p>A set can "belong to" (lu): lu le mik si pop ✓. A concept cannot: lu le mik na pop ✗ — syntactically parseable, but a type error (a concept is not τ→p).<br>
-Single parse / single principal type: variables carry no type; "application" fixes order (lu le kat ta → ta is a property); unconstrained defaults to individual; unification (MGU) guarantees one structure and one principal type per sentence. So old sentences' meanings don't change at all.</p>
-</div>
-<div class="ex">
-<div><span class="k">lu le mik si pop</span>　<span class="t">✓ I∈humanity (si pop is the set τ→p).</span></div>
-<div><span class="k">lu le mik na pop</span>　<span class="t">✗ type error: na pop is a concept c, not a set (readable, but ill-typed).</span></div>
-</div>
-<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>The machine can read lu le mik na pop, so why call it wrong?</div></div>
-<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Because "can it be read (grammar)" and "is it type-correct" are two different things. The parser handles only structure; type checking is another layer. Inflora honestly separates the two: being readable doesn't mean the type is right — far more honest than "muddling it into false".</div></div>
-<details class="prac"><summary>▸ Exercise 21</summary><p>Write "I belong to humanity", and explain why you can't use na (hint: is humanity a set or a concept?).</p><p class="sv">Answer: <span class="ifx">lu le mik si pop</span>. Humanity must be a set (si pop, τ→p); na pop is a concept (intension, c), another layer, which lu doesn't accept — a cross-layer type error.</p></details>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>But the machine can read <code>lu le mik na pop</code>, so why call it wrong?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Because "can it be read (structure / grammar)" and "is it type-correct" are two different things. The parser first reads the structure, then type-checks; it reports a <b>type error</b> ("concept vs set incompatible"), not "can't parse". Inflora honestly separates the two layers: being readable doesn't mean the type is right — far more honest than "muddling it into false".</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Cross-layer iron law + three pitfalls</h4>
+<ul class="small">
+<li><b>A set can "belong to" (<code>lu</code>), a concept cannot</b>: <code>si pop</code> vs <code>na pop</code>, one letter, two layers. Crossing layers is a type error, not a silent false.</li>
+<li><b><code>na</code> adds +1 order per layer</b>: <code>na pif</code> is c(e) (order 1), <code>na na pif</code> is c(c(e)) (order 2). Order isn't "difficulty"; it's "how high it can hold".</li>
+<li><b>Self-reference is blocked</b>: <code>lu ta ta</code> (x∈x) triggers "self-application requires an infinite recursive type" — <b>Russell's paradox cannot enter</b>. That is the value of the type system: bad sentences are stopped at the type layer.</li>
+<li class="sv">Concepts aren't useless: intension verbs like <code>sif</code> / <code>put</code> need concepts (<span class="ifx">sif le mik na pif</span> = know the concept of fire).</li>
+</ul></div>
+
+<details class="prac"><summary>▸ Exercise 21</summary><p>Write "I belong to humanity", and explain why you can't use <span class="ifx">na</span> here. (Hint: is humanity a set or a concept?)</p><p class="sv">Answer: <span class="ifx">lu le mik si pop</span>. Humanity must be a <b>set</b> (<span class="ifx">si pop</span>, e→p); <span class="ifx">na pop</span> is a concept (intension c(e)), another layer, which <code>lu</code> doesn't accept — a cross-layer type error.</p></details>
 <hr class="hr">
 
 <h2>Lesson 22 · Greetings and mood: phatic words and interjections</h2>

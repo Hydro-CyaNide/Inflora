@@ -149,7 +149,7 @@ ord(τ→ρ)=max(ord(τ)+1, ord(ρ))     ord(τ×ρ)=max(ord(τ),ord(ρ))</pre>
 <h3>3.4 高阶直观（阶由施用抬升）</h3>
 <pre>kom le kat le pis                猫吃鱼                              全 ord 0
 ma ta lu le kat ta               猫的一切性质   (∀P. P(cat))          ta:e→p  二阶
-ma ta me te pa lu le kat ta lu ta te              ∀P∃Q. Q(P)                           三阶
+ma ta me te pa lu le kat ta lu ta te              ∀P∃Q( P(猫)∧Q(P) )                           三阶
 ma ta po ta no ta                 ∀p(p∨¬p)   命题量化                  ta:p
 ma fe ta la ta ta                 ∀x∈U. x=x  全宇宙                        ta:U</pre>
 
@@ -186,7 +186,7 @@ ma fe ta la ta ta                 ∀x∈U. x=x  全宇宙                      
 <ul style="margin:.25em 0 .25em 1.1em">
 <li><b>APP</b>＝Application「施用」：把性质／函数作用于论元。Inflora 用 <code>lu T V</code> 施用：<code>lu le kat ta</code>（把性质 ta 施于 cat）；阶随之抬升（§3.4「阶由施用抬升」）。</li>
 <li><b>ALLP</b>＝All Properties「全称性质」：∀ 遍历一切性质 <code>∀P</code>。Inflora＝<code>ma ta …</code>，如 <code>ma ta lu le kat ta</code> ⇒ <code>∀x( (ι⟨kat⟩) ∈ x )</code>（即 ∀P.P(cat)）。</li>
-<li><b>SOMEP</b>＝Some Property「存在性质」：∃ 某性质 <code>∃P</code>。Inflora＝<code>me ta …</code>，如 <code>ma ta me te pa lu le kat ta lu ta te</code> ⇒ <code>∀x(∃y( x ∈ y ))</code>（即 ∀P∃Q.Q(P)）。</li>
+<li><b>SOMEP</b>＝Some Property「存在性质」：∃ 某性质 <code>∃P</code>。Inflora＝<code>me ta …</code>，如 <code>ma ta me te pa lu le kat ta lu ta te</code> ⇒ <code>∀x(∃y( (ι⟨kat⟩∈x) ∧ (x∈y) ))</code>（即 ∀P∃Q( P(猫)∧Q(P) )：对每个性质 P，都有一个 P 的性质 Q，且 P 确实适用于猫）。</li>
 <li><b>LEIBNIZ</b>＝莱布尼茨同一：<code>x=y</code> 当且仅当共享一切性质 <code>∀P(Px→Py)</code>。Inflora 直接有原语相等 <code>la</code>（<code>la T T</code>，如 <code>la le mik le mik</code> ⇒ <code>ι⟨mik⟩=ι⟨mik⟩</code>）；莱布尼茨式只是 <code>la</code> 的可导出刻画，一般直接写 <code>la</code>。</li>
 </ul>
 </li>

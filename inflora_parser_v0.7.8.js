@@ -586,7 +586,7 @@
         case 'Annot':f(n.side);f(n.f);return 'p';
         case 'Mark':return t(n.term);
         case 'QuoteStruct':{const sl=stack.length;n.fs.forEach(f=>infer(f,new Map(),null));stack.length=sl;return 'e';}
-        case 'Na':{const x=n.r?['concept','e']:t(n.term); deferred.push(()=>{if(!finite(x)||prune(x)==='universe')fail('na 只接受有限阶项');});return ['concept',x];}
+        case 'Na':{const x=n.r?'e':t(n.term); deferred.push(()=>{if(!finite(x)||prune(x)==='universe')fail('na 只接受有限阶项');});return ['concept',x];}
         case 'Ku':return ['pair',t(n.a),t(n.b)];
         case 'Su':case 'Se':{const x=set(unknown());unify(t(n.a),x);unify(t(n.b),x);return x;}
         case 'FeTerm':return 'universe';

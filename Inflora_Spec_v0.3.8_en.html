@@ -149,7 +149,7 @@ ord(τ→ρ)=max(ord(τ)+1, ord(ρ))     ord(τ×ρ)=max(ord(τ),ord(ρ))</pre>
 <h3>3.4 Higher-order intuition (order rises through application)</h3>
 <pre>kom le kat le pis                the cat eats fish                     all ord 0
 ma ta lu le kat ta               every property of the cat (∀P. P(cat))  ta:e→p  second order
-ma ta me te pa lu le kat ta lu ta te              ∀P∃Q. Q(P)                             third order
+ma ta me te pa lu le kat ta lu ta te              ∀P∃Q( P(cat)∧Q(P) )                             third order
 ma ta po ta no ta                ∀p(p∨¬p)   propositional quantification          ta:p
 ma fe ta la ta ta                ∀x∈U. x=x  whole universe                            ta:U</pre>
 
@@ -187,7 +187,7 @@ ma fe ta la ta ta                ∀x∈U. x=x  whole universe                  
 <ul style="margin:.25em 0 .25em 1.1em">
 <li><b>APP</b> = Application: apply a property/function to an argument. Inflora uses <code>lu T V</code>: <code>lu le kat ta</code> (apply property ta to cat); order rises (§3.4).</li>
 <li><b>ALLP</b> = All Properties: ∀ over all properties <code>∀P</code>. Inflora = <code>ma ta …</code>, e.g. <code>ma ta lu le kat ta</code> ⇒ <code>∀x( (ι⟨kat⟩) ∈ x )</code> (i.e. ∀P.P(cat)).</li>
-<li><b>SOMEP</b> = Some Property: ∃ a property <code>∃P</code>. Inflora = <code>me ta …</code>, e.g. <code>ma ta me te pa lu le kat ta lu ta te</code> ⇒ <code>∀x(∃y( x ∈ y ))</code> (i.e. ∀P∃Q.Q(P)).</li>
+<li><b>SOMEP</b> = Some Property: ∃ a property <code>∃P</code>. Inflora = <code>me ta …</code>, e.g. <code>ma ta me te pa lu le kat ta lu ta te</code> ⇒ <code>∀x(∃y( (ι⟨kat⟩∈x) ∧ (x∈y) ))</code> (i.e. ∀P∃Q( P(cat)∧Q(P) ): for every property P there is a property-of-P Q, and P does hold of the cat).</li>
 <li><b>LEIBNIZ</b> identity: <code>x=y</code> iff sharing all properties <code>∀P(Px→Py)</code>. Inflora has a primitive equality <code>la</code> (<code>la T T</code>, e.g. <code>la le mik le mik</code> ⇒ <code>ι⟨mik⟩=ι⟨mik⟩</code>); the Leibniz form is a derivable characterization of <code>la</code> — just write <code>la</code>.</li>
 </ul>
 </li>
