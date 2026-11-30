@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inflora Glossary (EN)</title>
+<style>
+  :root{--ink:#1a1a1a;--muted:#5b6470;--line:#d7dde5;--accent:#2b6cb0;--accent2:#7c3aed;--bg:#fbfcfe;--code:#eef2f7;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 18px;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto}
+  h1{font-size:1.9rem;margin:0 0 .12em;border-bottom:3px solid var(--accent);padding-bottom:.3em}
+  h2{font-size:1.24rem;margin:1.8em 0 .4em;color:var(--accent);border-left:5px solid var(--accent);padding-left:.55em}
+  h3{font-size:1rem;margin:1.1em 0 .3em;color:#243b53}
+  p{margin:.4em 0} .sub{color:var(--muted);font-size:.92rem}
+  code{font-family:"Cascadia Code",Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+  table{border-collapse:collapse;width:100%;margin:.5em 0 1em;font-size:.9rem;background:#fff}
+  th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+  th{background:#eef3f9;font-weight:600;color:#243b53} tr:nth-child(even) td{background:#fafbfd}
+  .grp td{background:#e8eef6!important;font-weight:700;color:#243b53}
+  .small{font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Inflora Glossary <span style="font-size:1rem;color:#5b6470;font-weight:400;">(EN · v0.3.8)</span></h1>
+<p class="sub">Canonical English renderings used across the English edition (Spec, Vocabulary, Course, Parser). Inflora forms are given verbatim in <code>monospace</code>; only the metalanguage is translated.</p>
+
+<h2>1 · Orthography &amp; word classes</h2>
+<table>
+<thead><tr><th>Term</th><th>English</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>CV</code></td><td>function word</td><td>one consonant + one vowel; closed class, "shape = word class"</td></tr>
+<tr><td><code>CVC</code></td><td>content word (native root)</td><td>one syllable, coda limited to p t k n m l r s f</td></tr>
+<tr><td><code>number</code></td><td>numeral (CV)</td><td>onset b g v r; 10–19 reserved by grid, 0–9 in core</td></tr>
+<tr><td><code>number marker</code></td><td>numeral marker (CV)</td><td>onset z</td></tr>
+<tr><td><code>special word</code></td><td>special word (V/VC/CVC)</td><td>en / len / l'</td></tr>
+<tr><td><code>phatic</code></td><td>phatic expression</td><td>o + yV/wV, e.g. o ya (hello)</td></tr>
+<tr><td><code>interjection</code></td><td>interjection</td><td>Vh / hVh / mh</td></tr>
+<tr><td><code>native root</code></td><td>native root</td><td>open content roots; the lexicon does not carry types</td></tr>
+</tbody></table>
+
+<h2>2 · Types &amp; semantics</h2>
+<table>
+<thead><tr><th>Form / term</th><th>English</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>e</code></td><td>individual</td><td>events are individuals too</td></tr>
+<tr><td><code>p</code></td><td>proposition (content)</td><td>has truth value relative to an index</td></tr>
+<tr><td><code>c(τ)</code></td><td>concept (intension)</td><td>distinct from extension τ→p</td></tr>
+<tr><td><code>τ→ρ</code></td><td>function / predicate / relation</td><td>right-associative</td></tr>
+<tr><td><code>τ×ρ</code></td><td>ordered pair</td><td></td></tr>
+<tr><td><code>U</code></td><td>cumulative universe</td><td>union of all finite orders; 𝒫(U)⊄U</td></tr>
+<tr><td><code>τ→p</code></td><td>set = property = relation</td><td>extension; first order = e→p</td></tr>
+<tr><td><code>type</code></td><td>type</td><td></td></tr>
+<tr><td><code>order (ord)</code></td><td>order</td><td>ord(e)=ord(p)=0; ord(c(τ))=ord(τ)+1; ord(τ→ρ)=max(ord τ+1, ord ρ); ord(U)=ω</td></tr>
+<tr><td><code>MGU</code></td><td>most general unifier</td><td>gives single parse + principal type</td></tr>
+<tr><td><code>index</code></td><td>index / evaluation point</td><td>model × world × time × … (see §8)</td></tr>
+</tbody></table>
+
+<h2>3 · Grammar constructs (core)</h2>
+<table>
+<thead><tr><th>Form / term</th><th>English</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>F</code></td><td>formula</td><td>a truth-bearing expression</td></tr>
+<tr><td><code>T</code></td><td>term</td><td>an argument / referential expression</td></tr>
+<tr><td><code>R T*</code></td><td>predication (predicate application)</td><td>arity = the number of T written; bare R = 0-ary</td></tr>
+<tr><td><code>ko F</code></td><td>propositionalization</td><td>F ↦ p</td></tr>
+<tr><td><code>ka P Q</code></td><td>propositional entailment (⊨)</td><td>p→p→p; auto-<code>ko</code></td></tr>
+<tr><td><code>lu T V</code></td><td>variable application</td><td>apply a property/variable to an argument</td></tr>
+<tr><td><code>ma / me / mu</code></td><td>universal ∀ / existential ∃ / unique ∃!</td><td>quantifier; explicit variable required</td></tr>
+<tr><td><code>pa / po / pe / pi</code></td><td>conjunction ∧ / disjunction ∨ / implication → / biconditional ↔</td><td>binary</td></tr>
+<tr><td><code>no</code></td><td>formula negation ¬</td><td></td></tr>
+<tr><td><code>ni</code></td><td>predicate negation (non-R is R)</td><td>ni R_neg R_head T*</td></tr>
+<tr><td><code>na</code></td><td>conceptualization (intension operator)</td><td>na R : c(e)</td></tr>
+<tr><td><code>ne</code></td><td>name-by-root variable</td><td>ne R</td></tr>
+<tr><td><code>le</code></td><td>definite "the R" (ι is a reducible macro)</td><td>le R, le R F_tu, le Num, le Num R</td></tr>
+<tr><td><code>si</code></td><td>set abstraction {x | V(x) ∧ F}</td><td>si V F, si R F_tu</td></tr>
+<tr><td><code>tu</code></td><td>relative-clause center variable (a bound variable)</td><td>bound by le/si/sa … tu</td></tr>
+<tr><td><code>fo</code></td><td>predicate right-bracket</td><td>closes the nearest predicate; right-only, optional, stackable</td></tr>
+</tbody></table>
+
+<h2>4 · Function words by semantic domain (53 CV)</h2>
+<p class="small">Grouping is semantic (identical in Spec §4 and the Vocabulary). Bracketed letters are the vowel series; forms are unchanged from the Chinese edition.</p>
+<table>
+<thead><tr><th>Domain</th><th>Words</th><th>English</th></tr></thead><tbody>
+<tr class="grp"><td colspan="3">Variables &amp; terms (6)</td></tr>
+<tr><td><code>ta te ti to tu mo</code></td><td>var ①②③④ · center · _</td><td>variables ta/te/ti/to; relative-clause center tu; anonymous free variable mo (_)</td></tr>
+<tr class="grp"><td colspan="3">Quantification (3)</td></tr>
+<tr><td><code>ma me mu</code></td><td>∀ ∃ ∃!</td><td>universal / existential / unique</td></tr>
+<tr class="grp"><td colspan="3">Logical connectives &amp; negation (6)</td></tr>
+<tr><td><code>pa po pe pi no ni</code></td><td>∧ ∨ → ↔ ¬ ni</td><td>and / or / implies / iff; formula-negation; predicate-negation</td></tr>
+<tr class="grp"><td colspan="3">Proposition &amp; truth (4)</td></tr>
+<tr><td><code>ko ka fi fa</code></td><td>⊤ ⊥</td><td>propositionalize; entailment; true; false</td></tr>
+<tr class="grp"><td colspan="3">Concept · naming · definiteness (3)</td></tr>
+<tr><td><code>na ne le</code></td><td></td><td>conceptualize; name-variable; definite article</td></tr>
+<tr class="grp"><td colspan="3">Set &amp; relation (6)</td></tr>
+<tr><td><code>si la li lu su se</code></td><td>= ⊆ ∈ ∪ ∩</td><td>set; equal; subset; member; union; intersection</td></tr>
+<tr class="grp"><td colspan="3">Structure · annotation · delimiter · quotation (12)</td></tr>
+<tr><td><code>ki lo mi ke we fo ku di do pu fu yu</code></td><td></td><td>delimiter open/close (ki…lo); framework (mi…lo); annotation ke; projection we; predicate right-bracket fo; ordered pair ku; item list di…do; structured quotation pu…fu; plain-text quotation yu</td></tr>
+<tr class="grp"><td colspan="3">Order / universe (1)</td></tr>
+<tr><td><code>fe</code></td><td></td><td>universe/order predicate; fe Num = order ≤ Num; fe V = rank variable</td></tr>
+<tr class="grp"><td colspan="3">Pragmatics · force &amp; information structure (5)</td></tr>
+<tr><td><code>ha he ho ya ye</code></td><td></td><td>force: directive / commissive / interrogative; ya topic / ye focus (term markers)</td></tr>
+<tr class="grp"><td colspan="3">Discourse &amp; context (4)</td></tr>
+<tr><td><code>du da so wa</code></td><td></td><td>push proposition du; anaphor da; reset so; domain declaration wa</td></tr>
+<tr class="grp"><td colspan="3">Plural &amp; distribution (3)</td></tr>
+<tr><td><code>de sa nu</code></td><td></td><td>distribute de; plural group sa; at-least nu</td></tr>
+</tbody></table>
+
+<h2>5 · Number markers (6)</h2>
+<table>
+<thead><tr><th>Form</th><th>English</th></tr></thead><tbody>
+<tr><td><code>zi</code></td><td>ordinal: the N-th / the N-th R</td><td>undefined</td></tr>
+<tr><td><code>za</code></td><td>negative</td><td>undefined</td></tr>
+<tr><td><code>ze</code></td><td>decimal point</td><td>undefined</td></tr>
+<tr><td><code>yo</code></td><td>scientific notation M·10^E</td><td>undefined</td></tr>
+<tr><td><code>zo</code></td><td>fraction</td><td>undefined</td></tr>
+<tr><td><code>zu</code></td><td>base declaration</td><td>undefined</td></tr>
+</tbody></table>
+<p class="small">Digits 0–9: <code>ba be bi bo bu</code> (even, 0 2 4 6 8) and <code>ga ge gi go gu</code> (odd, 1 3 5 7 9); a numeral is a string of digits (10–19 by composition).</p>
+
+<h2>6 · Syntactic sugar (R0–R16)</h2>
+<table>
+<thead><tr><th>#</th><th>English</th><th>Surface → core (one line)</th></tr></thead><tbody>
+<tr><td>R1</td><td>discourse anaphora / listing</td><td><code>du F</code> push, <code>da [Num]</code> refer, <code>so F</code> reset; adjacent formulas = successive assertion</td></tr>
+<tr><td>R2</td><td>pragmatics &amp; context</td><td>force <code>ha/he/ho</code>; epistemic content words <code>zor/fof</code>; domain <code>wa</code>; projection <code>we</code></td></tr>
+<tr><td>R2′</td><td>term markers</td><td><code>ya T</code> topic · <code>ye T</code> focus (same reference, truth unchanged)</td></tr>
+<tr><td>R3′</td><td>framework / item-rows</td><td><code>mi (T V?)* Clause* lo</code> ≙ event/row binding; see §8.3</td></tr>
+<tr><td>R4</td><td>parenthetical</td><td><code>ke A B</code> truth = B (A survives negation)</td></tr>
+<tr><td>R5</td><td>stacked relative clauses</td><td><code>le/si R F_tu₁ F_tu₂…</code> = conjunctive restriction</td></tr>
+<tr><td>R6</td><td>fronting the subject</td><td><code>mi SUBJ Pred* lo</code></td></tr>
+<tr><td>R7</td><td>bare-predicate set</td><td><code>si R</code> = {x | R(x)}</td></tr>
+<tr><td>R8</td><td>quantity</td><td><code>N V F</code> / <code>N si V F</code> = exactly N; <code>nu N V F</code> = ≥ N</td></tr>
+<tr><td>R9</td><td>connectives</td><td>binary; nest for more terms</td></tr>
+<tr><td>R10</td><td>distribution</td><td><code>de V T F</code> ≙ <code>ma V pe(lu V T)F</code></td></tr>
+<tr><td>R11</td><td>item list</td><td><code>di T+ do</code> per-item application; multi-list = Cartesian</td></tr>
+<tr><td>R12</td><td>plural · definite</td><td><code>sa R</code> / <code>sa N R</code> / <code>sa nu N R</code> / <code>sa R F_tu</code>; <code>le R</code> / <code>le Num R</code></td></tr>
+<tr><td>R13</td><td>predicate layer</td><td>arity = #T; bare variable = propositional atom; free variable = open formula</td></tr>
+<tr><td>R14</td><td>numeral literals</td><td><code>za</code> negative · <code>ze</code> decimal · <code>yo</code> sci · <code>zo</code> fraction · <code>zu</code> base</td></tr>
+<tr><td>R15</td><td>auto-propositionalize</td><td><code>ka F G</code> ≙ <code>ka ko F ko G</code></td></tr>
+<tr><td>R16</td><td>framework distribution · di…do</td><td><code>O ko di F₁…Fₙ do</code> ≙ <code>O(F₁) ∧ … ∧ O(Fₙ)</code> (O a one-place operator)</td></tr>
+</tbody></table>
+
+<h2>7 · Pragmatics, discourse, situation &amp; quotation</h2>
+<table>
+<thead><tr><th>English term</th><th>Note</th></tr></thead><tbody>
+<tr><td>pragmatics (non-truth-conditional)</td><td>operates only on top-level utterances; never inside <code>ko</code></td></tr>
+<tr><td>force</td><td><code>ha</code> directive / <code>he</code> commissive / <code>ho</code> interrogative (assertion = unmarked)</td></tr>
+<tr><td>epistemic degree</td><td>content words <code>zor</code> (probable) / <code>fof</code> (maybe), via <code>ke</code>; not a CV axis</td></tr>
+<tr><td>information structure</td><td><code>ya</code> topic / <code>ye</code> focus (term markers)</td></tr>
+<tr><td>domain declaration</td><td><code>wa D</code>; subsequent top-level formulas inherit D; restored after <code>mi…lo</code></td></tr>
+<tr><td>parenthetical / annotation</td><td><code>ke A B</code>; truth = B; survives negation</td></tr>
+<tr><td>parenthetical proposition projection</td><td><code>ke A ko we F</code></td></tr>
+<tr><td>discourse anaphora</td><td><code>du</code> push / <code>da</code> refer / <code>so</code> reset</td></tr>
+<tr><td>situation / evaluation index</td><td>time, world, occasion, standard, judge — relativize to a <em>situation individual</em></td></tr>
+<tr><td>perspective</td><td>judge (evaluative) or anchor (deictic); handled as an extra predicate argument</td></tr>
+<tr><td>structured quotation</td><td><code>pu F+ fu</code>; inner variables/types/discourse isolated; nestable</td></tr>
+<tr><td>plain-text quotation</td><td><code>yu D … D</code>; not parsed, verbatim</td></tr>
+<tr><td>reported speech, no shift (<code>dik</code>)</td><td><code>dik S ko F</code>; content read from the reporter's frame</td></tr>
+<tr><td>reported speech, perspective shift (<code>dop</code>)</td><td><code>dop S ko F</code>; inner first-person <code>mik</code> read as S (usage convention)</td></tr>
+</tbody></table>
+
+<hr style="margin:2em 0;border:none;border-top:1px solid var(--line)">
+<p class="small">Inflora English Edition · Glossary · canonical renderings for the Spec, Vocabulary and Course. Full native-root glosses are translated inline in the Vocabulary.</p>
+</div></body></html>

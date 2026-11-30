@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Inflora v0.7.8 · 解析器</title><style>
+:root{--ink:#1a1a1a;--muted:#5b6470;--line:#d7dde5;--accent:#2b6cb0;--accent2:#7c3aed;--bg:#fbfcfe;--code:#eef2f7;--ok:#2f855a;--bad:#c53030}
+*{box-sizing:border-box}
+body{margin:0;padding:12px 12px 32px;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.5;font-size:15px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:1.28rem;margin:0 0 .12em;border-bottom:2px solid var(--accent);padding-bottom:.24em}
+h1 .v{font-size:.72rem;color:#5b6470;font-weight:400}
+.sub{color:var(--muted);font-size:.8rem;margin:.15em 0 .55em;line-height:1.4}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:.4em 0}
+textarea{width:100%;min-height:46px;padding:8px 10px;font-family:"Cascadia Code",Consolas,monospace;font-size:15px;border:1px solid var(--line);border-radius:8px;resize:none;overflow:hidden;background:#fff;line-height:1.5}
+textarea:focus{outline:2px solid #bcd4ee;outline-offset:1px;border-color:var(--accent)}
+button{padding:6px 14px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;font-size:.85rem;cursor:pointer;transition:opacity .15s ease}
+button.ghost{background:#fff;color:var(--accent)} button:hover{opacity:.9}
+.modes label{margin-right:12px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+details.ex{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:.25em 0 .45em}
+details.ex summary, details.pos summary{cursor:pointer;font-size:.84rem;color:var(--accent);font-weight:600;outline:none}
+.exgrid{display:flex;flex-direction:column;gap:1px;margin-top:6px;max-height:52vh;overflow:auto}
+.chip{display:flex;gap:7px;align-items:baseline;cursor:pointer;padding:2px 5px;border-radius:5px}
+.chip:hover{background:#eef6ff}
+.chip code{font-family:"Cascadia Code",Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.78rem;white-space:normal;overflow-wrap:anywhere}
+.chip .d{font-size:.76rem;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;margin-top:8px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.card h3{margin:0 0 .4em;font-size:.88rem;color:#243b53;border-left:4px solid var(--accent);padding-left:.5em;letter-spacing:.2px}
+.card.logic h3{border-left-color:var(--accent2);color:var(--accent2)}
+.card h3 .hint{font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px}
+.logicbox{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:7px;padding:7px 10px;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:.98rem;line-height:1.55;color:#312e81;min-height:30px;letter-spacing:.1px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.treewrap{overflow:auto;padding:6px 4px;background:#fbfdff;border-radius:7px;-webkit-overflow-scrolling:touch}
+.treewrap.empty{background:transparent}
+.treewrap::-webkit-scrollbar{height:8px;width:8px}
+.treewrap::-webkit-scrollbar-thumb{background:#c8d3e0;border-radius:6px}
+.treewrap::-webkit-scrollbar-thumb:hover{background:#aebccd}
+.treewrap::-webkit-scrollbar-track{background:transparent}
+#status{font-weight:600;font-size:.88rem}
+.okbadge{color:var(--ok)} .err{color:var(--bad)}
+.empty{color:var(--muted);font-size:.85rem}
+/* 树状图（紧凑 + 可自动缩放到宽度） */
+.tree{width:max-content;min-width:100%;margin:0 auto;padding:1px 0;display:block}
+.tree ul{position:relative;padding-top:12px;display:flex;justify-content:center;margin:0;padding-left:0;list-style:none}
+.tree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:12px 5px 0;list-style:none}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:1px solid #c3ccd8;width:50%;height:12px}
+.tree li::after{right:auto;left:50%;border-left:1px solid #c3ccd8}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:9px}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:1px solid #c3ccd8;border-radius:0 6px 0 0}
+.tree li:first-child::after{border-radius:6px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:1px solid #c3ccd8;width:0;height:12px}
+.nbox{display:inline-block;white-space:nowrap;background:#eef6ff;border:1px solid #bcd4ee;border-radius:6px;padding:2px 7px;font-family:"Cascadia Code",Consolas,monospace;font-size:.72rem;line-height:1.3;color:#1e3a5f;box-shadow:0 1px 0 rgba(30,58,95,.04)}
+.nbox.leaf{background:#eef7f0;border-color:#bcdcc6;color:#285c3c}
+.nbox.ho{background:#f6f0ff;border-color:#d8c9f0;color:#4b2a86}
+.pos table{border-collapse:collapse;width:100%;font-size:.76rem;margin-top:5px}
+.pos td,.pos th{border:1px solid var(--line);padding:2px 6px;text-align:left} .pos th{background:#eef3f9}
+@media (max-width:600px){
+  body{padding:9px 8px 28px;font-size:14px}
+  h1{font-size:1.12rem}
+  .wrap{max-width:100%}
+  .card{padding:7px 9px;margin-top:7px}
+  .logicbox{font-size:.9rem;line-height:1.5}
+  .nbox{font-size:.68rem;padding:2px 6px}
+}
+</style></head><body>
+<div class="wrap">
+  <h1>Inflora v0.7.8 · 解析器 <span style="font-size:.78rem;color:#5b6470;font-weight:400">syntactic parser</span></h1>
+  <p class="sub">分词（词形即词类）→ 递归下降语法分析 → <b>逻辑解析式</b>（糖展开为核心）+ <b>树状图</b>。纯前端、无依赖。</p>
+
+  <details class="ex">
+    <summary>▸ 例句（展开选择一个；默认为空）</summary>
+    <div class="exgrid" id="exgrid">
+    <div class="chip" data-i="0"><code>dik le hil pu kom le mik fu</code><span class="d">结构化引述 pu…fu：他说出原文 kom le mik</span></div>
+<div class="chip" data-i="1"><code>vok yu fin kat fin</code><span class="d">引用词："kat"这个词（文本项）</span></div>
+<div class="chip" data-i="2"><code>kom le kat le pis</code><span class="d">述谓 R T*：猫吃鱼</span></div>
+<div class="chip" data-i="3"><code>mi le kat kom le pis lo</code><span class="d">主语前置（mi…lo）：那只猫吃鱼</span></div>
+<div class="chip" data-i="4"><code>ma ta pe kat ta mof ta</code><span class="d">全称 ma + 蕴含 pe：所有猫都会死</span></div>
+<div class="chip" data-i="5"><code>me ta pa kat ta som ta</code><span class="d">存在 me + 合取 pa：有猫在睡</span></div>
+<div class="chip" data-i="6"><code>mu ta kat ta</code><span class="d">唯一存在 mu：恰有一只猫</span></div>
+<div class="chip" data-i="7"><code>som le kat kom tu le pis</code><span class="d">关系从句 tu：那只吃鱼的猫在睡</span></div>
+<div class="chip" data-i="8"><code>som le hik</code><span class="d">指示 hik：这个（近）在睡</span></div>
+<div class="chip" data-i="9"><code>som le huk</code><span class="d">指示 huk：那个（远）在睡</span></div>
+<div class="chip" data-i="10"><code>pin le pis le huf</code><span class="d">指示 huf：鱼在那里</span></div>
+<div class="chip" data-i="11"><code>lu le mik si pop</code><span class="d">成员∈ + 集合：我∈人类</span></div>
+<div class="chip" data-i="12"><code>li si kat si zop</code><span class="d">子集⊆：猫⊆动物</span></div>
+<div class="chip" data-i="13"><code>lu le mik su si kat si zop</code><span class="d">并集 su：我∈(猫∪动物)</span></div>
+<div class="chip" data-i="14"><code>ka ko fi ko fa</code><span class="d">蕴涵 ka：真⊨假</span></div>
+<div class="chip" data-i="15"><code>mi te kun le for le sap pin le park kas ko kom le mik le bam lo</code><span class="d">框架 mi(R3′)+kas + kun/pin：我在公园用叉子吃面包</span></div>
+<div class="chip" data-i="16"><code>no ki pa fi fa lo</code><span class="d">否定 + 定界 ki…lo：非(真且假)</span></div>
+<div class="chip" data-i="17"><code>de ta si kat som ta</code><span class="d">分配 de：每只猫都睡</span></div>
+<div class="chip" data-i="18"><code>nu ge ta som ta</code><span class="d">至少 nu：至少3个在睡</span></div>
+<div class="chip" data-i="19"><code>be ta som ta</code><span class="d">数量 Plan B：恰好2个在睡</span></div>
+<div class="chip" data-i="20"><code>la le be le be</code><span class="d">数个体 le Num：2=2</span></div>
+<div class="chip" data-i="21"><code>vis le mik zi ge</code><span class="d">序数 zi：我看见第三个</span></div>
+<div class="chip" data-i="22"><code>ma ta lu le kat ta</code><span class="d">二阶：猫的一切性质，P(kat) 记作 lu le kat ta</span></div>
+<div class="chip" data-i="23"><code>ma fe ta la ta ta</code><span class="d">fe + 累积宇宙 U：万物等于自身</span></div>
+<div class="chip" data-i="24"><code>no la ku le mik le tik ku le tik le mik</code><span class="d">有序对 ku：⟨我,你⟩≠⟨你,我⟩</span></div>
+<div class="chip" data-i="25"><code>lu le mik na pop</code><span class="d">跨层(语法可解·类型应报错)：我∈‘人类概念’</span></div>
+<div class="chip" data-i="26"><code>ha kom le kat le pis</code><span class="d">语用算子 ha：祈使「吃鱼」</span></div>
+<div class="chip" data-i="27"><code>kom le mik ye le bam</code><span class="d">焦点 ye（标在项上）：我吃的是面包；ye 标焦点项</span></div>
+<div class="chip" data-i="28"><code>som ya le kat</code><span class="d">话题 ya（标在项上）：至于那只猫，它在睡；ya 标话题项</span></div>
+<div class="chip" data-i="29"><code>du kom le kat le pis</code><span class="d">话语 du：压栈后陈述</span></div>
+<div class="chip" data-i="30"><code>sif le mik na si ti kom le tik ti</code><span class="d">内涵 na（know-what）：知道“你吃的是哪些”这个概念</span></div>
+<div class="chip" data-i="31"><code>sif le mik na ko kom le tik le bam</code><span class="d">内涵 na：知道“你吃了面包”这个思想（命题概念）</span></div>
+<div class="chip" data-i="32"><code>ke kal le rum kom le mik le bam</code><span class="d">插入语 ke（旁注）：我吃面包（顺带：房间热）；旁注不进真值</span></div>
+<div class="chip" data-i="33"><code>no ke kal le rum kom le mik le bam</code><span class="d">ke 跨否定：只否定主句，旁注“房间热”存活</span></div>
+<div class="chip" data-i="34"><code>o ya</code><span class="d">交际词：你好（o 独立词 + ya，中间空格）</span></div>
+<div class="chip" data-i="35"><code>o yo</code><span class="d">交际词：谢谢</span></div>
+<div class="chip" data-i="36"><code>ah</code><span class="d">语气词：惊讶</span></div>
+<div class="chip" data-i="37"><code>mh</code><span class="d">语气词：思考（唔…）</span></div>
+<div class="chip" data-i="38"><code>hihih</code><span class="d">语气词叠加：嘻嘻（h(Vh)+ 规则，越长越久）</span></div>
+<div class="chip" data-i="39"><code>be ta som ta</code><span class="d">恰好两个（东西）在睡（数词头须接显式变量）</span></div>
+<div class="chip" data-i="40"><code>ma ta kom ta le bam</code><span class="d">人人都吃面包（量词后须接显式变量）</span></div>
+<div class="chip" data-i="41"><code>pot sa be pop le nap</code><span class="d">复数群体·集体：两人共喝一杯</span></div>
+<div class="chip" data-i="42"><code>bon di le malus le musa do</code><span class="d">项列表·逐项：苹果和香蕉都好吃</span></div>
+<div class="chip" data-i="43"><code>mi kun le mik le sap kas ko kom le mik le bam lo</code><span class="d">mi 省略事件变量：用叉子吃面包（隐事件）</span></div>
+<div class="chip" data-i="44"><code>mi le kat nal tu nar tu kom le pis ral tu mak tu lo</code><span class="d">多重关系从句叠加(R5)：又黑又美的猫吃又红又大的鱼</span></div>
+<div class="chip" data-i="45"><code>mi le kat som kom lo</code><span class="d">mi 后跟任意项：让该(猫)满足后续子句（猫睡且吃）</span></div>
+<div class="chip" data-i="46"><code>mi le pis ral mo kom le kat mo lo</code><span class="d">mi+mo：mo（未知槽 _）被该项填充，同一项插到各子句任意位置（鱼：红、被猫吃）</span></div>
+<div class="chip" data-i="47"><code>pot sa nu ge pop le nap</code><span class="d">sa nu N 群体（至少 N）：至少3人共喝一杯（集体）</span></div>
+<div class="chip" data-i="48"><code>vis le mik zi ge kat</code><span class="d">zi Num R 序数：我看见第三只猫（ι 描述，序由语境给）</span></div>
+<div class="chip" data-i="49"><code>mi le kat le pis mak mo ral te kom mo te lo</code><span class="d">mi 项行绑定：猫(mo)黑、鱼(te)红、猫吃鱼——前4项可无名自动占 mo/te</span></div>
+<div class="chip" data-i="50"><code>mi le kat ne rum le pis mak ne rum ral te kom ne rum te lo</code><span class="d">mi 项行·有名：第1项命名 ne rum，第2项自动 te；mak(rum)、ral(鱼)、kom(rum,鱼)</span></div>
+<div class="chip" data-i="51"><code>mi le kat kom mo po som mo lo</code><span class="d">mi 子句析取 po：那只猫要么吃要么睡（绑定不丢）</span></div>
+<div class="chip" data-i="52"><code>mi le kat kom mo no som mo lo</code><span class="d">mi 子句内否定 no：猫在吃、没睡</span></div>
+<div class="chip" data-i="53"><code>mi le kat ki kom mo po som mo lo no ral mo lo</code><span class="d">mi 内 ki…lo 分组 + 否定：（吃或睡）且不红</span></div>
+<div class="chip" data-i="54"><code>kom le kat mo</code><span class="d">W1：mo 是匿名自由变元，可作任意论元洞（开公式、无真值）</span></div>
+<div class="chip" data-i="55"><code>du som le kat put le mik da</code><span class="d">跨句回指 du/da：猫在睡；我认为『上述这件事』（da→P1）</span></div>
+<div class="chip" data-i="56"><code>ke zor le mik ko som le kat som le kat</code><span class="d">测度·大概（内容词 zor）：猫大概在睡</span></div>
+<div class="chip" data-i="57"><code>wa mik som le kat</code><span class="d">话语环境 wa：设论域为 mik，后续顶层公式继承（wa D）</span></div>
+<div class="chip" data-i="58"><code>du som le kat so rek</code><span class="d">复位 so：先记 P1（猫在睡），清栈后另起「下雨」</span></div>
+<div class="chip" data-i="59"><code>be yo ge ta som ta</code><span class="d">科学计数 yo：恰好 2×10³＝2000 个在睡</span></div>
+<div class="chip" data-i="60"><code>dat le mik le res kom tu le pis fo le hun</code><span class="d">关系从句收尾 fo：把吃鱼的给狗（fo 让 le hun 归 dat，不被吞）</span></div>
+<div class="chip" data-i="61"><code>ter ko mi zus kas ko rek lo ko som le kat</code><span class="d">先骤然下雨，随后猫睡着。</span></div>
+<div class="chip" data-i="62"><code>din ko ma ta pe pa fom ta me te pa asinus te hol ta te tuk ta te</code><span class="d">驴句·din（普通谓词·黑箱）：每个养驴的农户都打他那头驴；勾「逻辑算子展开」得 ∀x∀y((fom∧asinus∧hol)→tuk)</span></div>
+<div class="chip" data-i="63"><code>wi ma ta pe pa fom ta me te pa asinus te hol ta te tuk ta te</code><span class="d">驴句·wi：同句用动态 profile（∀x∀y，全程生效）</span></div>
+<div class="chip" data-i="64"><code>wi ma ta pe ki pa fom ta pa me te pa asinus te hol ta te me ti pa vas ti hol ta ti lo tuk ta te</code><span class="d">驴句变体·双不定：养驴又养马的农户，打他的驴</span></div>
+<div class="chip" data-i="65"><code>din ko ma ta pe pa fom ta me te pa asinus te hol ta te no tuk ta te</code><span class="d">驴句变体·否定：没有农户打他养的驴（…→¬打）</span></div>
+<div class="chip" data-i="66"><code>din ko me ta pa fom ta me te pa asinus te pa hol ta te tuk ta te</code><span class="d">驴句变体·存在：某农户养驴并打它（∃）</span></div>
+<div class="chip" data-i="67"><code>mos si kat si som</code><span class="d">模糊数量·most：多数猫在睡；mos 不透明，展开为 |猫∩睡|>|猫∖睡|</span></div>
+<div class="chip" data-i="68"><code>mul si kat</code><span class="d">模糊程度·many：这群猫“多”；mul 语义模糊，mod 不强行展开</span></div>
+<div class="chip" data-i="69"><code>lit si kat</code><span class="d">模糊程度·few：这群猫“少”；lit 语义模糊，mod 不强行展开</span></div>
+<div class="chip" data-i="70"><code>mi kik kas ko kom le mik le bam lo</code><span class="d">副词·速度：我快些吃面包——副词即事件谓词 kik(e)，往前罗列、不碰动词</span></div>
+<div class="chip" data-i="71"><code>mi te pin te le pastem kas ko (kuk ko kom le mik le bam) lo</code><span class="d">复杂时态·内含：过去某刻我正吃面包（mi 锚 pastem＋内容进行体；内层 TAM 需括号分组）</span></div>
+<div class="chip" data-i="72"><code>pas ko mi te pin te le rum kas ko kom le mik le bam lo</code><span class="d">复杂时态·TAM 套框架外：过去、在房间里我吃面包（pas 作用于整个 mi…lo）</span></div>
+<div class="chip" data-i="73"><code>din ko ma ta ma te pe pa kat ta pa hun te pa vis ta te vis te ta tuk ta te</code><span class="d">交叉照应（Bach–Peters「飞行员」句的等价构造）：每对互相看见的猫狗，猫打狗（din 普通谓词内的 ko 命题一次绑两侧）</span></div>
+<div class="chip" data-i="74"><code>mos si fom si lup</code><span class="d">比例量词 most：多数农户慢；mos 默认不透明，勾「逻辑算子展开」得 |A∩B|&gt;|A∖B|</span></div>
+<div class="chip" data-i="75"><code>num sa ge pom le ge</code><span class="d">数量·计数：那 3 个苹果的数量是 3（数不同的成员，正常）</span></div>
+<div class="chip" data-i="76"><code>num si ta la ta le ge le ga</code><span class="d">经典坑·重复元素塌陷：{x|x=3} 的数量是 1（“三个 3”被集合外延塌成一个）</span></div>
+    </div>
+  </details>
+
+  <textarea id="inp" placeholder="输入 Inflora 句子，或从上方「例句」下拉里选一个……"></textarea>
+  <div class="row">
+    <button onclick="run()">解析 ▶</button>
+    <button class="ghost" onclick="clr()">清空</button>
+    <span class="modes">
+      <label><input type="radio" name="mode" value="f" checked> 公式 F</label>
+      <label><input type="radio" name="mode" value="t"> 项 T</label>
+      <label title="把默认不透明的逻辑算子（din、mos 等）展开为各自的定义公式（仅改变展示，真值不变）"><input type="checkbox" id="dinmod"> 逻辑算子展开</label>
+    </span>
+  </div>
+
+  <div class="card"><h3>状态</h3><div id="status" class="empty">尚未解析 —— 请选择例句或输入句子。</div></div>
+
+  <div class="card logic"><h3>逻辑解析式（糖→核心：Plan B 计数、mi→R3′、de、si、SVO 等展开）</h3><div id="logic" class="logicbox empty">—</div></div>
+
+  <div class="card"><h3>树状图（语法结构）<span class="hint">过宽时自动缩放到宽度，便于整图截图</span></h3><div id="tree" class="treewrap empty">—</div></div>
+
+  <details class="pos" id="posbox" style="margin-top:14px">
+    <summary>▸ 词性 / 分词清单（默认收起）</summary>
+    <div id="toks"></div>
+  </details>
+
+  <p class="sub" style="margin-top:14px">说明：句法解析器——保证语法结构、逻辑解析式、树状图正确；不做类型推断、不校验 209 词库、不判真值。项/公式歧义用括号 ( ) 或 ki…lo 界定；借词/复合词（非 CVC）按实词接受。</p>
+</div>
+<script>/* ============================================================
+   Inflora v0.7.8 — 句法解析器 (syntactic parser)
+   分词 + 递归下降语法分析 + AST + 报错 + 逻辑解析式（糖展开为核心）。
+   API:  InfloraParser.parse(text) / parseTerm(text) / logic(ast) / tokenize(text) / format(ast)
+   约定:  贪心 + 括号分组；项/公式歧义用括号 ( ) 或 ki…lo 界定。
+   ============================================================ */
+
+/* Inflora v0.7.8 句法解析器 — tokenizer + recursive-descent + AST */
+(function (global) {
+  "use strict";
+  var SMALL_N = 8;        // 基数≤此值展开成见证式
+  var MAX_SAFE_N = 9007199254740991; // 超过安全整数视为防呆
+  var FUNC = new Set(("ta te ti to ma me mu mo pa po pe pi no ni "+
+    "na ne le si la li lu su se ko ku fi fa ka tu ki lo mi ke fe "+
+    "ha he ho wa we ya ye so du da de sa nu di do fo pu fu yu wi").split(/\s+/).filter(Boolean));
+  var VAR_HEAD = new Set(["ta","te","ti","to"]);
+  var VHEAD = new Set(["ta","te","ti","to","ne","fe"]);
+  // 语用四轴（Plan A · 11 粒）：力 / 据源 / 测度 / 信息结构（信息结构 wa/we 为项标记，不走此表）
+  var FORCE = new Set(["ha","he","ho"]);              // 力：指令/承诺/询问（断言＝无标记）
+  var EPIST = new Set();                    // 测度：大概/也许（确定＝无标记）
+  var EVID  = new Set();         // 据源：亲见/传闻/推断/假定
+  // 数码：偶=b/奇=g（10–19 用 v/r），元音 a e i o u = 档 0,2,4,6,8 ⇒ 值 = 元音基值 + (g/r?+1)
+  var DIGITS = {ba:0,ga:1,be:2,ge:3,bi:4,gi:5,bo:6,go:7,bu:8,gu:9,
+                va:10,ra:11,ve:12,re:13,vi:14,ri:15,vo:16,ro:17,vu:18,ru:19};
+  var ONSET="pbtdkgfvszywhmnlr", CODA="ptknmlrsf", VOW="aeiou";
+  var RE_CVC=new RegExp("^["+ONSET+"]["+VOW+"]["+CODA+"]$");
+  var RE_CV =new RegExp("^(["+ONSET+"])["+VOW+"]$");
+
+  function classify(w){
+    if(w==="o") return {cls:"phatic_head",kind:"o"};
+    if({ah:1,eh:1,uh:1,ih:1,oh:1,mh:1}[w]) return {cls:"interj",kind:w};
+    if(/^h([aeiou]h)+$/.test(w)) return {cls:"interj",kind:w};
+    if(w==="en")  return {cls:"special",kind:"en"};
+    if(w==="len") return {cls:"special",kind:"len"};
+    if(w==="l'")  return {cls:"special",kind:"l'"};
+    if(w==="yo")  return {cls:"nummark",kind:"yo"};
+    if(RE_CVC.test(w)) return {cls:"real"};
+    var m=RE_CV.exec(w);
+    if(m){
+      var on=m[1];
+      if("bgvr".indexOf(on)>=0) return {cls:"num"};
+      if(on==="z") return {cls:"nummark",kind:w};
+      if(FUNC.has(w)) return {cls:"func",kind:w};
+      return {cls:"unknown",why:"CV 但非虚词"};
+    }
+    if(/^[a-z][a-z'\-]{1,}$/.test(w)) return {cls:"real", loan:true};
+    return {cls:"unknown",why:"无法识别的词形"};
+  }
+
+  function tokenize(text){
+    var tokens=[], i=0, n=text.length, pos=0;
+    function sp(c){ return /\s/.test(c); }
+    while(i<n){
+      var ch=text[i];
+      if(sp(ch)){ i++; continue; }
+      if(ch==="("||ch===")"){ tokens.push({raw:ch,cls:ch==="("?"lparen":"rparen",pos:pos++}); i++; continue; }
+      var s0=i;
+      while(i<n && !sp(text[i]) && text[i]!=="(" && text[i]!==")") i++;
+      var w=text.slice(s0,i);
+      if(w==="yu" && !(tokens.length && tokens[tokens.length-1].raw==="o")){
+        var j=i; while(j<n && sp(text[j])) j++;
+        var d0=j; while(j<n && !sp(text[j])) j++;
+        var delim = j>d0 ? text.slice(d0,j) : "";
+        if(!delim){ tokens.push({raw:"",cls:"rawquote",unterminated:true,pos:pos++}); i=j; continue; }
+        var bodyStart=j, found=-1, k=j, dl=delim.length;
+        while(k<n){
+          var idx=text.indexOf(delim,k);
+          if(idx<0) break;
+          var beforeOk = idx===0 || sp(text[idx-1]);
+          var afterOk  = idx+dl>=n || sp(text[idx+dl]);
+          if(beforeOk && afterOk){ found=idx; break; }
+          k=idx+dl;
+        }
+        if(found<0){
+          var body=text.slice(bodyStart).replace(/^\s+/,"");
+          tokens.push({raw:body,cls:"rawquote",delimiter:delim,unterminated:true,pos:pos++});
+          i=n; continue;
+        }
+        var body2=text.slice(bodyStart,found).replace(/^\s+/,"").replace(/\s+$/,"");
+        tokens.push({raw:body2,cls:"rawquote",delimiter:delim,unterminated:false,pos:pos++});
+        i=found+dl; continue;
+      }
+      var c=classify(w); tokens.push({raw:w,cls:c.cls,kind:c.kind,loan:c.loan,why:c.why,pos:pos++});
+    }
+    return tokens;
+  }
+
+  function ParseError(msg,tok,index){ this.name="ParseError"; this.message=msg; this.tok=tok; this.index=index; }
+  ParseError.prototype=Object.create(Error.prototype);
+
+  function canStartT(t){
+    if(!t) return false;
+    if(t.cls==="rawquote") return true;
+    if(t.cls==="nummark") return t.kind==="zi";
+    if(t.cls==="special") return t.kind==="en"||t.kind==="len"||t.kind==="l'";
+    if(t.cls==="func") return ["na","ta","te","ti","to","ne","si","mo","ko","ni","pu",
+      "le","ku","su","se","tu","sa","fe","da","ya","ye","di"].indexOf(t.kind)>=0;
+    return false;
+  }
+  function isVarHead(t){ return t && t.cls==="func" && VHEAD.has(t.kind); }
+
+  function Parser(toks){ this.toks=toks; this.i=0; this.bound={}; }
+  Parser.prototype.peek=function(k){ return this.toks[this.i+(k||0)]; };
+  Parser.prototype.eof=function(){ return this.i>=this.toks.length; };
+  Parser.prototype.next=function(){ return this.toks[this.i++]; };
+  Parser.prototype.err=function(msg){
+    var t=this.peek();
+    throw new ParseError(msg+(t?(" @ '"+t.raw+"' (第"+(t.pos+1)+"符号)"):" @ 输入末尾"), t, this.i);
+  };
+  Parser.prototype.expect=function(kind){
+    var t=this.peek();
+    if(!t||!(t.cls==="func"&&t.kind===kind)) this.err("期望 '"+kind+"'");
+    return this.next();
+  };
+  Parser.prototype.expectRP=function(){
+    var t=this.peek(); if(!t||t.cls!=="rparen") this.err("期望 ')'"); return this.next();
+  };
+  Parser.prototype.closeBracket=function(kind){
+    var t=this.peek();
+    if(t && t.cls==="func" && t.kind===kind){ this.next(); return true; }
+    if(!t){ return false; }
+    this.err("期望 '"+kind+"'");
+  };
+  Parser.prototype.isFunc=function(k){var t=this.peek();return t&&t.cls==="func"&&t.kind===k;};
+  Parser.prototype.isNum=function(){var t=this.peek();return t&&t.cls==="num";};
+  Parser.prototype.isReal=function(){var t=this.peek();return t&&t.cls==="real";};
+  Parser.prototype.isLP=function(){var t=this.peek();return t&&t.cls==="lparen";};
+
+  Parser.prototype.parseText=function(){
+    var items=[];
+    while(!this.eof()){
+      var t=this.peek();
+      if(t.cls==="nummark"&&t.kind==="zu"){
+        this.err('zu 进制扩展尚未启用；本解析器使用十进制');
+      }
+      if(t.cls==="func"&&t.kind==="wa"){ this.next(); items.push({type:"Domain",d:this.parseDomain()}); continue; }
+      if(t.cls==="func"&&t.kind==="wi"){ this.next(); items.push({type:"Profile",name:"dynamic"}); continue; }
+      if(t.cls==="phatic_head"){
+        this.next(); var nt=this.peek(); var YV=["ya","ye","yo","yu","wa","we","wi","wo"];
+        if(!nt||YV.indexOf(nt.raw)<0) this.err("o 后需接 yV/wV（ya ye yo yu wa we wi wo）");
+        this.next(); items.push({type:"Phatic",yv:nt.raw}); continue;
+      }
+      if(t.cls==="interj"){ this.next(); items.push({type:"Interj",kind:t.kind}); continue; }
+      var item=this.parseF();
+      if(this.isFunc("ke")){
+        this.next();
+        var rel=this.parseR();
+        var other=this.parseF();
+        item={type:"Annot",side:{type:"Pred",r:rel,args:[item,other]},f:item,postfix:true};
+      }
+      items.push(item);
+    }
+    return {type:"Text",items:items};
+  };
+
+  Parser.prototype.parseF=function(){
+    var t=this.peek();
+    if(!t) this.err("期望一个公式 F");
+    if(t.cls==="lparen"){ this.next(); var gg=this.parseWithKoBoundary(false,this.parseF); this.expectRP(); return gg; }
+    if(t.cls==="special" && t.kind==="en"){ this.next(); var enm=this.parseName(); var ena=this.parseTstar(); return {type:"EnApply",name:enm,args:ena}; }
+    if(t.cls==="func"){
+      switch(t.kind){
+        case "fi": this.next(); return {type:"True"};
+        case "fa": this.next(); return {type:"False"};
+        case "no": this.next(); return {type:"Not",f:this.parseF()};
+        case "pa": case "po": case "pe": case "pi":
+          this.next(); return {type:"Conn",op:t.kind,a:this.parseF(),b:this.parseF()};
+        case "ma": case "me": case "mu":
+          this.next(); var _qa=this.parseQuantArg(); return {type:"Quant",op:t.kind,v:_qa.v,f:_qa.f};
+        case "li": case "la": case "lu":
+          this.next(); return {type:"Rel",op:t.kind,a:this.parseT(),b:this.parseT()};
+        case "ka": return this.parseKa();
+        case "ki": this.next(); var fin=this.parseWithKoBoundary(false,this.parseF); this.closeBracket("lo"); return {type:"Group",f:fin};
+        case "ke": {
+          this.next(); var start=this.i, cut=-1, depth=0;
+          for(var qi=this.i;qi<this.toks.length-1;qi++){
+            var qt=this.toks[qi];
+            if(qt.cls==="lparen") depth++;
+            else if(qt.cls==="rparen") depth--;
+            else if(depth===0 && qt.cls==="func"&&qt.kind==="ko"&&this.toks[qi+1].cls==="func"&&this.toks[qi+1].kind==="we"){cut=qi;break;}
+          }
+          if(cut>=0){
+            var mainP=new Parser(this.toks.slice(cut+2)); mainP.bound=this.bound; var _proj=mainP.parseF();
+            var projected=this.toks.slice(cut+2,cut+2+mainP.i);
+            var sideP=new Parser(this.toks.slice(start,cut).concat([{raw:"ko",cls:"func",kind:"ko",pos:0}],projected)); sideP.bound=this.bound;
+            var _side=sideP.parseF(); this.i=cut+2+mainP.i; return {type:"Annot",side:_side,f:_proj};
+          }
+          var _side2=this.parseF(); return {type:"Annot",side:_side2,f:this.parseF()};
+        }
+        case "de": this.next(); return {type:"Distribute",v:this.parseV(),t:this.parseT(),f:this.parseF()};
+        case "di": { this.next(); var _df=[]; while(!this.isFunc("do") && !this.eof()){ _df.push(this.parseWithKoBoundary(false,this.parseF)); } if(this.isFunc("do")) this.next(); if(!_df.length) this.err("di…do 不能为空"); return {type:"DiF", items:_df}; }
+        case "nu": this.next(); var _n=this.parseN(); var _na=this.parseQuantArg(); return {type:"AtLeast",n:_n,v:_na.v,f:_na.f};
+        case "fe": this.next(); return {type:"UnivApply",t:this.parseT()};
+        case "mi": return this.parseWithKoBoundary(false,this.parsePu);
+        case "du": this.next(); return {type:"Dup", f:this.parseF()};
+        case "so": this.next(); return {type:"Reset", f:this.parseF()};
+        default: break;
+      }
+      if(t.kind==="we"){ this.next(); return {type:"Project",f:this.parseF()}; }
+      if(["ha","he","ho"].indexOf(t.kind)>=0){
+        this.next();
+        return {type:"Pragma",tag:t.kind,f:this.parseF()};
+      }
+      if(VAR_HEAD.has(t.kind)||t.kind==="ne"){ var _pv=this.parseV();  return {type:"PredV",v:_pv,args:[]}; }
+      this.err("该虚词不能作为公式 F 的开头: '"+t.kind+"'（主语前置请用 mi … lo）");
+    }
+    if(t.cls==="num"){
+      var n=this.parseN();
+      if(this.isFunc("si")){ this.next(); return {type:"NumQuant",n:n,form:"si",v:this.parseV(),f:this.parseF()}; }
+      var _nn=this.parseQuantArg(); return {type:"NumQuant",n:n,form:"plain",v:_nn.v,f:_nn.f};
+    }
+    if(t.cls==="real") return this.buildPred(this.parseR(),this.parseTstar());
+    this.err("无法解析的公式开头: '"+t.raw+"'（主语前置请用 mi … lo）");
+  };
+
+  Parser.prototype.parseKa=function(){
+    this.expect("ka");
+    var a=this.tryTerm(); if(!a) a={type:"Ko",f:this.parseF(),auto:true};
+    var b=this.tryTerm(); if(!b) b={type:"Ko",f:this.parseF(),auto:true};
+    return {type:"Ka",a:a,b:b};
+  };
+  Parser.prototype.tryTerm=function(){ var s=this.i; try{return this.parseT();}catch(e){this.i=s;return null;} };
+
+  // 量词参数：必须给显式变量 V（不支持省略变量）
+  Parser.prototype.parseQuantArg=function(){
+    var t=this.peek();
+    if(t && t.cls==="func" && (VAR_HEAD.has(t.kind)||t.kind==="ne"||t.kind==="fe")){
+      var v=this.parseV(); var _k=varKey(v); var _prev=this.bound[_k]; this.bound[_k]=true; var _f=this.parseF(); if(_prev===undefined) delete this.bound[_k]; else this.bound[_k]=_prev; return {v:v, f:_f};
+    }
+    this.err("量词/数词后需显式变量 V（如 bi ta som ta｜ma ta pe pop ta kom ta le bam）");
+  };
+
+  Parser.prototype.parseWithKoBoundary=function(stop, read){
+    var previous=this.stopAtKo;
+    this.stopAtKo=stop;
+    try { return read.call(this); }
+    finally { this.stopAtKo=previous; }
+  };
+
+  Parser.prototype.parseTstar=function(){
+    var args=[]; while(canStartT(this.peek()) && !(this.stopAtKo && this.isFunc("ko"))) args.push(this.parseT());
+    if(this.isFunc("fo")){ this.next(); }
+    return args;
+  };
+  Parser.prototype.buildPred=function(R,args){
+    var di=-1,cnt=0;
+    for(var i=0;i<args.length;i++){ if(args[i]&&args[i].type==="Ko"&&args[i].f&&args[i].f.type==="DiF"){di=i;cnt++;} }
+    if(cnt===1){ var items=args[di].f.items; var parts=items.map(function(it){ var na=args.slice(); na[di]={type:"Ko",f:it}; return {type:"Pred",r:R,args:na}; }); return parts.length===1?parts[0]:{type:"And",parts:parts}; }
+    return {type:"Pred", r:R, args:args};
+  };
+
+  Parser.prototype.parseV=function(){
+    var t=this.peek();
+    if(!t) this.err("期望变量 V");
+    if(t.cls==="func"){
+      if(VAR_HEAD.has(t.kind)){ this.next(); return {type:"Var",name:t.kind}; }
+      if(t.kind==="ne"){ this.next(); return {type:"VarName",r:this.parseR()}; }
+      if(t.kind==="fe"){ this.next(); var ord=null; if(this.isNum()) ord=this.parseN(); return {type:"RankVar",ord:ord,v:this.parseV()}; }
+    }
+    this.err("期望变量 V，得到 '"+t.raw+"'");
+  };
+
+  Parser.prototype.parseR=function(){ if(!this.isReal()) this.err("期望实词 R"); return {type:"R",name:this.next().raw}; };
+
+  Parser.prototype.parseT=function(){
+    var t=this.peek();
+    if(!t) this.err("期望一个项 T");
+    if(t.cls==="rawquote"){ if(t.unterminated) this.err("纯文本引用未闭合：yu 后的边界词未出现"); return {type:"RawQuote",text:this.next().raw,delimiter:t.delimiter}; }
+    if(t.cls==="lparen"){ this.next(); var g=this.parseT(); this.expectRP(); return g; }
+    if(t.cls==="nummark" && t.kind==="zi"){ this.next(); var _zn=this.natural(this.parseNum(),1); if(!_zn||_zn.value<1) this.err("序数须≥1（zi ba 非法）"); var _zr=this.isReal()?this.parseR():null; return {type:"Ord",num:_zn,r:_zr}; }
+    if(t.cls==="func" && t.kind==="pu"){
+      this.next(); var qfs=[], implicit=false;
+      var localDomains=[]; while(!this.eof() && !this.isFunc("fu")){ if(this.isFunc("wa")){ this.next(); localDomains.push(this.parseDomain()); } else qfs.push(this.parseWithKoBoundary(false,this.parseF)); }
+      if(!qfs.length) this.err("pu 后需至少一个公式");
+      if(this.isFunc("fu")) this.next(); else implicit=true;
+      return {type:"QuoteStruct",fs:qfs,implicit:implicit,localDomain:true,domains:localDomains};
+    }
+    if(t.cls==="special"){
+      if(t.kind==="en"){ this.next(); return {type:"En",name:this.parseName()}; }
+      if(t.kind==="len"||t.kind==="l'"){ this.next(); return {type:"Len",name:this.parseName()}; }
+    }
+    if(t.cls==="func"){
+      switch(t.kind){
+        case "ya": case "ye": this.next(); return {type:"Mark",tag:t.kind,term:this.parseT()};
+        case "ta": case "te": case "ti": case "to": this.next(); return {type:"Var",name:t.kind};
+        case "ne": this.next(); return {type:"VarName",r:this.parseR()};
+        case "mo": this.next(); return {type:"Mo"};
+        case "na": this.next(); if(this.isReal()) return {type:"Na",r:this.parseR()}; return {type:"Na",term:this.parseT()};
+        case "ko": {
+          this.next();
+          // A following ko starts a sibling argument. Explicitly bounded
+          // formulas own their contents and consume their own closing token.
+          return {type:"Ko", f:this.parseWithKoBoundary(true, this.parseF)};
+        }
+        case "ni": this.next(); return {type:"Ni",neg:this.parseR(),head:this.parseR(),args:this.parseTstar()};
+        case "di": { this.next(); var items=[]; while(!(this.peek() && this.peek().cls==="func" && this.peek().kind==="do")){ if(this.eof()) break; if(this.peek().kind==="di") this.err("列表不能直接嵌套；di…do 是平铺项组，要成组请用 si 集合"); items.push(this.parseT()); } if(this.isFunc("do")) this.next(); if(items.length===0) this.err("列表不能为空"); return {type:"List", items:items}; }
+        case "le": return this.parseLeSa("le");
+        case "si": return this.parseSi();
+        case "ku": this.next(); return {type:"Ku",a:this.parseT(),b:this.parseT()};
+        case "su": this.next(); return {type:"Su",a:this.parseT(),b:this.parseT()};
+        case "se": this.next(); return {type:"Se",a:this.parseT(),b:this.parseT()};
+        case "tu": this.next(); return {type:"Tu"};
+        case "sa": this.next(); var sn=null,satl=false; if(this.isFunc("nu")){ this.next(); satl=true; sn=this.parseN(); } else if(this.isNum()){ sn=this.parseN(); } var sar=this.parseR(); var sacl=this.collectTuClauses(); return {type:"Grp",det:"sa",num:sn,atleast:satl,r:sar,clause:sacl};
+        case "fe": this.next(); var ord2=null; if(this.isNum()) ord2=this.parseN(); return {type:"FeTerm",ord:ord2};
+        case "da": this.next(); var dn=null; if(this.isNum()) dn=this.natural(this.parseNum(),1); return {type:"Da",n:dn};
+        default: break;
+      }
+    }
+    this.err("该词不能作为项 T 的开头: '"+t.raw+"'");
+  };
+
+  Parser.prototype.parseLeSa=function(kind){
+    this.expect(kind);
+    if(kind==="le" && (this.isNum() || (this.peek()&&this.peek().kind==="za"))){ var ln=this.parseNum(); if(this.isReal()) this.natural(ln); if(this.isReal()) return {type:"Grp",det:"le",num:ln,r:this.parseR()}; return {type:"LeNum",num:ln}; }
+    { var t2=this.peek(); if(kind==="le" && t2 && t2.cls==="special" && t2.kind==="en"){ this.next(); return {type:"Len",name:this.parseName()}; } }
+    if(!this.isReal()) this.err("'"+kind+"' 后需实词 R 或数词");
+    var r=this.parseR();
+    var clause=this.collectTuClauses();
+    if(clause){ return {type:"RelClause",head:kind,r:r,clause:clause}; }
+    return {type:"Le",r:r};
+  };
+
+  Parser.prototype.parseSi=function(){
+    this.expect("si");
+    if(isVarHead(this.peek())) return {type:"SiAbs",v:this.parseV(),f:this.parseF()};
+    if(this.isReal()){
+      var r=this.parseR();
+      var clause=this.collectTuClauses();
+      if(clause){ return {type:"RelClause",head:"si",r:r,clause:clause}; }
+      return {type:"SiSimple",r:r};
+    }
+    this.err("'si' 后需变量 V 或实词 R");
+  };
+
+  var PU_SLOT=["mo","te","ti","to"];
+  Parser.prototype.parsePu=function(){
+    this.expect("mi");
+    var added=[]; // 本 mi 引入的绑定键，结束后恢复
+    var _t0=this.peek();
+    // 事件模式：mi V (…)* lo
+    if(_t0 && _t0.cls==="func" && VHEAD.has(_t0.kind)){
+      var v=this.parseV(); var vk=varKey(v);
+      if(this.bound[vk]) this.err("mi 事件变量 '"+vk+"' 与作用域内已绑定的同名变量冲突（会静默遮蔽）；请改用其它事件变量，或给外层变量换名");
+      this.bound[vk]=true; added.push(vk);
+      var bodyE=this.parsePuBody();
+      this.closeBracket("lo");
+      for(var r1=0;r1<added.length;r1++) delete this.bound[added[r1]];
+      return {type:"Pu",v:v,heads:null,body:bodyE,bind:true,implicit:false};
+    }
+    // 项行模式：mi (T V?)* (…)* lo
+    var heads=[];
+    while(canStartT(this.peek())){
+      var H=this.parseT(); var vv=null; var nx=this.peek();
+      if(nx&&nx.cls==="func"&&(VAR_HEAD.has(nx.kind)||nx.kind==="ne")) vv=this.parseV();
+      if(!vv && heads.length<4 && this.bound[PU_SLOT[heads.length]]) this.err("mi 自动槽 "+PU_SLOT[heads.length]+" 与作用域内已绑定的同名变量冲突（会静默遮蔽）；请给该 mi 头命名 ne R，或改外层变量名");
+      if(vv){ var bk=varKey(vv); if(this.bound[bk]) this.err("mi 头变量 '"+bk+"' 与作用域内同名变量冲突（会静默遮蔽）；请改用 ne R 命名或换外层变量名"); this.bound[bk]=true; added.push(bk); }
+      else if(heads.length<4){ var sk=PU_SLOT[heads.length]; if(sk!=="mo"){ this.bound[sk]=true; added.push(sk); } }
+      heads.push({t:H,v:vv});
+    }
+    var seen={};
+    for(var _i=0;_i<heads.length;_i++){ if(_i>=4&&!heads[_i].v) this.err("mi 项行第 "+(_i+1)+" 项须命名（前 4 项可无名自动占用 mo/te/ti/to，之后写 ne R 起名）"); if(heads[_i].v){ var _ky=varKey(heads[_i].v); if(seen[_ky]) this.err("mi 项行变量名重复"); seen[_ky]=1; } }
+    /* 隐事件：匿名且限于本 mi（不再预留 ta） */
+    var body=this.parsePuBody();
+    this.closeBracket("lo");
+    for(var r2=0;r2<added.length;r2++) delete this.bound[added[r2]];
+    return {type:"Pu",v:null,heads:heads,body:body,bind:false,implicit:heads.length===0};
+  };
+  // mi 子句体：相邻子句默认 ∧；可显式 pa/po/pe/pi；可 no 否定；ki…lo 或 (...) 分组。不消耗闭合 lo。
+  Parser.prototype.parsePuBody=function(){
+    var acc=this.parsePuOperand();
+    while(true){
+      var t=this.peek();
+      if(!t) break;
+      if(t.cls==="func" && t.kind==="lo") break; // 交给调用者闭合
+      var op=null;
+      if(t.cls==="func" && (t.kind==="pa"||t.kind==="po"||t.kind==="pe"||t.kind==="pi")){ op=t.kind; this.next(); }
+      else if(this.canStartPuOperand(t)){ op="pa"; } // 相邻不写连词 ⇒ 默认 ∧
+      else break;
+      var rhs=this.parsePuOperand();
+      if(op==="pa"){ acc = (acc.type==="And")? {type:"And",parts:acc.parts.concat([rhs])} : {type:"And",parts:[acc,rhs]}; }
+      else { acc = {type:"Conn",op:op,a:acc,b:rhs}; }
+    }
+    return acc;
+  };
+  Parser.prototype.canStartPuOperand=function(t){
+    if(!t) return false;
+    if(t.cls==="real") return true;
+    if(t.cls==="lparen") return true;
+    if(t.cls==="func" && (t.kind==="no"||t.kind==="ki"||t.kind==="mi")) return true;
+    return false;
+  };
+  Parser.prototype.parsePuOperand=function(){
+    var t=this.peek();
+    if(!t) this.err("mi 子句缺失");
+    if(t.cls==="func" && t.kind==="no"){ this.next(); return {type:"Not",f:this.parsePuOperand()}; }
+    if(t.cls==="func" && t.kind==="ki"){ this.next(); var inner=this.parsePuBody(); this.closeBracket("lo"); return {type:"Group",f:inner}; }
+    if(t.cls==="func" && t.kind==="mi"){ return this.parsePu(); }
+    if(t.cls==="lparen"){ this.next(); var body=this.parsePuBody(); this.expectRP(); return {type:"Group",f:body}; }
+    if(t.cls==="real"){ return {type:"RoClause",r:this.parseR(),args:this.parseTstar()}; }
+    this.err("mi 子句须为谓词 R T*、no 否定、ki…lo 或 (...)，遇到 '"+t.raw+"'");
+  };
+
+  Parser.prototype.natural=function(n,min=0){if(!Number.isSafeInteger(n.value)||n.value<min)this.err('此处需要不小于 '+min+' 的安全整数');return n;};
+  Parser.prototype.parseN=function(){return this.natural(this.parseNum());};
+  // Num ::= [za] Int [ze Int] [yo [za] Int]  ；yo = 科学计数：尾数 × 10^指数
+  Parser.prototype.parseNum=function(){
+    var neg=false, t0=this.peek();
+    if(t0&&t0.cls==="nummark"&&t0.kind==="za"){ this.next(); neg=true; }
+    var ds=[],ival=0;
+    while(this.isNum()){ var w=this.next().raw,d=DIGITS[w]; if(d===undefined) this.err("非法数码"); if(d>=10) this.err("核心十进制不支持 10–19 数码 '"+w+"'"); ds.push({w:w,d:d}); ival=ival*10+d; }
+    if(ds.length===0) this.err("期望数词");
+    var mant=ival, mantStr=String(ival), hasDec=false;
+    if(this.peek()&&this.peek().cls==="nummark"&&this.peek().kind==="ze"){
+      this.next(); var fds=[],fval=0;
+      while(this.isNum()){ var w2=this.next().raw,d2=DIGITS[w2]; if(d2===undefined||d2>=10) this.err("非法小数位"); fds.push({w:w2,d:d2}); fval=fval*10+d2; }
+      if(fds.length===0) this.err("ze 后需小数位");
+      mant = ival + fval/Math.pow(10,fds.length); mantStr = String(ival)+"."+fds.map(function(x){return x.d;}).join(""); hasDec=true;
+    }
+    if(neg) mant=-mant;
+    var sci=null, value=mant;
+    if(this.peek()&&this.peek().cls==="nummark"&&this.peek().kind==="yo"){
+      this.next(); var eneg=false, et=this.peek();
+      if(et&&et.cls==="nummark"&&et.kind==="za"){ this.next(); eneg=true; }
+      var eds=[],ev=0;
+      while(this.isNum()){ var w3=this.next().raw,d3=DIGITS[w3]; if(d3===undefined||d3>=10) this.err("非法指数数码"); eds.push({w:w3,d:d3}); ev=ev*10+d3; }
+      if(eds.length===0) this.err("yo 后需指数");
+      var E = eneg? -ev : ev;
+      value = mant*Math.pow(10,E);
+      sci = {mant:mantStr, exp:E, base:10, mantVal:mant};
+    }
+    if(!Number.isFinite(value)||Math.abs(value)>Number.MAX_SAFE_INTEGER || (mant!==0 && value===0)) this.err('数值超出支持范围');
+    return {type:"Num", digits:ds, value:value, sci:sci, dec:hasDec, negative:neg};
+  };
+  Parser.prototype.parseDomain=function(){ var t=this.peek(); if(!t||t.cls==="rparen") this.err("wa 后需论域名 D"); return this.next().raw; };
+  Parser.prototype.parseName=function(){ var t=this.peek(); if(!t) this.err("期望专名"); return this.next().raw; };
+
+  function isTuPred(f){return !!f && f.type==='Pred' && containsTu(f);}
+  function isClauseShape(f){return containsTu(f);}
+  Parser.prototype.collectTuClauses=function(){
+    var clauses=[];
+    while(true){
+      var save=this.i, oldBound={...this.bound}, f;
+      try{ f=this.parseF(); }catch(e){ this.i=save; this.bound=oldBound; break; }
+      if(isClauseShape(f)){
+        clauses.push(f);
+        if(!isTuPred(f)) break;      // 遇到非"谓词形"从句（如 pa 合取体）就收手
+        continue;                     // R tu 形从句：继续尝试叠加（R5）
+      }
+      this.i=save; break;
+    }
+    if(clauses.length===0) return null;
+    var clause=clauses[0];
+    for(var ci=1;ci<clauses.length;ci++){ clause={type:"Conn",op:"pa",a:clause,b:clauses[ci]}; }
+    return clause;
+  };
+
+  function containsTu(node){
+    if(node==null||typeof node!=="object") return false;
+    if(node.type==='Tu')return true;
+    if(node.type==='Grp'||node.type==='RelClause')return false;
+    for(var k in node){ if(k==="type") continue; var v=node[k];
+      if(Array.isArray(v)){ for(var i=0;i<v.length;i++) if(containsTu(v[i])) return true; }
+      else if(v&&typeof v==="object" && containsTu(v)) return true; }
+    return false;
+  }
+
+  // W1：mo＝匿名自由变元，可在任何公式里当洞（开公式、无真值），不再做「归宿」检查。
+
+  // 语用四轴校验：同轴至多一；据源/测度只修饰陈述；语用不入 ko 命题；不能否定非陈述。
+  function validatePragmas(root){
+    var err=null;
+    function chain(tags,node){ var cur=node; while(cur&&cur.type==="Pragma"){ tags.push(cur.tag); cur=cur.f; } return cur; }
+    function walk(node,inKo){
+      if(err) return;
+      if(!node||typeof node!=="object") return;
+      if(Array.isArray(node)){ node.forEach(function(x){walk(x,inKo);}); return; }
+      var t=node.type;
+      if(t==="Ko"){ walk(node.f,true); return; }
+      if(t==="Not"){
+        var inner=node.f; while(inner&&inner.type==="Pragma"){ if(FORCE.has(inner.tag)){ err="不能用 no 否定一个非陈述（指令/承诺/询问）"; return; } inner=inner.f; }
+        walk(node.f,inKo); return;
+      }
+      if(t==="Pragma"){
+        if(inKo){ err="语用标记不能出现在命题 ko 内部（语用只在顶层话语，不进命题内容）"; return; }
+        var tags=[]; var core=chain(tags,node);
+        var f=0,e=0,ep=0;
+        tags.forEach(function(tg){ if(FORCE.has(tg))f++; else if(EVID.has(tg))e++; else if(EPIST.has(tg))ep++; });
+        if(f>1){ err="一句至多一个『力』标记（指令/承诺/询问 互斥）"; return; }
+        if(e>1){ err="一句至多一个『据源』标记（亲见/传闻/推断/假定 互斥）"; return; }
+        if(ep>1){ err="一句至多一个『测度』标记（大概/也许 互斥）"; return; }
+        if((e>=1||ep>=1) && f>=1){ err="据源/测度只能修饰陈述（不能挂在指令/承诺/询问上）"; return; }
+        walk(core,inKo); return;
+      }
+      for(var k in node){ if(k==="type") continue; var v=node[k]; if(v&&typeof v==="object") walk(v,inKo); }
+    }
+    walk(root,false);
+    return err;
+  }
+
+  // Lower the frame to ordinary predicates before checking or displaying it.
+  function lower(n) {
+    if (!n || typeof n !== 'object') return n;
+    if (Array.isArray(n)) return n.map(lower);
+    if (n.type !== 'Pu') {
+      const copy = {};
+      for (const k of Object.keys(n)) copy[k] = lower(n[k]);
+      return copy;
+    }
+    const heads = n.heads || [];
+    const first = n.v || (heads.length && heads[0].v) || {type:'Var', name:'mo'};
+    function leaf(node) {
+      if (node.type === 'Pu') return lower(node);
+      if (node.type !== 'RoClause') {
+        const out = {...node};
+        for (const key of ['a','b','f']) if (out[key]) out[key] = leaf(out[key]);
+        if (out.parts) out.parts = out.parts.map(leaf);
+        return out;
+      }
+      let mentions = false;
+      function slot(t) {
+        if (t.type === 'Mark') return {...t, term:slot(t.term)};
+        if (t.type === 'Mo') { mentions = true; return first; }
+        if (varKey(t) && varKey(t) === varKey(first)) mentions = true;
+        return lower(t);
+      }
+      const args = node.args.map(slot);
+      if (!mentions && heads.length <= 1) args.unshift(first);
+      return {type:'Pred', r:node.r, args};
+    }
+    let body = leaf(n.body);
+    if (!heads.length) return {type:'Quant', op:'me', v:first, f:body};
+    for (let i=heads.length-1; i>=0; i--) {
+      const v=heads[i].v || {type:'Var',name:PU_SLOT[i]};
+      body={type:'LetHead',v,t:lower(heads[i].t),f:body};
+    }
+    return body;
+  }
+
+  function check(root) {
+    const free = new Map(), deferred = [], stack = [];
+    function fail(s) { throw new Error(s); }
+    function unknown() { return {ref:null}; }
+    function prune(t) { return t && t.ref ? (t.ref=prune(t.ref)) : t; }
+    function occurs(x,t) { t=prune(t); return x===t || (Array.isArray(t) && t.slice(1).some(y=>occurs(x,y))); }
+    function unify(a,b) {
+      a=prune(a); b=prune(b); if (a===b) return;
+      if (typeof a==='object' && !Array.isArray(a)) {
+        if (occurs(a,b)) fail('类型错误：自施用要求无限递归类型');
+        a.ref=b; return;
+      }
+      if (typeof b==='object' && !Array.isArray(b)) return unify(b,a);
+      if (!Array.isArray(a)||!Array.isArray(b)||a[0]!==b[0]) fail('类型不相容：'+show(a)+' 与 '+show(b));
+      a.slice(1).forEach((x,i)=>unify(x,b[i+1]));
+    }
+    function show(t) { t=prune(t); return Array.isArray(t)?t[0]+'('+t.slice(1).map(show).join(',')+')':typeof t==='string'?t:'e'; }
+    function finite(t) { t=prune(t); return Array.isArray(t)?t.slice(1).every(finite):t!=='U'; }
+    function set(x) {return ['set',x];}
+    function variable(n,env) { const k=varKey(n); if(env.has(k))return env.get(k); if(!free.has(k))free.set(k,unknown()); return free.get(k); }
+    function bind(v,env) {const e=new Map(env), x=v.type==='RankVar'?'U':unknown(); e.set(varKey(v),x); return [e,x];}
+    function infer(n,env,center,top=false) {
+      const t=x=>infer(x,env,center), f=x=>unify(t(x),'p');
+      const member=(v,a)=>{let z=prune(a);if(z==='universe'){deferred.push(()=>{if(!finite(v)&&prune(v)!=='U')fail('宇宙成员须有有限类型或为已装箱对象');});return;} unify(a,set(v));};
+      switch(n.type){
+        case 'Text': for(const x of n.items) infer(x,new Map(),null,true);return 'p';
+        case 'Phatic':case 'Interj':case 'Profile':case 'True':case 'False':return 'p';
+        case 'Var':case 'VarName':case 'RankVar':return variable(n,env);
+        case 'Mo':return unknown();
+        case 'Tu':if(!center)fail('tu 需要关系从句中心');return center;
+        case 'PredV':unify(variable(n.v,env),'p');return 'p';
+        case 'Pred':case 'EnApply':for(const a of n.args){if(a.type==='List')a.items.forEach(t);else t(a);}return 'p';
+        case 'DiF':n.items.forEach(function(x){f(x);});return 'p';
+        case 'List':fail('di…do 仅可直接作谓词论元');break;
+        case 'Quant':case 'NumQuant':case 'AtLeast':{const [e]=bind(n.v,env);unify(infer(n.f,e,center),'p');return 'p';}
+        case 'LetHead':{const value=t(n.t),[e,x]=bind(n.v,env);unify(value,x);unify(infer(n.f,e,center),'p');return 'p';}
+        case 'Distribute':case 'SiAbs':{const [e,x]=bind(n.v,env);if(n.t)member(x,t(n.t));unify(infer(n.f,e,center),'p');return n.t?'p':set(x);}
+        case 'RelClause':case 'Grp':{const x=unknown();if(n.clause)unify(infer(n.clause,env,x),'p');return n.head==='le'?x:set(x);}
+        case 'Rel':{let a=t(n.a),b=t(n.b);if(n.op==='la')unify(a,b);else if(n.op==='lu')member(a,b);else {const x=unknown();unify(a,set(x));unify(b,set(x));}return 'p';}
+        case 'Ko':case 'Group':case 'Not':f(n.f);return 'p';
+        case 'Project':return infer(n.f,env,center,top);
+        case 'Domain':return 'p';
+        case 'Pragma':if(!top)fail('整句语用标记仅限顶层');unify(infer(n.f,env,center,true),'p');return 'p';
+        case 'Dup':case 'Reset':if(!top)fail('du/so 只能在话语顶层更新栈');if(n.type==='Reset')stack.length=0;f(n.f);if(n.type==='Dup')stack.push(n.f);return 'p';
+        case 'Da':if((n.n?n.n.value:1)>stack.length)fail('da 回指越界');return 'p';
+        case 'And':n.parts.forEach(f);return 'p';
+        case 'Conn':case 'Ka':f(n.a);f(n.b);return 'p';
+        case 'Annot':f(n.side);f(n.f);return 'p';
+        case 'Mark':return t(n.term);
+        case 'QuoteStruct':{const sl=stack.length;n.fs.forEach(f=>infer(f,new Map(),null));stack.length=sl;return 'e';}
+        case 'Na':{const x=n.r?['concept','e']:t(n.term); deferred.push(()=>{if(!finite(x)||prune(x)==='universe')fail('na 只接受有限阶项');});return ['concept',x];}
+        case 'Ku':return ['pair',t(n.a),t(n.b)];
+        case 'Su':case 'Se':{const x=set(unknown());unify(t(n.a),x);unify(t(n.b),x);return x;}
+        case 'FeTerm':return 'universe';
+        case 'UnivApply':member(t(n.t),'universe');return 'p';
+        case 'En':case 'SiSimple':case 'Ni':(n.args||[]).forEach(t);return set(unknown());
+        case 'Le':case 'Ord':return unknown();
+        case 'Len':case 'Quote':case 'RawQuote':case 'QuoteStruct':case 'LeNum':return 'e';
+        default:fail('未定义的节点 '+n.type);
+      }
+    }
+    const type=infer(lower(root),new Map(),null,true);deferred.forEach(fn=>fn());return show(type);
+  }
+
+  function parse(text){
+    var toks=tokenize(text), p=new Parser(toks);
+    try{
+      var ast=p.parseText();
+      var _pe=validatePragmas(ast);
+      if(_pe) return {ok:false,tokens:toks,error:{message:_pe,token:null,pos:null}};
+      return {ok:true,tokens:toks,ast:ast,inferred:check(ast)};
+    }
+    catch(e){ if(e&&e.name==="ParseError") return {ok:false,tokens:toks,error:{message:e.message,token:e.tok?e.tok.raw:null,pos:e.tok?e.tok.pos+1:null}};
+      return {ok:false,tokens:toks,error:{message:String(e&&e.message||e)}}; }
+  }
+  function parseTerm(text){
+    var toks=tokenize(text), p=new Parser(toks);
+    try{ var t=p.parseT(); if(!p.eof()) p.err("项后有多余符号"); var err=validatePragmas(t);if(err)p.err(err);return {ok:true,tokens:toks,ast:t,inferred:check(t)}; }
+    catch(e){ if(e&&e.name==="ParseError") return {ok:false,tokens:toks,error:{message:e.message,token:e.tok?e.tok.raw:null}};
+      return {ok:false,error:{message:String(e)}}; }
+  }
+
+  function fmt(n,ind){
+    ind=ind||0; var pad=new Array(ind+1).join("  "); function sub(x){return fmt(x,ind+1);}
+    if(n==null) return pad+"<null>"; if(typeof n!=="object") return pad+String(n);
+    var t=n.type;
+    switch(t){
+      case "Text": return pad+"Text\n"+n.items.map(function(x){return fmt(x,ind+1);}).join("\n");
+      case "True": return pad+"True ⊤"; case "False": return pad+"False ⊥";
+      case "Not": return pad+"Not ¬\n"+sub(n.f);
+      case "Conn": return pad+"Conn "+n.op+"\n"+sub(n.a)+"\n"+sub(n.b);
+      case "And": return pad+"And ∧\n"+n.parts.map(sub).join("\n");
+      case "DiF": return pad+"DiF di…do 合取\n"+n.items.map(sub).join("\n");
+      case "Quant": return pad+"Quant "+n.op+" ("+n.v.name+")\n"+sub(n.f);
+      case "Rel": return pad+"Rel "+n.op+"\n"+sub(n.a)+"\n"+sub(n.b);
+      case "Ka": return pad+"Ka ⊨\n"+sub(n.a)+"\n"+sub(n.b);
+      case "Group": return pad+"Group ki…lo\n"+sub(n.f);
+      case "Pragma": return pad+"Pragma "+n.tag+(n.term?" (项)":"")+"\n"+(n.term?sub(n.term)+"\n":"")+sub(n.f);
+      case "Push": return pad+"Push ⤒";
+      case "Dup": return pad+"Dup 压栈\n"+sub(n.f);
+      case "Reset": return pad+"Reset 复位\n"+sub(n.f);
+      case "Phatic": return pad+"Phatic 交际 o "+n.yv;
+      case "Interj": return pad+"Interj 语气 "+n.kind;
+      case "Annot": return pad+"Annot ke 旁注/插入语\n"+sub(n.side)+"\n"+sub(n.f);
+      case "Project": return pad+"Project we 投射\n"+sub(n.f);
+      case "Domain": return pad+"Domain wa @"+n.d;
+      case "Distribute": return pad+"Distribute de\n"+sub(n.v)+"\n"+sub(n.t)+"\n"+sub(n.f);
+      case "AtLeast": return pad+"AtLeast nu\n"+sub(n.n)+"\n"+sub(n.v)+"\n"+sub(n.f);
+      case "UnivApply": return pad+"UnivApply fe\n"+sub(n.t);
+      case "Pred": return pad+"Pred "+n.r.name+"  arity="+n.args.length+(n.args.length?"\n"+n.args.map(sub).join("\n"):"");
+      case "PredV": return pad+"PredV  arity="+n.args.length+"\n"+sub(n.v)+(n.args.length?"\n"+n.args.map(sub).join("\n"):"");
+      case "NumQuant": return pad+"NumQuant 恰好 "+n.n.value+(n.form==="si"?"（si）":"")+"\n"+sub(n.v)+"\n"+sub(n.f);
+      case "Pu": return pad+"Pu 框架(R3′"+(n.implicit?" ·隐事件 e":"")+")\n"+(n.bind&&n.v?sub(n.v)+"\n":"")+((n.heads&&n.heads.length)?"heads["+n.heads.map(function(h){return (h.v?h.v.name:(h.t&&h.t.r?h.t.r.name:"?"));}).join(",")+"]\n":"")+(n.body?sub(n.body):"");
+      case "RoClause": return pad+"RoClause "+n.r.name+(n.args.length?"\n"+n.args.map(sub).join("\n"):"");
+      case "Le": return pad+"Le (那个)\n"+sub(n.r);
+      case "Mark": return pad+"Mark "+n.tag+" 标记\n"+sub(n.term);
+      case "LeNum": return pad+"LeNum (数个体) "+n.num.value;
+      case "RelClause": return pad+"RelClause "+n.head+" (关系从句)\n"+sub(n.r)+"\n"+sub(n.clause);
+      case "SiAbs": return pad+"SiAbs {…}\n"+sub(n.v)+"\n"+sub(n.f);
+      case "SiSimple": return pad+"SiSimple (≙ si ta R ta)\n"+sub(n.r);
+      case "Na": return pad+"Na 概念 c\n"+(n.r? sub(n.r) : sub(n.term));
+      case "Ko": return pad+"Ko 命题 p"+(n.auto?" [auto]":"")+"\n"+sub(n.f);
+      case "Ni": return pad+"Ni (非-R 的 R)\n"+sub(n.neg)+"\n"+sub(n.head)+(n.args.length?"\n"+n.args.map(sub).join("\n"):"");
+      case "Ku": return pad+"Ku 对\n"+sub(n.a)+"\n"+sub(n.b);
+      case "Su": return pad+"Su ∪\n"+sub(n.a)+"\n"+sub(n.b);
+      case "Se": return pad+"Se ∩\n"+sub(n.a)+"\n"+sub(n.b);
+      case "Grp": return pad+"Grp 群体 "+(n.det||"sa")+" "+(n.num?((n.atleast?"≥":"")+n.num.value+" "):"")+n.r.name+(n.num?("\n"+sub(n.num)):"")+"\n"+sub(n.r)+(n.clause?("\n[F_tu]\n"+sub(n.clause)):"");
+      case "Ord": return pad+"Ord 序数 "+n.num.value+(n.r?(" "+n.r.name):"")+(n.r?"\n"+sub(n.r):"");
+      case "FeTerm": return pad+"FeTerm"+(n.ord?" (阶≤"+n.ord.value+")":"");
+      case "Da": return pad+"Da 取栈"+(n.n?" 第"+n.n.value:"");
+      case "En": return pad+"N⟨"+n.name+"⟩ 命名谓词";
+      case "Quote": case "RawQuote": return pad+"RawQuote ⌜"+n.text+"⌝";
+      case "QuoteStruct": return pad+"QuoteStruct pu…"+(n.implicit?"fu(省略)":"fu")+"\n"+(n.fs||[]).map(sub).join("\n");
+      case "Len": return pad+"Len (= le en "+n.name+")";
+      case "EnApply": return pad+"N⟨"+n.name+"⟩ 施用"+(n.args.length?"\n"+n.args.map(sub).join("\n"):""); case "Mo": return pad+"Mo 未知槽 _"; case "Tu": return pad+"Tu 中心变量";
+      case "R": return pad+"R "+n.name; case "Var": return pad+"Var "+n.name;
+      case "VarName": return pad+"VarName ne "+n.r.name;
+      case "RankVar": return pad+"RankVar fe"+(n.ord?"≤"+n.ord.value:"")+"\n"+sub(n.v);
+      case "Num": return pad+"Num "+n.value+" ["+n.digits.map(function(x){return x.w;}).join(" ")+"]";
+      case "BaseDecl": return pad+"BaseDecl 进制"+(n.num?" "+n.num.value:" 复位");
+      default: return pad+t+" "+JSON.stringify(n);
+    }
+  }
+
+
+  // ===== 逻辑解析式渲染（糖展开为核心） =====
+  var CANON={ta:"x",te:"y",ti:"z",to:"w"};
+  function varKey(v){
+    if(!v) return null;
+    if(v.type==="Var") return v.name;
+    if(v.type==="VarName") return "ne:"+v.r.name;
+    if(v.type==="RankVar") return varKey(v.v);
+    return null;
+  }
+  function Logic(opts){
+    this.free=new Set();
+    this.pool=["x","y","z","w","u","v","p","q","r","s","a","b","c","d","m","n","k","l","e","f","g","h","i","j","o","t"];
+    this.k=0; this.dstack=[];
+    this.opMod=(opts&&(opts.op==='unfold'||opts.op===true||opts.din==='unfold'||opts.din===true))?'unfold':'fold';
+    this.dinMod=this.opMod;
+  }
+  Logic.prototype.fresh=function(){ var b=this.pool[this.k%this.pool.length]; var n=Math.floor(this.k/this.pool.length); this.k++; return n? (b+n):b; };
+  Logic.prototype.lookup=function(env,key){
+    for(var i=env.length-1;i>=0;i--){ if(env[i][key]!==undefined) return env[i][key]; }
+    return null;
+  };
+  function sym(env,L,node){
+    // node: Var / VarName / RankVar ; returns display symbol
+    var key=varKey(node);
+    var got=L.lookup(env,key);
+    if(got) return got;
+    if(node.type==='Var'){L.free.add(node.name);return node.name;}
+    if(node.type==='VarName')return 'ne·'+node.r.name;
+    if(node.type==="RankVar") return sym(env,L,node.v);
+    return "?";
+  }
+  function quantSym(op){ return op==="ma"?"∀":op==="me"?"∃":"∃!"; }
+  function connSym(op){ return {pa:"∧",po:"∨",pe:"→",pi:"↔"}[op]; }
+
+  Logic.prototype.OPDEF={
+    // din：普通谓词（黑箱）→ 展开为对其 ko 命题的动态（驴句）解释
+    din:function(L,n,env){
+      var ko=null;
+      for(var _i=n.args.length-1;_i>=0;_i--){ if(n.args[_i]&&n.args[_i].type==='Ko'){ ko=n.args[_i]; break; } }
+      if(!ko) return null;
+      var dyn=L._dynamizeAst(ko.f);
+      return L.form(dyn, env);
+    },
+    // 多数（most / 过半）：|A∩B| > |A∖B|
+    mos:function(L,n,env){
+      if(!n.args||n.args.length!==2) return null;
+      var A=L.term(n.args[0],env), B=L.term(n.args[1],env);
+      var na=L.fresh(), nc=L.fresh(), nd=L.fresh();
+      return "∃"+na+"∃"+nc+"∃"+nd+"( num("+A+", "+na+") ∧ num(("+A+" ∩ "+B+"), "+nc+") ∧ subta("+na+", "+nc+", "+nd+") ∧ mel("+nc+", "+nd+") )";
+    }
+  };
+  Logic.prototype.term=function(n,env){
+    var self=this;
+    function T(x){return self.term(x,env);}
+    switch(n.type){
+      case "Var": case "VarName": case "RankVar": return sym(env,this,n);
+      case "Mo": self.free.add("_"); return "_";
+      case "Tu": { var _tu=self.lookup(env,"tu"); return _tu!=null?_tu:"«tu»"; }
+      case "Na": return "c⟨"+(n.r? n.r.name : T(n.term))+"⟩";
+      case "Ko": return "["+this.form(n.f,env)+"]";
+      case "Ni": return "("+n.head.name+" ∧ ¬"+n.neg.name+")"+(n.args.length?"⟨"+n.args.map(T).join(",")+"⟩":"");
+      case "Le": return "ι⟨"+n.r.name+"⟩";
+      case "LeNum": return String(n.num.value);
+      case "List": return "⟪di…do as predicate argument only (distribution); use si for a set⟫";
+      case "RelClause": {
+        var tuv=this.fresh(); var e2=env.concat([{tu:tuv}]);
+        var body=this.form(n.clause,e2);
+        var head=n.head==="si"?"{":"ι⟨";
+        return head+n.r.name+" | "+body+(n.head==="si"?"}":"⟩");
+      }
+      case "SiAbs": {
+        var k=this.fresh(); var e2=env.concat([{}]); e2[e2.length-1][varKey(n.v)]=k;
+        return "{"+k+" | "+this.form(n.f,e2)+"}";
+      }
+      case "SiSimple": { var x=this.fresh(); return "{"+x+" | "+n.r.name+"("+x+")}"; }
+      case "Grp": if(n.clause){ var _gv=this.fresh(); var _ge=env.concat([{tu:_gv}]); return "{"+_gv+"|"+n.r.name+"("+_gv+") ∧ "+this.form(n.clause,_ge)+"}"; } return (n.det==="le")? (n.num? ("σ⟨"+n.num.value+"·"+n.r.name+"⟩") : ("ι⟨"+n.r.name+"⟩")) : (n.num? ("⟨"+(n.atleast?"≥":"")+n.num.value+"·"+n.r.name+"⟩") : ("{x|"+n.r.name+"(x)}"));
+      case "Ku": return "⟨"+T(n.a)+", "+T(n.b)+"⟩";
+      case "Su": return "("+T(n.a)+" ∪ "+T(n.b)+")";
+      case "Se": return "("+T(n.a)+" ∩ "+T(n.b)+")";
+      case "Ord": {
+        var _m=n.num.value-1;
+        if(n.num.value<1) return "«ordinal must be >=1»";
+        var _ov=this.fresh();
+        if(n.r) return "ι⟨"+n.r.name+" | #{y≺"+_ov+" : "+n.r.name+"(y)} = "+_m+"⟩";
+        return "ι⟨"+_ov+" | #{y≺"+_ov+"} = "+_m+"⟩";
+      }
+      case "FeTerm": return n.ord? ("V≤"+n.ord.value) : "U";
+      case "Da": { var _idx=n.n?n.n.value:1; var _j=this.dstack.length-_idx; if(_j<0||_j>=this.dstack.length) return "«da:"+_idx+" out of range»"; return this.dstack[_j].name; }
+      case "RawQuote": return "⌜"+n.text+"⌝";
+      case "QuoteStruct": {
+        var _sf=new Set(this.free), _sd=this.dstack; this.dstack=[];
+        var _parts=(n.fs||[]).map(function(f){return self.form(f,[]);});
+        this.dstack=_sd; this.free=_sf;
+        var _dp=(n.domains&&n.domains.length)?("@"+n.domains.join(" @")+" ; "):"";
+        return "⌜"+_dp+_parts.join(" ; ")+"⌝"+(n.implicit?"〔fu omitted〕":"");
+      }
+      case "En": return "N⟨"+n.name+"⟩";
+      case "Quote": case "RawQuote": return "⌜"+n.text+"⌝";
+      
+      case "Len": return "ι⟨N⟨"+n.name+"⟩⟩";
+      case "Mark": return "["+n.tag+"]"+T(n.term);
+      case "R": return n.r? n.r.name : n.name;
+      default: return "«"+n.type+"»";
+    }
+  };
+
+  function cardStr(L,xx,N){
+    N=Number(N);
+    if(!isFinite(N) || N<0) return "«illegal cardinality»";
+    if(N>MAX_SAFE_N) return "|"+xx+"|=«too large:"+N+"»";
+    if(N===0){const z=L.fresh();return '(¬∃'+z+'('+z+' ∈ '+xx+'))';}
+    if(N<=SMALL_N) return cntStr(L,xx,N);
+    return "|"+xx+"|="+N;
+  }
+  function cntStr(L,xx,N){N=Number(N);if(N===0)return "(\u00ac\u2203z(z \u2208 "+xx+"))";var ws=[];for(var i=0;i<N;i++)ws.push(L.fresh());var parts=ws.map(function(w){return "("+w+" \u2208 "+xx+")";});for(var i=0;i<N;i++)for(var j=i+1;j<N;j++)parts.push("("+ws[i]+"\u2260"+ws[j]+")");var z=L.fresh();parts.push("\u2200"+z+"( ("+z+" \u2208 "+xx+") \u2192 ("+ws.map(function(w){return z+"="+w;}).join(" \u2228 ")+") )");return "\u2203"+ws.join("\u2203")+"( "+parts.join(" \u2227 ")+" )";}
+  function atLeastStr(L,xx,N){
+    N=Number(N);
+    if(!isFinite(N)||N<0) return "«illegal cardinality»";
+    if(N>MAX_SAFE_N) return "|"+xx+"|≥«too large:"+N+"»";
+    if(N===0) return "⊤";
+    if(N===1){const z=L.fresh();return '(∃'+z+'('+z+' ∈ '+xx+'))';}
+    if(N<=SMALL_N){
+      var ws=[]; for(var i=0;i<N;i++) ws.push(L.fresh());
+      var parts=ws.map(function(w){return "("+w+" ∈ "+xx+")";});
+      for(var a=0;a<N;a++)for(var b=a+1;b<N;b++)parts.push("("+ws[a]+"≠"+ws[b]+")");
+      return "∃"+ws.join("∃")+"( "+parts.join(" ∧ ")+" )";
+    }
+    return "|"+xx+"|≥"+N;
+  }
+  Logic.prototype.form=function(n,env){
+    var self=this;
+    function F(x){return self.form(x,env);}
+    function T(x){return self.term(x,env);}
+    var binds=[];
+    function XT(t){ return self.extractTerm(t, binds); }
+    function W(core){
+      if(!binds.length) return core;
+      var ex=binds.map(function(b){return "∃"+b.v;}).join("");
+      var cs=binds.map(function(b){ var setb; if(b.clause){ var _ev=self.fresh(); var _ee=env.concat([{tu:_ev}]); setb="{"+_ev+"|"+b.r.name+"("+_ev+") \u2227 "+self.form(b.clause,_ee)+"}"; } else { setb="{x|"+b.r.name+"(x)}"; } var s=b.v+" \u2286 "+setb; if(!b.num)s+=' ∧ '+b.v+' ≠ ∅'; if(b.num) s=s+" \u2227 "+(b.atleast?atLeastStr(self,b.v,b.num.value):cardStr(self,b.v,b.num.value)); return s; });
+      return ex+"( "+cs.join(" ∧ ")+" ∧ "+core+" )";
+    }
+    switch(n.type){
+      case "True": return "⊤";
+      case "Push": return "⤒";
+      case "Dup": { var _s=this.form(n.f,env); var _nm="P"+(this.dstack.length+1); this.dstack.push({name:_nm,str:_s}); return _nm+" ≔ "+_s; }
+      case "Reset": { this.dstack=[]; return "↺ "+this.form(n.f,env); }
+      case "EnApply": { if(n.args.some(a=>a.type==='List'))return self.listExpand(n,env); var args=n.args.map(function(g){return T(XT(g));}); return W("N⟨"+n.name+"⟩"+(args.length?("("+args.join(", ")+")"):"()")); }
+      case "False": return "⊥";
+      case "Not": if(n.f.type==='Group')return F({type:'Not',f:n.f.f}); if(n.f&&n.f.type==="Annot"){ return F({type:"Annot",side:n.f.side,f:{type:"Not",f:n.f.f}}); } return "¬("+F(n.f)+")";
+      case "Conn": return "("+F(n.a)+" "+connSym(n.op)+" "+F(n.b)+")";
+      case "DiF": return "("+n.items.map(F).join(" ∧ ")+")";
+      case "Quant": {
+        var k=this.fresh(); var e2=env.concat([{}]); e2[e2.length-1][varKey(n.v)]=k;
+        var rank = n.v.type==="RankVar" ? (n.v.ord?(":ord≤"+n.v.ord.value):":U") : "";
+        return quantSym(n.op)+k+rank+"("+this.form(n.f,e2)+")";
+      }
+      case "Rel": { var a=T(XT(n.a)), b=T(XT(n.b)); var s={la:"=",li:"⊆",lu:"∈"}[n.op]; return W("("+a+" "+s+" "+b+")"); }
+      case "Group": return F(n.f);
+      case "Pragma": { if(n.term){ var tt=T(XT(n.term)); return W("⟨"+n.tag+" "+tt+"⟩("+F(n.f)+")"); } return "⟨"+n.tag+"⟩ "+F(n.f); }
+      case "Annot": { var side=n.side.type==="Pred" ? n.side.r.name+"("+n.side.args.map(function(g){return g.type==="Ko"?"["+self.form(g.f,env)+"]":T(g);}).join(", ")+")" : F(n.side); return F(n.f)+" ⟨aside: "+side+"⟩"; }
+      case "Project": return F(n.f);
+      case "Domain": return "@"+n.d;
+      case "Pred": { if(n.args.some(function(a){return a.type==="List";})){ return self.listExpand(n,env); }
+        if(self.opMod==='unfold' && n.r && n.r.name && Logic.prototype.OPDEF && Logic.prototype.OPDEF[n.r.name]){ var u=Logic.prototype.OPDEF[n.r.name](self,n,env); if(u!=null) return u; }
+        var args=n.args.map(function(g){return T(XT(g));}); var core=n.r.name+"("+args.join(", ")+")"; return W(core); }
+      case "PredV": { if(n.args.some(function(a){return a.type==="List";})){ return self.listExpand(n,env); } var args=n.args.map(function(g){return T(XT(g));}); var core=sym(env,this,n.v)+(args.length?("("+args.join(", ")+")"):""); return W(core); }
+      case "Ka": { function P(t){ return t.type==="Ko" ? self.form(t.f,env) : T(XT(t)); } return W("("+P(n.a)+" ⊨ "+P(n.b)+")"); }
+      case "UnivApply": return W("U("+T(XT(n.t))+")");
+      case "Distribute": {
+        var kd=this.fresh(); var e2=env.concat([{}]); e2[e2.length-1][varKey(n.v)]=kd; var inner=this.form(n.f,e2);
+        var tt=XT(n.t);
+        return W("∀"+kd+"( ("+kd+" ∈ "+T(tt)+") → "+inner+" )");
+      }
+      case "AtLeast": return this.expandNum(n,env,true);
+      case "NumQuant": return this.expandNum(n,env,false);
+      case 'And':return '('+n.parts.map(F).join(' ∧ ')+')';
+      case 'LetHead': {
+        const rhs=T(XT(n.t)), k=this.fresh(), frame={}; frame[varKey(n.v)]=k;
+        return W('∃'+k+'( ('+k+' = '+rhs+') ∧ '+self.form(n.f,env.concat([frame]))+' )');
+      }
+      case "Pu": return this.expandPu(n,env);
+      default: return "«"+n.type+"»";
+    }
+  };
+
+  // 把项 T 里出现的 sa-群体（Grp det=sa）提升为该公式层的 ∃X 绑定；递归进项构造子。
+  Logic.prototype.listExpand=function(n,env){
+    var self=this;
+    var sets=n.args.map(function(a){ return a.type==="List"? a.items : [a]; });
+    var combos=[[]];
+    sets.forEach(function(opts){ var nc=[]; combos.forEach(function(pre){ opts.forEach(function(x){ nc.push(pre.concat([x])); }); }); combos=nc; });
+    var parts=combos.map(function(combo){ return self.form({type:n.type, r:n.r, name:n.name, v:n.v, args:combo}, env); });
+    return parts.length===1? parts[0] : "("+parts.join(" ∧ ")+")";
+  };
+
+  Logic.prototype.extractTerm=function(t,binds){
+    if(!t) return t;
+    switch(t.type){
+      case "Grp":
+        if(t.det==="sa"){ var v="X"+(this.pk=(this.pk||0)+1); binds.push({v:v,r:t.r,num:t.num,atleast:t.atleast,clause:t.clause}); return {type:"Var",name:v}; }
+        return t;
+      case "Ku": return {type:"Ku", a:this.extractTerm(t.a,binds), b:this.extractTerm(t.b,binds)};
+      case "Su": return {type:"Su", a:this.extractTerm(t.a,binds), b:this.extractTerm(t.b,binds)};
+      case "Se": return {type:"Se", a:this.extractTerm(t.a,binds), b:this.extractTerm(t.b,binds)};
+      case "Mark": return {type:"Mark", tag:t.tag, term:this.extractTerm(t.term,binds)};
+      case "Na": return t.term? {type:"Na", term:this.extractTerm(t.term,binds)} : t;
+      default: return t;
+    }
+  };
+
+  Logic.prototype.expandNum=function(n,env,atleast){
+    var self=this; var m=n.n.value; var key=varKey(n.v);
+    if(!isFinite(m) || m<0) return "«illegal numeral»";
+    if(atleast && m===0)return '⊤';
+    if(!atleast && m===0){
+      var z=this.fresh(); var e0=env.concat([{}]); e0[e0.length-1][key]=z;
+      return "¬∃"+z+"("+this.form(n.f,e0)+")";
+    }
+    // 大 N 作宏，避免 O(N^2) 展开爆炸、并防呆超大数
+    if(m > SMALL_N){
+      var km=this.fresh(); var em=env.concat([{}]); em[em.length-1][key]=km;
+      return (atleast?"∃^{≥":"∃^{=")+m+"}"+km+"("+this.form(n.f,em)+")";
+    }
+    var syms=[]; var conj=[];
+    for(var i=0;i<m;i++){ var s=this.fresh(); syms.push(s); var e2=env.concat([{}]); e2[e2.length-1][key]=s; conj.push(this.form(n.f,e2)); }
+    var parts=[];
+    if(conj.length) parts.push("("+conj.join(" ∧ ")+")");
+    var distinct=[];
+    for(var a=0;a<syms.length;a++)for(var b=a+1;b<syms.length;b++) distinct.push(syms[a]+"≠"+syms[b]);
+    if(distinct.length) parts.push("("+distinct.join(" ∧ ")+")");
+    if(!atleast){
+      var z2=this.fresh(); var ez=env.concat([{}]); ez[ez.length-1][key]=z2;
+      var disj=syms.map(function(s){return z2+"="+s;}).join(" ∨ ");
+      parts.push("∀"+z2+"(("+this.form(n.f,ez)+") → ("+disj+"))");
+    }
+    return "∃"+syms.join("∃")+"("+parts.join(" ∧ ")+")";
+  };
+
+  Logic.prototype.expandPu=function(n,env){
+    var self=this; var SLOT=["mo","te","ti","to"];
+    // 在 mi 子句体树上递归：RoClause 叶子由 leaf() 渲染；Not/Conn/Group 保留结构
+    function walk(node, leaf){
+      if(!node) return "";
+      switch(node.type){
+        case "RoClause": return leaf(node);
+        case "Not": return "¬("+walk(node.f,leaf)+")";
+        case "Group": return walk(node.f,leaf);
+        case "And": return node.parts.map(function(p){return walk(p,leaf);}).join(" ∧ ");
+        case "Conn": return "("+walk(node.a,leaf)+" "+connSym(node.op)+" "+walk(node.b,leaf)+")";
+        case "Pu": return self.expandPu(node, env);
+        default: return "«"+node.type+"»";
+      }
+    }
+    // 叶子渲染器：mo→moSym；无 mo 且未显式提到该头(autoKey)且允许前插时，把 headSym 当首元前插
+    function makeLeaf(e, headSym, autoKey, autoPrepend, moSym){
+      function render(c){
+        var listAt=-1;
+        for(var li=0;li<c.args.length;li++) if(c.args[li]&&c.args[li].type==="List"){listAt=li;break;}
+        if(listAt>=0){
+          return "("+c.args[listAt].items.map(function(item){var aa=c.args.slice();aa[listAt]=item;return render({r:c.r,args:aa});}).join(" ∧ ")+")";
+        }
+        var hasMo=false, mentions=false, rendered=[];
+        for(var i=0;i<c.args.length;i++){ var a=c.args[i];
+          if(a && a.type==="Mo"){ hasMo=true; rendered.push(null); }
+          else { rendered.push(self.term(a,e)); if(autoKey && varKey(a)===autoKey) mentions=true; }
+        }
+        var outArgs=rendered.map(function(s){ return s===null? moSym : s; });
+        if(!hasMo && autoPrepend && !mentions) outArgs=[headSym].concat(outArgs);
+        return c.r.name+"("+outArgs.join(", ")+")";
+      }
+      return render;
+    }
+    // 事件模式：mi V … lo（隐事件变量 k）
+    if(n.bind){ var k=this.fresh(); var e2=env.concat([{}]); e2[e2.length-1][varKey(n.v)]=k;
+      return "∃"+k+"("+walk(n.body, makeLeaf(e2,k,varKey(n.v),true,k))+")"; }
+    // 隐事件：mi 后无项（绑 ta 作事件变量）
+    if(n.heads.length===0){ var ke=this.fresh(); var e3=env.concat([{}]); e3[e3.length-1]["ta"]=ke;
+      return "∃"+ke+"("+walk(n.body, makeLeaf(e3,ke,"ta",true,ke))+")"; }
+    // 项行绑定
+    var e4=env, syms=[];
+    for(var i=0;i<n.heads.length;i++){ var kk=this.fresh(); var key=n.heads[i].v?varKey(n.heads[i].v):SLOT[i]; e4=e4.concat([{}]); e4[e4.length-1][key]=kk; syms.push(kk); }
+    var eqs=[]; for(var j=0;j<n.heads.length;j++) eqs.push("("+syms[j]+" = "+self.term(n.heads[j].t,e4)+")");
+    var bodyCore;
+    if(n.heads.length===1){ bodyCore=walk(n.body, makeLeaf(e4,syms[0],(n.heads[0].v?varKey(n.heads[0].v):SLOT[0]),true,syms[0])); }
+    else { bodyCore=walk(n.body, makeLeaf(e4,syms[0],null,false,syms[0])); } // 多头：不自动前插，mo→第1头
+    return syms.map(function(x){return "∃"+x;}).join("")+"( "+eqs.concat([bodyCore]).join(" ∧ ")+" )";
+  };
+
+
+  // ---- Layer1: iota presupposition (bare le R / le R-no-num -> ∃!x R(x)) ----
+  Logic.prototype.iotaPresup=function(root){
+    var self=this, out=[];
+    function nameOf(x){ return x.r&&x.r.name ? x.r.name : (x.name||'?'); }
+    function walk(x){
+      if(x==null||typeof x!=='object') return;
+      if(Array.isArray(x)){ x.forEach(walk); return; }
+      if(x.type==='Le'){ var v=self.fresh(); out.push('∃!'+v+'('+nameOf(x)+'('+v+'))'); }
+      else if(x.type==='Grp' && x.det==='le' && !x.num){ var v2=self.fresh(); out.push('∃!'+v2+'('+nameOf(x)+'('+v2+'))'); }
+      for(var k in x){ if(k==='type') continue; walk(x[k]); }
+    }
+    walk(root); return out;
+  };
+  // ---- dynamic rendering: DPL-style; antecedent ∃ used in consequent -> ∀ pair ----
+  Logic.prototype._dynamizeAst=function(root){
+    function vk(v){ if(!v) return null; if(v.type==='Var') return v.name; if(v.type==='VarName') return 'ne:'+v.r.name; if(v.type==='RankVar') return vk(v.v); return null; }
+    function occ(n,k){ if(n==null||typeof n!=='object') return false; if(Array.isArray(n)) return n.some(function(x){return occ(x,k);}); if(n.type==='Var') return n.name===k; if(n.type==='Quant'&&vk(n.v)===k) return false; for(var q in n){ if(q!=='type'&&occ(n[q],k)) return true; } return false; }
+    function colMe(n,l){ if(n==null||typeof n!=='object') return; if(Array.isArray(n)){n.forEach(function(x){colMe(x,l);});return;} if(n.type==='Quant'&&n.op==='me') l.push(n); for(var k in n){ if(k!=='type') colMe(n[k],l);} }
+    function strip(n,keys){ if(n==null||typeof n!=='object') return n; if(Array.isArray(n)) return n.map(function(x){return strip(x,keys);}); if(n.type==='Quant'&&n.op==='me'&&keys.has(vk(n.v))) return strip(n.f,keys); var o={}; for(var k in n){ o[k]=(k==='type')?n[k]:strip(n[k],keys);} return o; }
+    var self=this;
+    function go(n){
+      if(n==null||typeof n!=='object') return n;
+      if(Array.isArray(n)) return n.map(go);
+      var o={}; for(var k in n){ o[k]=(k==='type')?n[k]:go(n[k]); }
+      if(o.type==='Conn'&&o.op==='pe'){
+        var a=o.a,b=o.b,l=[]; colMe(a,l); var vb={},ord=[];
+        for(var i=0;i<l.length;i++){ var kk=vk(l[i].v); if(occ(b,kk)&&!(kk in vb)){ vb[kk]=l[i].v; ord.push(kk);} }
+        if(ord.length){ var keys=new Set(ord); var core={type:'Conn',op:'pe',a:strip(a,keys),b:b}; for(var j=ord.length-1;j>=0;j--){ core={type:'Quant',op:'ma',v:vb[ord[j]],f:core}; } return core; }
+      }
+      return o;
+    }
+    return go(root);
+  };
+
+  // ---- B1: cross-sentence dynamic run (DRT-style); hoist an earlier ∃ to bind a later pronoun ----
+  Logic.prototype._renderDynamicRun=function(items){
+    var self=this;
+    function vk(v){ if(!v)return null; if(v.type==='Var')return v.name; if(v.type==='VarName')return 'ne:'+v.r.name; if(v.type==='RankVar')return vk(v.v); return null; }
+    function freeVars(n,bound,out){ if(n==null||typeof n!=='object')return; if(Array.isArray(n)){n.forEach(function(x){freeVars(x,bound,out);});return;} if(n.type==='Var'){if(!bound[n.name])out[n.name]=1;return;} if(n.type==='VarName'){var k='ne:'+n.r.name;if(!bound[k])out[k]=1;return;} if(n.type==='RankVar'){freeVars(n.v,bound,out);return;} if(n.type==='Quant'){var b2={};for(var q in bound)b2[q]=bound[q];b2[vk(n.v)]=1;freeVars(n.f,b2,out);return;} for(var kk in n){if(kk!=='type')freeVars(n[kk],bound,out);} }
+    function posMe(n,acc){ if(n==null||typeof n!=='object')return; if(n.type==='Quant'){ if(n.op==='me')acc.push(n); posMe(n.f,acc); return; } if(n.type==='And'){n.parts.forEach(function(p){posMe(p,acc);});return;} if(n.type==='Conn'&&n.op==='pa'){posMe(n.a,acc);posMe(n.b,acc);return;} if(n.type==='Group'){posMe(n.f,acc);return;} }
+    function strip(n,key){ if(n==null||typeof n!=='object')return n; if(Array.isArray(n))return n.map(function(x){return strip(x,key);}); if(n.type==='Quant'&&n.op==='me'&&vk(n.v)===key)return strip(n.f,key); var o={}; for(var k in n){o[k]=(k==='type')?n[k]:strip(n[k],key);} return o; }
+    function renderOne(it){ if(it.type==='Domain')return self.form(it,[]); var a=self._dynamizeAst(it); var s=self.form(a,[]); var pp=self.iotaPresup(a); if(pp.length)s=pp.join(' ∧ ')+' ∧ '+s; return s; }
+    var itemFree=[], itemMe=[];
+    for(var i=0;i<items.length;i++){ var fv={}; if(items[i].type!=='Domain')freeVars(items[i],{},fv); itemFree.push(fv); var ms=[]; posMe(items[i],ms); itemMe.push(ms); }
+    var hoist=[], seen={};
+    for(var i=0;i<items.length;i++){ for(var m=0;m<itemMe[i].length;m++){ var kv=vk(itemMe[i][m].v); for(var j=i+1;j<items.length;j++){ if(itemFree[j][kv]&&!seen[kv]){ seen[kv]=1; hoist.push({key:kv,v:itemMe[i][m].v}); } } } }
+    if(!hoist.length) return items.map(renderOne);
+    if(items.some(function(it){return it.type==='Domain';})) return items.map(renderOne);
+    var merged = items.length===1 ? items[0] : {type:'And',parts:items.slice()};
+    for(var h=0;h<hoist.length;h++) merged=strip(merged,hoist[h].key);
+    for(var h2=0;h2<hoist.length;h2++) merged={type:'Quant',op:'me',v:hoist[h2].v,f:merged};
+    merged=self._dynamizeAst(merged);
+    var body=self.form(merged,[]); var pp=self.iotaPresup(merged); if(pp.length)body=pp.join(' ∧ ')+' ∧ '+body;
+    return [body];
+  };
+
+  Logic.prototype.text=function(ast){
+    var self=this;
+    if(ast.type==="Text"){
+      var _mode="core", _parts=[], _items=ast.items, _i2=0;
+      function _isFormula(it){ return it.type!=="Profile"&&it.type!=="Reset"&&it.type!=="Phatic"&&it.type!=="Interj"&&it.type!=="BaseDecl"; }
+      while(_i2<_items.length){
+        var it=_items[_i2];
+        if(it.type==="Profile"){ _mode=it.name; _parts.push("["+it.name+"]"); _i2++; continue; }
+        if(it.type==="Interj"){ _parts.push("❖"+it.kind); _i2++; continue; }
+        if(it.type==="Phatic"){ _parts.push("❖o "+it.yv); _i2++; continue; }
+        if(it.type==="BaseDecl"){ _parts.push("[base"+(it.num?it.num.value:"reset")+"]"); _i2++; continue; }
+        if(it.type==="Reset"){ _mode="core"; _parts.push(self.form(it,[])); _i2++; continue; }
+        if(_mode==="dynamic"){
+          var _run=[]; while(_i2<_items.length && _isFormula(_items[_i2])){ _run.push(_items[_i2]); _i2++; }
+          var _outs=self._renderDynamicRun(_run);
+          for(var _r=0;_r<_outs.length;_r++) _parts.push("[dynamic] "+_outs[_r]);
+          continue;
+        }
+        var _s=self.form(it,[]);
+        if(it.type!=="Domain"){ var _pp=self.iotaPresup(it); if(_pp.length) _s=_pp.join(" ∧ ")+" ∧ "+_s; }
+        _parts.push(_s); _i2++;
+      }
+      return _parts.join("  ;  ");
+    }
+    // single node: try formula, else term
+    var s;
+    try { s=this.form(ast,[]); } catch(e){ s="«err»"; }
+    if(s && s.indexOf("«")===0){ try{ s=this.term(ast,[]); }catch(e2){ s="?"; } }
+    if(this.free && this.free.size) s += " 〔open formula: "+Array.from(this.free).join(",")+"; no truth value〕";
+    return s;
+  };
+
+  function logic(ast, opts){ var L=new Logic(opts); return L.text(ast); }
+
+  var api={parse:parse,parseTerm:parseTerm,format:fmt,tokenize:tokenize,classify:classify,logic:logic};
+  if(typeof module!=="undefined"&&module.exports){module.exports=api;}
+  global.InfloraParser=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script>
+<script>
+var EXAMPLES = [
+  [
+    "dik le hil pu kom le mik fu",
+    "结构化引述 pu…fu：他说出原文 kom le mik"
+  ],
+  [
+    "vok yu fin kat fin",
+    "引用词：\"kat\"这个词（文本项）"
+  ],
+  [
+    "kom le kat le pis",
+    "述谓 R T*：猫吃鱼"
+  ],
+  [
+    "mi le kat kom le pis lo",
+    "主语前置（mi…lo）：那只猫吃鱼"
+  ],
+  [
+    "ma ta pe kat ta mof ta",
+    "全称 ma + 蕴含 pe：所有猫都会死"
+  ],
+  [
+    "me ta pa kat ta som ta",
+    "存在 me + 合取 pa：有猫在睡"
+  ],
+  [
+    "mu ta kat ta",
+    "唯一存在 mu：恰有一只猫"
+  ],
+  [
+    "som le kat kom tu le pis",
+    "关系从句 tu：那只吃鱼的猫在睡"
+  ],
+  [
+    "som le hik",
+    "指示 hik：这个（近）在睡"
+  ],
+  [
+    "som le huk",
+    "指示 huk：那个（远）在睡"
+  ],
+  [
+    "pin le pis le huf",
+    "指示 huf：鱼在那里"
+  ],
+  [
+    "lu le mik si pop",
+    "成员∈ + 集合：我∈人类"
+  ],
+  [
+    "li si kat si zop",
+    "子集⊆：猫⊆动物"
+  ],
+  [
+    "lu le mik su si kat si zop",
+    "并集 su：我∈(猫∪动物)"
+  ],
+  [
+    "ka ko fi ko fa",
+    "蕴涵 ka：真⊨假"
+  ],
+  [
+    "mi te kun le for le sap pin le park kas ko kom le mik le bam lo",
+    "框架 mi(R3′)+kas + kun/pin：我在公园用叉子吃面包"
+  ],
+  [
+    "no ki pa fi fa lo",
+    "否定 + 定界 ki…lo：非(真且假)"
+  ],
+  [
+    "de ta si kat som ta",
+    "分配 de：每只猫都睡"
+  ],
+  [
+    "nu ge ta som ta",
+    "至少 nu：至少3个在睡"
+  ],
+  [
+    "be ta som ta",
+    "数量 Plan B：恰好2个在睡"
+  ],
+  [
+    "la le be le be",
+    "数个体 le Num：2=2"
+  ],
+  [
+    "vis le mik zi ge",
+    "序数 zi：我看见第三个"
+  ],
+  [
+    "ma ta lu le kat ta",
+    "二阶：猫的一切性质，P(kat) 记作 lu le kat ta"
+  ],
+  [
+    "ma fe ta la ta ta",
+    "fe + 累积宇宙 U：万物等于自身"
+  ],
+  [
+    "no la ku le mik le tik ku le tik le mik",
+    "有序对 ku：⟨我,你⟩≠⟨你,我⟩"
+  ],
+  [
+    "lu le mik na pop",
+    "跨层(语法可解·类型应报错)：我∈‘人类概念’"
+  ],
+  [
+    "ha kom le kat le pis",
+    "语用算子 ha：祈使「吃鱼」"
+  ],
+  [
+    "kom le mik ye le bam",
+    "焦点 ye（标在项上）：我吃的是面包；ye 标焦点项"
+  ],
+  [
+    "som ya le kat",
+    "话题 ya（标在项上）：至于那只猫，它在睡；ya 标话题项"
+  ],
+  [
+    "du kom le kat le pis",
+    "话语 du：压栈后陈述"
+  ],
+  [
+    "sif le mik na si ti kom le tik ti",
+    "内涵 na（know-what）：知道“你吃的是哪些”这个概念"
+  ],
+  [
+    "sif le mik na ko kom le tik le bam",
+    "内涵 na：知道“你吃了面包”这个思想（命题概念）"
+  ],
+  [
+    "ke kal le rum kom le mik le bam",
+    "插入语 ke（旁注）：我吃面包（顺带：房间热）；旁注不进真值"
+  ],
+  [
+    "no ke kal le rum kom le mik le bam",
+    "ke 跨否定：只否定主句，旁注“房间热”存活"
+  ],
+  [
+    "o ya",
+    "交际词：你好（o 独立词 + ya，中间空格）"
+  ],
+  [
+    "o yo",
+    "交际词：谢谢"
+  ],
+  [
+    "ah",
+    "语气词：惊讶"
+  ],
+  [
+    "mh",
+    "语气词：思考（唔…）"
+  ],
+  [
+    "hihih",
+    "语气词叠加：嘻嘻（h(Vh)+ 规则，越长越久）"
+  ],
+  [
+    "be ta som ta",
+    "恰好两个（东西）在睡（数词头须接显式变量）"
+  ],
+  [
+    "ma ta kom ta le bam",
+    "人人都吃面包（量词后须接显式变量）"
+  ],
+  [
+    "pot sa be pop le nap",
+    "复数群体·集体：两人共喝一杯"
+  ],
+  [
+    "bon di le malus le musa do",
+    "项列表·逐项：苹果和香蕉都好吃"
+  ],
+  [
+    "mi kun le mik le sap kas ko kom le mik le bam lo",
+    "mi 省略事件变量：用叉子吃面包（隐事件）"
+  ],
+  [
+    "mi le kat nal tu nar tu kom le pis ral tu mak tu lo",
+    "多重关系从句叠加(R5)：又黑又美的猫吃又红又大的鱼"
+  ],
+  [
+    "mi le kat som kom lo",
+    "mi 后跟任意项：让该(猫)满足后续子句（猫睡且吃）"
+  ],
+  [
+    "mi le pis ral mo kom le kat mo lo",
+    "mi+mo：mo（未知槽 _）被该项填充，同一项插到各子句任意位置（鱼：红、被猫吃）"
+  ],
+  [
+    "pot sa nu ge pop le nap",
+    "sa nu N 群体（至少 N）：至少3人共喝一杯（集体）"
+  ],
+  [
+    "vis le mik zi ge kat",
+    "zi Num R 序数：我看见第三只猫（ι 描述，序由语境给）"
+  ],
+  [
+    "mi le kat le pis mak mo ral te kom mo te lo",
+    "mi 项行绑定：猫(mo)黑、鱼(te)红、猫吃鱼——前4项可无名自动占 mo/te"
+  ],
+  [
+    "mi le kat ne rum le pis mak ne rum ral te kom ne rum te lo",
+    "mi 项行·有名：第1项命名 ne rum，第2项自动 te；mak(rum)、ral(鱼)、kom(rum,鱼)"
+  ],
+  [
+    "mi le kat kom mo po som mo lo",
+    "mi 子句析取 po：那只猫要么吃要么睡（绑定不丢）"
+  ],
+  [
+    "mi le kat kom mo no som mo lo",
+    "mi 子句内否定 no：猫在吃、没睡"
+  ],
+  [
+    "mi le kat ki kom mo po som mo lo no ral mo lo",
+    "mi 内 ki…lo 分组 + 否定：（吃或睡）且不红"
+  ],
+  [
+    "kom le kat mo",
+    "W1：mo 是匿名自由变元，可作任意论元洞（开公式、无真值）"
+  ],
+  [
+    "du som le kat put le mik da",
+    "跨句回指 du/da：猫在睡；我认为『上述这件事』（da→P1）"
+  ],
+  [
+    "ke zor le mik ko som le kat som le kat",
+    "测度·大概（内容词 zor）：猫大概在睡"
+  ],
+  [
+    "wa mik som le kat",
+    "话语环境 wa：设论域为 mik，后续顶层公式继承（wa D）"
+  ],
+  [
+    "du som le kat so rek",
+    "复位 so：先记 P1（猫在睡），清栈后另起「下雨」"
+  ],
+  [
+    "be yo ge ta som ta",
+    "科学计数 yo：恰好 2×10³＝2000 个在睡"
+  ],
+  [
+    "dat le mik le res kom tu le pis fo le hun",
+    "关系从句收尾 fo：把吃鱼的给狗（fo 让 le hun 归 dat，不被吞）"
+  ],
+  [
+    "ter ko mi zus kas ko rek lo ko som le kat",
+    "先骤然下雨，随后猫睡着。"
+  ],
+  [
+    "din ko ma ta pe pa fom ta me te pa asinus te hol ta te tuk ta te",
+    "驴句·din（普通谓词·黑箱）：每个养驴的农户都打他那头驴；勾「逻辑算子展开」得 ∀x∀y((fom∧asinus∧hol)→tuk)"
+  ],
+  [
+    "wi ma ta pe pa fom ta me te pa asinus te hol ta te tuk ta te",
+    "驴句·wi：同句用动态 profile（∀x∀y，全程生效）"
+  ],
+  [
+    "wi ma ta pe ki pa fom ta pa me te pa asinus te hol ta te me ti pa vas ti hol ta ti lo tuk ta te",
+    "驴句变体·双不定：养驴又养马的农户，打他的驴"
+  ],
+  [
+    "din ko ma ta pe pa fom ta me te pa asinus te hol ta te no tuk ta te",
+    "驴句变体·否定：没有农户打他养的驴（…→¬打）"
+  ],
+  [
+    "din ko me ta pa fom ta me te pa asinus te pa hol ta te tuk ta te",
+    "驴句变体·存在：某农户养驴并打它（∃）"
+  ],
+  [
+    "mos si kat si som",
+    "模糊数量·most：多数猫在睡；mos 不透明，展开为 |猫∩睡|>|猫∖睡|"
+  ],
+  [
+    "mul si kat",
+    "模糊程度·many：这群猫“多”；mul 语义模糊，mod 不强行展开"
+  ],
+  [
+    "lit si kat",
+    "模糊程度·few：这群猫“少”；lit 语义模糊，mod 不强行展开"
+  ],
+  [
+    "mi kik kas ko kom le mik le bam lo",
+    "副词·速度：我快些吃面包——副词即事件谓词 kik(e)，往前罗列、不碰动词"
+  ],
+  [
+    "mi te pin te le pastem kas ko (kuk ko kom le mik le bam) lo",
+    "复杂时态·内含：过去某刻我正吃面包（mi 锚 pastem＋内容进行体；内层 TAM 需括号分组）"
+  ],
+  [
+    "pas ko mi te pin te le rum kas ko kom le mik le bam lo",
+    "复杂时态·TAM 套框架外：过去、在房间里我吃面包（pas 作用于整个 mi…lo）"
+  ],
+  [
+    "din ko ma ta ma te pe pa kat ta pa hun te pa vis ta te vis te ta tuk ta te",
+    "交叉照应（Bach–Peters「飞行员」句的等价构造）：每对互相看见的猫狗，猫打狗（din 普通谓词内的 ko 命题一次绑两侧）"
+  ],
+  [
+    "mos si fom si lup",
+    "比例量词 most：多数农户慢；mos 默认不透明，勾「逻辑算子展开」得 |A∩B|>|A∖B|"
+  ],
+  [
+    "num sa ge pom le ge",
+    "数量·计数：那 3 个苹果的数量是 3（数不同的成员，正常）"
+  ],
+  [
+    "num si ta la ta le ge le ga",
+    "经典坑·重复元素塌陷：{x|x=3} 的数量是 1（“三个 3”被集合外延塌成一个）"
+  ]
+];
+var P = window.InfloraParser;
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+
+// ---- 树状图：节点标签 + 子节点 ----
+function labelFor(n){
+  var t=n.type;
+  switch(t){
+    case "Text":return "Text";
+    case "True":return "⊤ True"; case "False":return "⊥ False";
+    case "Not":return "¬ Not"; 
+    case "Conn":return "Conn " + ({pa:"∧",po:"∨",pe:"→",pi:"↔"}[n.op]);
+    case "And":return "And ∧";
+    case "DiF":return "di…do 公式组";
+    case "Dup":return "Dup 压栈";
+    case "Reset":return "Reset 复位";
+    case "Quant":return ({ma:"∀",me:"∃",mu:"∃!"}[n.op]) + " " + n.op;
+    case "Rel":return "Rel " + ({la:"=",li:"⊆",lu:"∈"}[n.op]);
+    case "Ka":return "Ka ⊨"; case "Group":return "ki … lo"; case "Annot":return "ke 旁注(插入语)";
+    case "Distribute":return "de 分配"; case "AtLeast":return "nu 至少";
+    case "UnivApply":return "fe 施用";
+    case "Pred":return "R: " + n.r.name + "  /" + n.args.length + (n.svo?"  (SVO)":"");
+    case "PredV":return "V 施用  /" + n.args.length;
+    case "NumQuant":return "数量 恰好 " + n.n.value + (n.form==="si"?" (si)":"");
+    case "Pu":return "mi 框架 (R3′)"+(n.implicit?" ·隐事件":"");
+    case "RoClause":return "角色 " + n.r.name;
+    case "Le":return "le 那个";
+    case "LeNum":return "数个体 " + n.num.value;
+    case "RelClause":return n.head + " 关系从句";
+    case "SiAbs":return "si 集合 {…}"; case "SiSimple":return "si R";
+    case "Na":return "na 概念"; case "Ko":return "ko 命题"; case "Ni":return "ni 非-R";
+    case "Ku":return "ku 对"; case "Su":return "su ∪"; case "Se":return "se ∩";
+    case "Grp":return ({le:"群体(定)",sa:"群体 sa"}[n.det]||"群体")+(n.num?(" "+n.num.value):"")+" "+n.r.name;
+    case "Ord":return "序数 " + n.num.value; case "FeTerm":return "fe" + (n.ord?"≤"+n.ord.value:"");
+    case "Da":return "da" + (n.n?" "+n.n.value:""); case "En":return "en " + n.name; case "Len":return "len";
+    case "Mo":return "mo"; case "Tu":return "tu";
+    case "Phatic":return "交际 o "+n.yv; case "Interj":return "语气 "+n.kind;
+    case "Mark":return (n.tag==="ya"?"话题 ya":"焦点 ye") + " 标记";
+    case "R":return n.name; case "Var":return n.name; case "VarName":return "ne " + n.r.name;
+    case "RankVar":return "fe" + (n.ord?"≤"+n.ord.value:"") + " V";
+    case "Num":return "Num " + n.value;
+    case "Pragma":return "语用 " + n.tag; case "Push":return "du ⤒"; case "BaseDecl":return "进制 " + (n.num?n.num.value:"复位");
+    default:return t;
+  }
+}
+function kidsFor(n){
+  var t=n.type;
+  function K(role,node){return {role:role,node:node};}
+  switch(t){
+    case "Text":return n.items.map(function(it,i){return K("S"+(i+1),it);});
+    case "Not":return [K("",n.f)];
+    case "Conn":return [K("a",n.a),K("b",n.b)];
+    case "And":return n.parts.map(function(p,i){return K("项"+(i+1),p);});
+    case "DiF":return n.items.map(function(p,i){return K("F"+(i+1),p);});
+    case "Dup":return [K("F",n.f)];
+    case "Reset":return [K("F",n.f)];
+    case "Quant":return [K("var",n.v),K("body",n.f)];
+    case "Rel":return [K("a",n.a),K("b",n.b)];
+    case "Ka":return [K("p",n.a),K("q",n.b)];
+    case "Group":return [K("",n.f)];
+    case "Annot":return [K("旁注",n.side),K("主句",n.f)];
+    case "Distribute":return [K("V",n.v),K("T",n.t),K("F",n.f)];
+    case "AtLeast":return [K("N",n.n),K("V",n.v),K("F",n.f)];
+    case "UnivApply":return [K("T",n.t)];
+    case "Pred":return n.args.map(function(a,i){return K("arg"+(i+1),a);});
+    case "PredV":return [K("V",n.v)].concat(n.args.map(function(a,i){return K("arg"+(i+1),a);}));
+    case "NumQuant":return [K("N",n.n),K("V",n.v),K("F",n.f)];
+    case "Pu":{ var pk=[]; if(n.bind&&n.v) pk.push(K("事件V",n.v)); if(n.heads&&n.heads.length){ n.heads.forEach(function(h,i){ pk.push(K("头"+(i+1),h.t)); if(h.v) pk.push(K("名"+(i+1),h.v)); }); } if(n.body) pk.push(K("体",n.body)); return pk; }
+    case "RoClause":return n.args.map(function(a,i){return K("arg"+(i+1),a);});
+    case "Le":case "SiSimple":return [K("R",n.r)];
+    case "List":return n.items.map(function(it,i){return K("项"+(i+1),it);});
+    case "Grp":return (n.num?[K("N",n.num)]:[]).concat([K("R",n.r)]).concat(n.clause?[K("F_tu",n.clause)]:[]);
+    case "Na":return n.r?[K("R",n.r)]:[K("项",n.term)];
+    case "RelClause":return [K("R",n.r),K("F_tu",n.clause)];
+    case "SiAbs":return [K("V",n.v),K("F",n.f)];
+    case "Ko":return [K("F",n.f)];
+    case "Ni":return [K("Rneg",n.neg),K("Rhead",n.head)].concat(n.args.map(function(a,i){return K("arg"+(i+1),a);}));
+    case "Ku":case "Su":case "Se":return [K("a",n.a),K("b",n.b)];
+    case "Pragma":return [K("",n.f)];
+    case "Mark":return [K("项",n.term)];
+    default:return [];
+  }
+}
+function isLeaf(n){ return kidsFor(n).length===0; }
+function nodeHTML(n){
+  var k=kidsFor(n);
+  var cls = isLeaf(n)?'nbox leaf':'nbox';
+  var lab = esc(labelFor(n));
+  var s='<li><div class="'+cls+'">'+lab+'</div>';
+  if(k.length){
+    s+='<ul>'+k.map(function(c){
+      // 在子节点框里加 role 前缀，保留关系信息
+      var childLab = (c.role? ('<span style="color:#8aa0bb">'+esc(c.role)+'</span> '):'') + esc(labelFor(c.node));
+      var cc = isLeaf(c.node)?'nbox leaf':'nbox';
+      var sub='';
+      var kk=kidsFor(c.node);
+      sub='<li><div class="'+cc+'">'+childLab+'</div>';
+      if(kk.length) sub+=renderKids(kk);
+      sub+='</li>';
+      return sub;
+    }).join('')+'</ul>';
+  }
+  s+='</li>';
+  return s;
+}
+function renderKids(k){
+  return '<ul>'+k.map(function(c){
+    var childLab=(c.role?('<span style="color:#8aa0bb">'+esc(c.role)+'</span> '):'')+esc(labelFor(c.node));
+    var cc=isLeaf(c.node)?'nbox leaf':'nbox';
+    var kk=kidsFor(c.node);
+    var sub='<li><div class="'+cc+'">'+childLab+'</div>';
+    if(kk.length) sub+=renderKids(kk);
+    sub+='</li>';
+    return sub;
+  }).join('')+'</ul>';
+}
+function treeHTML(ast){ return '<div class="tree"><ul>'+nodeHTML(ast)+'</ul></div>'; }
+function fitTree(){
+  var wrap=document.getElementById('tree'); if(!wrap) return;
+  var tree=wrap.querySelector('.tree');
+  if(tree) tree.style.transform='none';
+  wrap.style.height=''; wrap.style.overflow='';
+  if(!tree) return;
+  var avail=wrap.clientWidth-4;
+  var tw=tree.scrollWidth, th=tree.offsetHeight;
+  if(tw>avail+12){
+    var k=avail/tw, MIN=0.5, clip=(k<MIN);
+    if(clip) k=MIN;
+    tree.style.transformOrigin='top left';
+    tree.style.transform='scale('+k.toFixed(3)+')';
+    wrap.style.height=Math.round(th*k+10)+'px';
+    wrap.style.overflow=clip?'auto':'hidden';
+  }
+}
+
+function clsLabel(t){
+  if(t.cls==='lparen')return 'lp'; if(t.cls==='rparen')return 'rp';
+  if(t.cls==='real')return t.loan?'real(外来/复合)':'real(CVC)';
+  if(t.cls==='func')return 'func.'+t.kind;
+  if(t.cls==='num')return 'num';
+  if(t.cls==='nummark')return 'nummark.'+t.kind;
+  if(t.cls==='special')return 'special.'+t.kind;
+  return 'unknown';
+}
+function run(){
+  var txt=document.getElementById('inp').value;
+  var mode=document.querySelector('input[name=mode]:checked').value;
+  var r=(mode==='t')?P.parseTerm(txt):P.parse(txt);
+  // tokens
+  var toks=r.tokens||[];
+  var th='<table><tr><th>#</th><th>词</th><th>词类</th></tr>';var any=false;
+  for(var i=0;i<toks.length;i++){ if(toks[i].cls==='lparen'||toks[i].cls==='rparen')continue; any=true;
+    th+='<tr><td>'+(toks[i].pos+1)+'</td><td><code>'+esc(toks[i].raw)+'</code></td><td>'+esc(clsLabel(toks[i]))+'</td></tr>'; }
+  th+='</table>';
+  document.getElementById('toks').innerHTML= any?th:'<div class="empty">（无）</div>';
+  var st=document.getElementById('status'), lg=document.getElementById('logic'), tr=document.getElementById('tree');
+  if(!txt.trim()){ st.className='empty'; st.textContent='尚未解析 —— 请选择例句或输入句子。'; lg.className='logicbox empty'; lg.textContent='—'; tr.className='treewrap empty'; tr.style.height=''; tr.style.overflow=''; tr.textContent='—'; return; }
+  if(r.ok){
+    st.className='okbadge'; st.innerHTML='✓ 解析成功（'+(mode==='t'?'项 T':'公式 F')+'）';
+    var _din=document.getElementById('dinmod');
+    var _dopts={op:(_din&&_din.checked)?'unfold':'fold'};
+    var l; try{ l=P.logic(r.ast,_dopts); }catch(e){ l='（无法展开）'; }
+    lg.className='logicbox'; lg.textContent=l;
+    tr.className='treewrap'; tr.innerHTML=treeHTML(r.ast); fitTree();
+  }else{
+    st.className='err'; st.innerHTML='✗ '+esc(r.error.message);
+    lg.className='logicbox empty'; lg.textContent='—'; tr.className='treewrap empty'; tr.style.height=''; tr.style.overflow=''; tr.textContent='—';
+  }
+}
+function clr(){document.getElementById('inp').value='';run();}
+document.getElementById('exgrid').addEventListener('click',function(e){
+  var c=e.target.closest('.chip'); if(!c)return;
+  document.getElementById('inp').value=EXAMPLES[+c.getAttribute('data-i')][0];
+  autogrow(); run();
+});
+var inp=document.getElementById('inp');
+function autogrow(){ inp.style.height='auto'; var cap=Math.round(window.innerHeight*0.5); var h=Math.max(46,inp.scrollHeight); inp.style.height=Math.min(h,cap)+'px'; inp.style.overflowY=(h>cap)?'auto':'hidden'; }
+inp.addEventListener('input',autogrow);
+window.addEventListener('resize',function(){ autogrow(); fitTree(); });
+// 初始为空
+run(); autogrow();
+</script>
+</body></html>

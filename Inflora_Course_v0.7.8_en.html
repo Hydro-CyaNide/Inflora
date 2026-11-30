@@ -1,0 +1,1170 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>The Inflora Course · Logic Valley</title>
+<style>
+  :root{--ink:#20242b;--muted:#5b6470;--line:#d7dde5;--accent:#2b6cb0;--accent2:#7c3aed;--gold:#b7791f;--bg:#fbfaf6;--card:#fff;--code:#eef2f7;--green:#2f855a;--red:#c53030;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,"Segoe UI",sans-serif;line-height:1.75;font-size:16px;}
+  .wrap{max-width:860px;margin:0 auto;padding:34px 20px 80px;}
+  h1{font-size:2.1rem;margin:0 0 .1em;letter-spacing:1px;}
+  h2{font-size:1.45rem;margin:2.3em 0 .3em;padding:.35em .6em;background:linear-gradient(90deg,#e8f0fb,#f7fbff);border-left:6px solid var(--accent);border-radius:0 8px 8px 0;}
+  h3{font-size:1.1rem;color:#243b53;margin:1.3em 0 .3em;}
+  p{margin:.5em 0;}
+  .lead{color:var(--muted);font-size:1.02rem;margin-top:.2em;}
+  code{font-family:"Cascadia Code","Consolas",monospace;background:var(--code);padding:1px 6px;border-radius:5px;font-size:.92em;}
+  .ifx{color:#1e4f9c;font-weight:600;}
+  /* character bubbles */
+  .dlg{margin:.5em 0;display:flex;gap:10px;align-items:flex-start;}
+  .av{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.95rem;}
+  .bub{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 13px;flex:1;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .bub .who{font-weight:700;font-size:.86rem;margin-right:6px;}
+  .a-ayan .av{background:#2b6cb0}.a-ayan .who{color:#2b6cb0}
+  .a-miko .av{background:#c05621}.a-miko .who{color:#c05621}
+  .a-ke .av{background:#2f855a}.a-ke .who{color:#2f855a}
+  .a-net .av{background:#6b46c1}.a-net .who{color:#6b46c1}
+  .nar{color:var(--muted);font-style:italic;margin:.6em 0;}
+  /* knowledge card / grammar card */
+  .kcard{border-radius:10px;padding:12px 16px;margin:.9em 0;border:1px solid;}
+  .logic{background:#f6f3ff;border-color:#ddd6fe;}
+  .logic .tag{background:#7c3aed;}
+  .gram{background:#eef7ff;border-color:#c8e0f5;}
+  .gram .tag{background:#2b6cb0;}
+  .kcard .tag{display:inline-block;color:#fff;font-size:.76rem;font-weight:700;padding:1px 9px;border-radius:999px;margin-bottom:4px;}
+  .kcard h4{margin:.1em 0 .4em;font-size:1rem;}
+  .ex{background:#0f172a;color:#e2e8f0;border-radius:9px;padding:11px 14px;margin:.6em 0;font-size:.92rem;overflow-x:auto;}
+  .ex .t{color:#7fd1b9;} .ex .g{color:#94a3b8;font-size:.86rem;} .ex .k{color:#f0b86e;}
+  .ex div{margin:2px 0;font-family:"Cascadia Code",Consolas,monospace;line-height:1.5;}
+  ul,ol{margin:.35em 0 .7em;padding-left:1.4em;} li{margin:.15em 0;}
+  .goal{background:#fffbe9;border:1px dashed #e0b64a;border-radius:8px;padding:7px 13px;font-size:.9rem;margin:.4em 0 .6em;}
+  .goal b{color:#b7791f;}
+  details.prac{background:#f7fdf9;border:1px solid #cde7d8;border-radius:9px;padding:6px 14px;margin:.8em 0;}
+  details.prac summary{cursor:pointer;color:var(--green);font-weight:700;font-size:.92rem;}
+  .cast{display:flex;flex-wrap:wrap;gap:12px;margin:1em 0;}
+  .caster{flex:1 1 200px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;}
+  .caster b{font-size:1rem;}
+  .sv{color:var(--muted);font-size:.85rem;}
+  .hr{border:none;border-top:1px solid var(--line);margin:2em 0;}
+  .pill{display:inline-block;background:#eef2f7;border-radius:999px;padding:0 9px;font-size:.8rem;color:var(--muted);margin-right:4px;}
+  .center{text-align:center;}
+  .big{font-size:1.15rem;}
+  table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.86rem;background:#fff;}
+  th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;}
+  th{background:#eef3f9;color:#243b53;font-weight:600;}
+</style></head>
+<body>
+<div class="wrap">
+
+<h1>🏔 The Inflora Course of Logic Valley</h1>
+<p class="lead">Full course (v0.7.8) · 27 lessons · from "zero" to reading, writing and parsing · learn logic and grammar while following a story</p>
+
+<p>In a distant valley lies a small town called <b>Logic Valley</b>. At its center stands an ancient tower, <span class="ifx">tor</span>, of forgotten origin. The people there speak in a curious way — every word can be "computed" for truth, and a sentence can be checked for right or wrong like an equation. This language is called <b>Inflora</b>.</p>
+<p>Don't worry if you've never studied logic. This course starts from the very basics: what a "proposition" is, what a "relation" is, what "for all / there exists" means — and walks you to reading and writing Inflora, and finally telling stories. The whole way uses only this one handout.</p>
+
+<h3>Cast</h3>
+<div class="cast">
+  <div class="caster"><b style="color:#2b6cb0">Ayan</b> <span class="sv">· beginner</span><br><span class="sv">Endlessly curious, full of questions, often asks "good questions".</span></div>
+  <div class="caster"><b style="color:#c05621">Miko</b> <span class="sv">· deskmate</span><br><span class="sv">Quick-witted and argumentative; loves to build weird sentences to stump the teacher.</span></div>
+  <div class="caster"><b style="color:#2f855a">Teacher Ke</b> <span class="sv">· guide</span><br><span class="sv">Gentle and wise, loves analogies; fond of "adding marginal notes".</span></div>
+  <div class="caster"><b style="color:#6b46c1">Tata the little robot</b> <span class="sv">· TA</span><br><span class="sv">A machine that only speaks Inflora; green light if a sentence is well-formed, error if not.</span></div>
+</div>
+<p class="sv">Plus two regular "extras": the cat <span class="ifx">Mimi</span> (kat) and the fish <span class="ifx">Bubbles</span> (pis).</p>
+
+<div class="goal"><b>Course map:</b> ① phonology & pronunciation → ② first sentence → ③ who is who (variables · quantifiers) → ④ true & false (propositional logic) → ⑤ sets & membership → ⑥ modification (the fish-eating cat) → ⑦ how many (numerals) → ⑧ events (how/where/with what) → ⑨ higher is mightier → ⑩ pragmatics · plural → ⑪ overview → ⑫ names (en/len/l') → ⑬ TAM → ⑭ voice/passive → ⑮ questions (unknown slot mo) · negation → ⑯ cause-condition-comparison → ⑰ parenthetical & pragmatics (ke) → ⑱ concept, intension, modality → ⑲ plural, one & many → ⑳ advanced numerals & arithmetic → ㉑ types & orders → ㉒ greetings & interjections → ㉓ compounding & derivation → ㉔ item lists & mapping → ㉕ wrap-up long story → ㉖ structured & plain-text quotation → ㉗ dynamics & unfolding (donkey sentences).</div>
+
+<div class="kcard gram"><span class="tag">How to read</span><h4>First time here? Read these four points</h4>
+<ul class="small">
+<li><b>No background needed.</b> This course starts from "what is a proposition"; every lesson opens with a <span class="tag" style="vertical-align:middle">Goal</span> and ends with an <b>exercise</b> (click to reveal the answer). Reading in order works best.</li>
+<li><b>Two word shapes:</b> <span class="ifx">CVC</span> (consonant-vowel-consonant, e.g. <span class="ifx">kat</span> cat, <span class="ifx">kom</span> eat) are <b>content words</b> (meaningful); <span class="ifx">CV</span> (consonant-vowel, e.g. <span class="ifx">le</span>, <span class="ifx">ta</span>) are <b>function words</b> (little logical parts). Shape tells you which.</li>
+<li><b>Verify as you go:</b> any <span class="ifx">example</span> here can be pasted into the <b>parser</b> (the companion <code>inflora_parser</code> file), click "parse", and see its <b>logical analysis</b> and <b>tree</b> — that is the sentence's "skeleton", the payoff of each lesson.</li>
+<li><b>Symbol cheat-sheet:</b> ⊤ true · ⊥ false · ¬ not · ∧ and · ∨ or · → implies · ↔ iff · ∀ for all · ∃ there exists · ∃! exactly one · ∈ member of · ⊆ subset · ι⟨R⟩ the R · σ⟨N·R⟩ those N R's · c⟨R⟩ the concept R.</li>
+</ul>
+<p class="sv">Stuck on a term? Each lesson first explains "what it means" in plain words and everyday analogies, then "how to write it / how it computes". Take your time.</p>
+</div>
+
+<hr class="hr">
+
+<h2>Lesson 1 · The sounds of words: phonology, pronunciation, segmentation</h2><div class="goal"><b>Goal:</b> first learn how to <b>pronounce</b> and how to <b>split</b> Inflora words: native phonemes, syllables and the hyphen (glottal stop), three-tone SSM, spelling of borrowings, and reading numerals.</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>Teacher, I've heard about word shapes: CVC content words, CV function words. But how are they <b>pronounced</b>? A run of letters together — how do I know where the syllables break?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>A good question. Inflora pronunciation is very regular: one vowel is one syllable nucleus, and each consonant goes to its place. The special case is what happens when <b>vowels collide</b> — we use a <b>separator</b> to divide the work.</div></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Native phonemes</h4>
+<p><b>17 consonants</b>: <code>p b t d k g f v s z m n l r y w h</code>. <b>Aspiration / voicing</b>: <code>p t k</code> voiceless aspirated /pʰ tʰ kʰ/, <code>b d g</code> voiced (unaspirated) — a double opposition (voicing + aspiration), easiest to distinguish; <code>r</code> defaults to /ɚ̯/, may be /ɻ~ɹ~ɾ~r/; <code>y</code> is /j/; <code>h</code> may be /h ~ x/. <b>5 vowels</b>: <code>a e i o u</code>. No clusters; a basic word is "consonant+vowel(+consonant)".<br>
+<b>Loans</b> (borrowings/names only): consonants <code>c</code> /ʃ/, <code>j</code> /ʒ/, <code>q</code> /ŋ/; affricates <code>tc</code> /tʃʰ/, <code>dj</code> /dʒ/, <code>ts</code> /tsʰ/, <code>dz</code> /dz/ (each one phoneme); where needed use "-" to separate, e.g. <code>t-c</code> /tʰ.ʃ/. <b>n</b>/n/ and <b>q</b>/ŋ/ are not interchangeable; a foreign /ŋ/ is always written <code>q</code> (e.g. bank → <code>baqk</code>). For foreign /ɯ/ /y/ /ɤ/ /ø/ transcribe by roundedness as <code>i</code> <code>yu</code> <code>e</code> <code>o</code>.</p></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Separator "-" and the glottal stop</h4>
+<p>If two syllables meet inside a word, a <b>separator <code>-</code></b> splits them explicitly and puts a <b>glottal stop [ʔ]</b> at the break: <code>kas-at</code> reads /kʰas.ʔatʰ/, vs <code>kasat</code> /kʰa.satʰ/ — two different words.</p>
+<ul>
+<li><b>Identical adjacent vowels</b>: a glottal stop is there by default, so it is <b>forbidden</b> to add <code>-</code> between identical vowels. Write <code>paa</code> (/pʰa.ʔa/), <b>not</b> <code>pa-a</code>.</li>
+<li><b>Different adjacent vowels</b> (<code>iV / Vi / uV / Vu</code> etc.): always <b>two syllables</b>; in speech [j] / [w] may be freely inserted: <code>nia</code> /ni.a/ or /ni.ja/. <b>Without <code>-</code>, no glottal stop is added</b>.</li>
+<li><b>Strictly forbidden: <code>yi iy wu uw</code></b>: a glide y/w may not sit directly next to its homorganic vowel. But <b><code>y-i</code>, <code>w-u</code> with <code>-</code> are allowed</b> (glottal break in between): <code>kay-i</code> /kʰaj.ʔi/, <code>kaw-u</code> /kʰaw.ʔu/.</li>
+<li><b>Word-initial</b>: a vowel automatically takes a glottal stop.</li>
+<li><b>Consonant clusters</b>: a hard cluster may take a very light /ə/ (not a syllable, not written), e.g. <code>katdok</code> /kʰatʰə.dokʰ/, but /ə/ must be very faint.</li>
+</ul>
+<p class="sv">In one line: <b><code>-</code> = an explicit syllable break + glottal stop</b>; identical vowels already break (don't redraw <code>-</code>); different adjacent vowels add no stop by default, and [j]/[w] glides may be freely inserted.</p></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Three-tone SSM: tone is segmentation</h4>
+<p><b>H high</b> = first syllable of a content word / word boundary; <b>M mid</b> = non-initial content syllable / compound continuation; <b>L low</b> = function word (incl. numerals, markers). <b>Writing omits tones by default and separates words by spaces</b>; only in "space-less transcription" does tone signal word breaks: <b>a high or low syllable starts a new word</b>; after a high tone stay neutral until the next high/low.</p></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Borrowings, names, and reading numerals</h4>
+<p><b>Borrowings/names are not bound by CVC</b>: polysyllabic, clusters and foreign sounds are fine, e.g. <code>grama</code> gram, <code>sekunda</code> second, <code>Tom</code>. <b>Digits 0–9</b>: <code>ba ga be ge bi gi bo go bu gu</code>; <b>10–19</b> (extended): <code>va ra ve re vi ri vo ro vu ru</code>. <b>Numeral markers</b>: <code>zi</code> ordinal, <code>zu</code> base (details in the numerals lesson).</p></div>
+
+<div class="ex">
+<div><span class="k">kom le kat le pis</span>　<span class="t">Writing splits by spaces; reading, kat is high, le low, pis high — the three tones mark the word boundaries.</span></div>
+<div class="g">Segmentation: kat.le.pis; separator example: kas-at ≠ kasat; identical-vowel example: paa=/pa.ʔa/.</div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>So which is right, <code>paa</code> or <code>pa-a</code>?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span><code>paa</code> is right. <b>Identical vowels</b> already break, with a glottal stop built in, so you may not redraw <code>-</code>; <code>-</code> is reserved for places that "<b>need a break but don't have one</b>", like <code>kas-at</code>.</div></div>
+
+<details class="prac"><summary>▸ Exercise 1</summary><p>Write 3 and 7 with digit syllables (hint: 0–9 = ba ga be ge bi gi bo go bu gu).</p><p class="sv">Answer: <span class="ifx">ge</span> (3), <span class="ifx">go</span> (7).</p></details>
+<hr class="hr">
+
+<h2>Lesson 2 · The first sentence: do words "inflect"?</h2>
+<div class="goal"><b>Goal:</b> see what an Inflora word "looks like", and say your first sentence: <span class="ifx">kom le kat le pis</span> (the cat eats fish).</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>Teacher, this language sounds mysterious. How is it different from English or Chinese?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>The biggest difference: an Inflora word's <b>shape tells you its word class</b> — no memorizing, no dictionary. Look —</div></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Shape = word class</h4>
+<p><b>Content words</b> (persons, things, actions, qualities) are single-syllable <b>CVC</b>: consonant+vowel+consonant. E.g. <span class="ifx">kat</span> cat, <span class="ifx">pis</span> fish, <span class="ifx">kom</span> eat, <span class="ifx">som</span> sleep.</p>
+<p><b>Function words</b> (small logical parts: "that, all, not") are <b>CV</b>: consonant+vowel. E.g. <span class="ifx">le</span> that, <span class="ifx">ta</span> variable.</p>
+<p>So just by "looking at the shape" you know whether a word is a "content word" or a "logical part". The parser doesn't even consult a dictionary.</p>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>But… how does the machine know what "cat", "fish" mean?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>The beauty is — <b>it doesn't know, and doesn't need to!</b> Inflora only cares about "how many things are attached after this content word". <span class="ifx">kom</span> with two things after it is a "binary relation"; with three, ternary. Meaning is yours; structure is grammar.</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Proposition · relation · argument</h4>
+<p><b>Proposition</b>: a claim that can be judged true or false, like "the cat eats fish". If right, <b>true</b>; if wrong, <b>false</b>.</p>
+<p><b>Relation</b>: a word like <span class="ifx">kom</span> (eat) that "connects several things". "Who eats, eats what" are its two slots, called <b>arguments</b>. A unary relation needs one argument (sleep <span class="ifx">som</span> asks only "who sleeps"); a binary one needs two (eat <span class="ifx">kom</span> asks "who eats, eats what").</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Predication R T*: the skeleton of a sentence</h4>
+<p>The core pattern is "<b>predicate + some terms</b>", written <code>R T*</code>. The predicate comes first, the arguments follow. A noun starts with <span class="ifx">le</span> to mean "that …".</p>
+</div>
+
+<div class="ex">
+<div><span class="k">kom le kat le pis</span>　<span class="t">The cat eats fish.</span></div>
+<div class="g">kom(eat) + le kat(the cat) + le pis(the fish) → eat(cat, fish)</div>
+<div style="margin-top:8px"><span class="k">som le kat</span>　<span class="t">The cat is sleeping.</span></div>
+<div class="g">som(sleep) + le kat → sleep(cat)</div>
+</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>Why "eat cat fish" instead of "cat eat fish"?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Inflora defaults to "<b>predicate first</b>". To move the subject up front, learn the <span class="ifx">mi … lo</span> construction in Lesson 6 (e.g. <span class="ifx">mi le kat kom le pis lo</span>).</div></div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>What if I just say <span class="ifx">som</span> alone? Who's sleeping?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Good question. <span class="ifx">som</span> used alone is a <b>0-ary predicate</b> <code>som()</code>: it doesn't say "who", it just asserts that "sleeping" holds — like the "it" in <i>it rains</i>, not a real subject. To say "<b>something</b> is sleeping" (there exists a sleeper), add a quantifier: <span class="ifx">me ta som ta</span> (Lesson 3).</div></div>
+
+<details class="prac"><summary>▸ Exercise 2 (open for answer)</summary>
+<p>Write "the fish is sleeping" in Inflora.</p>
+<p class="sv">Answer: <span class="ifx">som le pis</span> (sleep + that fish).</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 3 · Who is who: variables and "all / some / exactly one"</h2>
+<div class="goal"><b>Goal:</b> use variables <span class="ifx">ta te ti to</span> and quantifiers <span class="ifx">ma/me/mu</span> to say "all cats die", "some cat is sleeping", "exactly one cat".</div>
+
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Last lesson we always said "that cat". But what about "<b>all</b> cats", "<b>some</b> cats"? That needs a "placeholder" standing for "any one".</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Variables and quantifiers</h4>
+<p>A <b>variable</b> is like an empty box, written x, y, z. "x is a cat" means "this thing x is a cat".</p>
+<p>The two most important quantifiers:</p>
+<ul><li><b>∀ (for all)</b>: <code>∀x(…)</code> means "for every x, … holds".</li>
+<li><b>∃ (there exists)</b>: <code>∃x(…)</code> means "there is at least one x such that … holds".</li>
+<li>Also <b>∃! (exactly one)</b>: precisely one.</li></ul>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Writing variables and quantifiers</h4>
+<p>Variables: <span class="ifx">ta te ti to</span> (x, y, z, w). You can also name a variable with <span class="ifx">ne R</span> (e.g. <span class="ifx">ne kat</span>).</p>
+<p>Quantifier patterns: <code>ma V F</code> (for all V, F), <code>me V F</code> (exists V, F), <code>mu V F</code> (exactly one V, F). <b>Note: ma ranges only over actually-existing things, not across possible worlds</b> (a feature of the language; revisited at the end of Lesson 10).</p>
+</div>
+
+<div class="ex">
+<div><span class="k">ma ta pe kat ta mof ta</span>　<span class="t">All cats die.</span></div>
+<div class="g">for all ta: if ta is a cat, then ta dies. (pe = implies, detailed next lesson)</div>
+<div style="margin-top:8px"><span class="k">me ta pa kat ta som ta</span>　<span class="t">Some cat is sleeping.</span></div>
+<div class="g">exists ta: ta is a cat and ta is sleeping. (pa = and)</div>
+<div style="margin-top:8px"><span class="k">mu ta kat ta</span>　<span class="t">There is exactly one cat.</span></div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>Hey, <span class="ifx">ta</span> appears several times after <span class="ifx">ma ta</span> — do they all refer to the same thing?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Yes! <b>The same variable name always refers to the same object within its "scope".</b> Like "for each x", then every x in the whole sentence is the same x. This is <b>binding</b>.</div></div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>What if a variable isn't governed by a quantifier?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Then it "dangles" and the context backs it up. But remember firmly: <b>whenever you use a quantifier or numeral, you must write its variable explicitly — you may not omit it</b>.</div></div>
+
+<div class="ex"><div><span class="k">be ta som ta</span>　<span class="t">Exactly two (things) are sleeping (a numeral head must take an explicit variable ta).</span></div>
+<div><span class="k">ma ta pe pop ta kom ta le bam</span>　<span class="t">Everyone eats bread (a quantifier must be followed by an explicit variable ta).</span></div></div>
+<details class="prac"><summary>▸ Exercise 3</summary>
+<p>Write "all fish die". (Hint: replace kat with pis.)</p>
+<p class="sv">Answer: <span class="ifx">ma ta pe pis ta mof ta</span>.</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 4 · True and false: befriending the little logical parts</h2>
+<div class="goal"><b>Goal:</b> master the connective parts "not, and, or, if…then…" (<span class="ifx">no pa po pe pi</span>) and true/false itself (<span class="ifx">fi fa</span>).</div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Truth tables: the "right/wrong table" of a sentence</h4>
+<p>Write "true" as ⊤, "false" as ⊥. The meaning of each part can be read off a <b>truth table</b>:</p>
+<ul>
+<li><b>not ¬</b>: turns true to false, false to true.</li>
+<li><b>and ∧</b>: true only if both are true.</li>
+<li><b>or ∨</b>: true if at least one is true.</li>
+<li><b>if…then… →</b>: false only when "premise true, conclusion false"; otherwise true.</li>
+</ul>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Propositional connectives</h4>
+<p><span class="ifx">no F</span> (not F) · <span class="ifx">pa F F</span> (and) · <span class="ifx">po F F</span> (or) · <span class="ifx">pe F F</span> (if…then…) · <span class="ifx">pi F F</span> (iff).<br>
+Truth itself: <span class="ifx">fi</span> (true ⊤), <span class="ifx">fa</span> (false ⊥).</p>
+<p>For long stretches you want to cut off, use the <b>delimiter</b> <span class="ifx">ki … lo</span> to bracket a piece, so it doesn't "eat more and more".</p>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>Teacher, I'll build a weird one: <span class="ifx">pa fi pa fi fa</span>, what's that?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Ha, two "and"s in a row are <b>right-associative</b>: ⊤ ∧(⊤∧⊥) = ⊤∧⊥ = <b>false</b>. No matter that you wrote it oddly — it still computes a truth value.</div></div>
+
+<div class="ex">
+<div><span class="k">pa fi fa</span>　<span class="t">true and false → false</span></div>
+<div><span class="k">po fi fa</span>　<span class="t">true or false → true</span></div>
+<div><span class="k">no fi</span>　<span class="t">not true → false</span></div>
+<div><span class="k">no ki pa fi fa lo</span>　<span class="t">not(true and false) → true</span>　<span class="g">ki…lo brackets that piece</span></div>
+</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>What's <span class="ifx">ka</span>? I've seen <span class="ifx">ka ko fi ko fa</span>.</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span><span class="ifx">ko</span> "packs" a sentence into a <b>proposition object</b> (like putting a sentence in a box); <span class="ifx">ka</span> reads "<b>entails</b>" — the first proposition gives the second. So <span class="ifx">ka ko fi ko fa</span> is "true ⊨ false" (i.e. "true entails false", which is of course false). Lesson 9 covers "packing".</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Distinguish "implication" and "entailment"</h4>
+<p><span class="ifx">pe</span> is the in-sentence "if…then…"; <span class="ifx">ka</span> is the "inference relation between propositions ⊨" (can the first derive the second). For beginners, remember: <b>pe connects sentences, ka connects "packed sentences".</b></p>
+</div>
+
+<details class="prac"><summary>▸ Exercise 4</summary>
+<p>How do you say "it's not raining"? And "it's raining or snowing"? (rain rek, snow nef; here rek itself is the "it rains" proposition)</p>
+<p class="sv">Answer: <span class="ifx">no rek</span>; <span class="ifx">po rek nef</span>.</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 5 · A bunch of things: sets and "belonging"</h2>
+<div class="goal"><b>Goal:</b> clarify "set/concept", build sets with <span class="ifx">si</span>, and do membership/subset/union/intersection with <span class="ifx">lu li su se</span>.</div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Set, element, subset</h4>
+<p>A <b>set</b>: gather some things into a bunch, e.g. "all animals".</p>
+<ul><li><b>member ∈</b>: a thing is in the set. fish∈animals.</li>
+<li><b>subset ⊆</b>: every member of one set is in another. cats⊆animals.</li>
+<li><b>union ∪ / intersection ∩</b>: both piles combined / what both share.</li></ul>
+<p>Also <b>intension</b> vs <b>extension</b>: extension looks at "which members" (a set), intension at "by what property it's defined" (a concept). Inflora keeps the two cleanly apart.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Building a set: si</h4>
+<p><span class="ifx">si V F</span> is "the set of all things satisfying V and F". Shorthand <span class="ifx">si R</span> = "the set of all R".</p>
+<p>Membership/subset/union/intersection: <span class="ifx">lu T T</span> (∈) · <span class="ifx">li T T</span> (⊆) · <span class="ifx">su T T</span> (∪) · <span class="ifx">se T T</span> (∩). A <b>concept</b> uses <span class="ifx">na R</span>; it is an "intension" and cannot be used as a set!</p>
+</div>
+
+<div class="ex">
+<div><span class="k">lu le pis si zop</span>　<span class="t">fish∈animals (a set).</span></div>
+<div><span class="k">li si kat si zop</span>　<span class="t">cats⊆animals.</span></div>
+<div><span class="k">lu le mik su si kat si zop</span>　<span class="t">I ∈ (cats∪animals).</span></div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>I want to say "I belong to humanity" — is <span class="ifx">lu le mik na pop</span> OK? humanity pop, me mik.</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>That's a classic trap! <span class="ifx">na pop</span> is the <b>concept</b> "human" (intension), but <span class="ifx">lu</span> wants a <b>set</b>. Write <span class="ifx">lu le mik si pop</span>.<br><b>A wrong type is caught and errored at the type layer</b>, not glossed over.</div></div>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>Then what is <span class="ifx">na</span> for?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>It treats "human" as <b>a thing</b> to talk about — e.g. "I know the concept 'human'" (<span class="ifx">sif le mik na pop</span>). A concept can be an object of discussion, but not used directly as a set. Lesson 9 uses it again.</div></div>
+
+<details class="prac"><summary>▸ Exercise 5</summary>
+<p>Write "fish belongs to (fish∪cats)".</p>
+<p class="sv">Answer: <span class="ifx">lu le pis su si pis si kat</span>.</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 6 · That fish-eating cat: modification and subject fronting</h2>
+<div class="goal"><b>Goal:</b> describe "what kind of" thing with the relative clause <span class="ifx">tu</span>, and move the subject to the front with <span class="ifx">mi … lo</span>.</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>I want to say "<b>that fish-eating cat</b> is sleeping", but how do I attach "fish-eating" to "cat"?</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Circling out a thing with a property</h4>
+<p>"The cat that eats fish" = a thing that <b>simultaneously</b> satisfies two things: it is a cat, and it eats fish. This "use a sentence to restrict a noun" is logically just adding a condition to the object.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Relative clause: tu is the "center variable"</h4>
+<p><span class="ifx">le R F_tu</span>: after the noun R being described, attach a sentence, with <span class="ifx">tu</span> standing for "the thing being described".</p>
+<p><span class="ifx">som le kat kom tu le pis</span>: sleeps [that cat, which (tu) eats that fish]. <span class="ifx">tu</span> refers to "the cat".</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Predicate right-bracket: fo (anti-greedy · omissible · stackable)</h4>
+<p>Predicates (especially inside relative clauses) are "greedy": if further arguments of an outer predicate follow, they get swallowed. Then use one <span class="ifx">fo</span> to <b>close the nearest predicate</b> (right-only, no matching opener; stack several <span class="ifx">fo</span> to close more). It is <b>not limited to clauses</b>; propositions inside <span class="ifx">ko</span> work the same:</p>
+<p><span class="ifx">dat le mik le res kom tu le pis fo le hun</span> = "give the fish-eater (one/thing) to the dog" ⇒ <span class="ifx">dat(mik, ι⟨res|kom(x,pis)⟩, hun)</span>. If you <b>don't write</b> <span class="ifx">fo</span>, <span class="ifx">le hun</span> is swallowed by <span class="ifx">kom</span> as a third argument (= eats fish and dog) — wrong.</p>
+<p>Likewise, <span class="ifx">dik ko som le kat fo le hun</span> = "tell the dog: the cat is sleeping" ⇒ <span class="ifx">dik([som(kat)], hun)</span> (<span class="ifx">fo</span> closes <span class="ifx">som</span>, so <span class="ifx">le hun</span> belongs to the outer <span class="ifx">dik</span>).</p>
+<p><b>Omitting fo = greedy to the end</b>: write it only when "a following item would be swallowed"; if the predicate is already the last item, no fo needed.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Note</span><h4>Adding an argument to a term: only via a clause, don't pile bare</h4>
+<p>Bare <span class="ifx">le R</span> is just "the R", <b>taking no argument</b>: <span class="ifx">le kom</span> = "the (eater)", <span class="ifx">le kom le pis</span> is not "the fish-eater" but <b>two independent terms</b> (ι⟨kom⟩ and ι⟨pis⟩). To add an argument, <b>always use a relative clause</b>: <span class="ifx">le res kom tu le pis</span> = "the fish-eater (thing/person)", <span class="ifx">le pis kom le kat tu</span> = "the fish the cat eats".</p>
+<p><b>Predicates are "greedy"</b>: they eat following terms until the next predicate stops them. So to explicitly bound a sub-clause inside a run of terms, bracket it with <span class="ifx">ki … lo</span>: <span class="ifx">pa ki kom le kat lo ki som le pis lo</span> = kom(kat) ∧ som(pis).</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Note</span><h4>tu and mo — don't confuse them</h4>
+<p>Both look like "placeholders", but their temper is opposite: <span class="ifx">tu</span> is the <b>center variable</b>, always bound by <span class="ifx">le / si … tu</span>, used to "circle out the N that satisfies the condition"; <span class="ifx">mo</span> is the <b>unknown slot</b> <span class="ifx">_</span>, never bound, used to "leave a hole, to fill or to ask". In one line: <b>tu = "the (described) one", mo = "a to-be-filled hole".</b> If <span class="ifx">tu</span> appears, read a relative clause; a lone <span class="ifx">mo</span> is a "question point / fill-in", not a clause center (see Lesson 15).</p>
+</div>
+
+<div class="ex">
+<div><span class="k">vis le mik le kat kom tu le pis</span>　<span class="t">that fish-eating cat (a "term").</span></div>
+<div><span class="k">som le kat kom tu le pis</span>　<span class="t">that fish-eating cat is sleeping.</span></div>
+<div><span class="k">vis le mik le res kal tu</span>　<span class="t">the hot thing (res=thing, kal=hot).</span></div>
+<div><span class="k">dat le mik le res kom tu le pis fo le hun</span>　<span class="t">give the fish-eater (one/thing) to the dog (fo closes; le hun is dat's third argument).</span></div>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Subject fronting: <span class="ifx">mi … lo</span></h4>
+<p>Default is "predicate first". To front the subject, wrap it with <span class="ifx">mi</span> and close with <span class="ifx">lo</span>: <span class="ifx">mi le kat kom le pis lo</span> ≡ <span class="ifx">kom le kat le pis</span> (same meaning).</p>
+<p><b>Note</b>: only <span class="ifx">mi … lo</span> can front the subject — <b>you may not</b> write <span class="ifx">le kat kom le pis</span> directly (a sentence does not start with a term; see Spec §3.3).</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Deixis: this · that / here · there</h4>
+<p>A few "pointing" content words: <span class="ifx">hik</span> this, <span class="ifx">huk</span> that, <span class="ifx">hif</span> here, <span class="ifx">huf</span> there. Mnemonic: <b>i↔u for near/far, k=individual, f=place</b>. Like other content words, prefix <span class="ifx">le</span> to use as a noun: <span class="ifx">le hik</span> this one, <span class="ifx">le huk</span> that one, <span class="ifx">le hif</span> here, <span class="ifx">le huf</span> there.</p>
+</div>
+
+<div class="ex">
+<div><span class="k">som le hik</span>　<span class="t">this (near) one is sleeping.</span></div>
+<div><span class="k">som le huk</span>　<span class="t">that (far) one is sleeping.</span></div>
+<div><span class="k">pin le pis le huf</span>　<span class="t">the fish is there.</span></div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>Can I nest then: <span class="ifx">le kat nal tu kom tu le pis</span>?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Yes, as long as each <span class="ifx">tu</span> stays with the layer it describes. That's the beauty of recursion — a language can grow inward layer by layer.</div></div>
+
+<details class="prac"><summary>▸ Exercise 6</summary>
+<p>Write "the sleeping cat eats fish" (hint: front the subject with <span class="ifx">mi … lo</span>).</p>
+<p class="sv">Answer: <span class="ifx">mi le kat som tu kom le pis lo</span> (that sleeping cat, eats, fish).</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 7 · How many? Numerals and counting</h2>
+<div class="goal"><b>Goal:</b> express "2" with CV numerals, say ordinals "the Nth" with <span class="ifx">zi</span>, and use "exactly N" / "at least N".</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>How numerals "look"</h4>
+<p>Numerals are also CV, first consonant limited to b/g/v/r. <b>even = b / odd = g</b> (10–19 use v/r), vowels a e i o u give magnitude tiers 0,2,4,6,8 — consonant gives parity, vowel gives magnitude. Core decimal 0–9:</p>
+<p><span class="ifx">ba</span>0 <span class="ifx">ga</span>1 <span class="ifx">be</span>2 <span class="ifx">ge</span>3 <span class="ifx">bi</span>4 <span class="ifx">gi</span>5 <span class="ifx">bo</span>6 <span class="ifx">go</span>7 <span class="ifx">bu</span>8 <span class="ifx">gu</span>9.</p>
+<p>Multi-digit numbers are written directly (big-endian): <span class="ifx">be ge</span> = 23.</p>
+</div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>"Exactly N" is really a quantification</h4>
+<p>"Exactly two cats are sleeping" = there exist two <b>different</b> sleeping cats, and <b>no third</b>. It can be written entirely with ∀/∃ — that's how Inflora expands it (grey note below).</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Ways to use a numeral</h4>
+<ul>
+<li><span class="ifx">le be</span>: the number "2" itself (as an individual).</li>
+<li><span class="ifx">le be kat</span>: <b>those two cats</b> (a definite cardinal group); <span class="ifx">sa be kat</span>: <b>(some) two cats</b> (an indefinite group).</li>
+<li><span class="ifx">zi Num</span>: <b>the Num-th</b> (ordinal, a "term"); <span class="ifx">zi Num R</span>: <b>the Num-th R</b> (e.g. "the third cat"). See the "Ordinals" card below.</li>
+<li><span class="ifx">be ta som ta</span>: exactly 2 are sleeping (a bare numeral at the head means "exactly N").</li>
+<li><span class="ifx">nu ge ta som ta</span>: at least 3 are sleeping.</li>
+</ul>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Ordinals: <span class="ifx">zi</span></h4>
+<p><span class="ifx">zi Num</span> = "the Num-th", a <b>term</b>; <span class="ifx">zi Num R</span> = "the Num-th R" (e.g. "the third cat"). It says "the thing ranked Num-th in some order".</p>
+<ul>
+<li>Must take a numeral (<span class="ifx">zi</span> alone doesn't work), and starts from 1 (<span class="ifx">zi ba</span> = 0-th is illegal).</li>
+<li>The <b>order is given by context</b> (a queue, a list, time…), not stated in the language; for a <b>fully determined</b> order, write "before" as an ordinary content word (e.g. <span class="ifx">prec</span>).</li>
+<li>The parser expands it visibly: <span class="ifx">ι⟨x | #{y≺x : R(y)} = N−1⟩</span> = "the one with exactly N−1 R before it".</li>
+<li>Don't confuse with <span class="ifx">le be kat</span> (those <b>two</b> cats·a group): <span class="ifx">zi be kat</span> is "<b>the second</b> cat", a single one.</li>
+</ul>
+</div>
+
+<div class="ex">
+<div><span class="k">vis le mik le be</span>　<span class="t">the number 2.</span></div>
+<div><span class="k">la le be le be</span>　<span class="t">2 = 2.</span></div>
+<div><span class="k">vis le mik zi ge</span>　<span class="t">I see the third.</span></div>
+<div><span class="k">vis le mik zi ge kat</span>　<span class="t">I see the third cat.</span></div>
+<div><span class="k">som zi ge kat</span>　<span class="t">the third cat is sleeping.</span></div>
+<div><span class="k">be ta som ta</span>　<span class="t">exactly 2 are sleeping.</span></div>
+<div><span class="k">nu ge ta som ta</span>　<span class="t">at least 3 are sleeping.</span></div>
+<div><span class="k">kom le be kat le pis</span>　<span class="t">those two cats eat fish.</span></div>
+<div><span class="k">vis le mik le be kat</span>　<span class="t">I see those two cats.</span></div>
+<div class="g">be ta som ta ≈ exists x, y: x sleeps, y sleeps, x≠y, and anything sleeping is x or y.</div>
+</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>Why can't I put the numeral in the middle like "kom le be kat"?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Now you can! <b>A numeral with a determiner</b> works as a noun: <span class="ifx">le be kat</span> = "those two cats", <span class="ifx">sa be kat</span> = "(some) two cats". What truly fails is a <b>bare</b> numeral directly as an argument (<span class="ifx">kom be kat</span>) — that's parsed as a new quantifier clause. In one line: a numeral either <b>heads a counting formula</b> (<span class="ifx">be ta som ta</span>) or is headed by <span class="ifx">le/sa</span> into a "cardinal noun phrase".</div></div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Counting: <span class="ifx">num</span> quantity, and the "duplicate-collapse" trap</h4>
+<p>To say "how many X" use the <b>quantity predicate</b> <span class="ifx">num</span> (x's quantity is y): <span class="ifx">num T le N</span> = "the quantity of T is N". <span class="ifx">T</span> is usually a set (<span class="ifx">si V F</span>) or a group (<span class="ifx">sa N R</span>).</p>
+<ul>
+<li><b>Counting distinct members (normal)</b>: <span class="ifx">num sa ge pom le ge</span> = the (three) apples, quantity 3; <span class="ifx">num si pom le ge</span> = the set of all apples, quantity 3.</li>
+<li><b>Trap: duplicates collapse</b> — a set is <b>extensional</b>, so repeated elements merge. The number 3 is also a <b>single individual</b> with 3=3, so putting "three 3's" into a set collapses to <b>one</b>: <span class="ifx">num si ta la ta le ge le ga</span> ⇒ <code>num({x | x=3}, 1)</code> — quantity <b>1</b>, not 3.</li>
+</ul>
+<p class="sv">So "counting several 3's" cannot rely on a set: either count <b>distinct instances/occurrences</b> (three written 3's, three counting events — each a different token), or combine "three 3's" via arithmetic (<span class="ifx">vak</span> add / <span class="ifx">pol</span> multiply: 3+3, 3×3). Remember: <b>num says "what the quantity is", sa N R / si V F carve out the pile — but the pile must consist of mutually distinct members</b>; a single individual (like the number 3) cannot be counted repeatedly. (Related: set extensionality in Lesson 5, sa-groups in Lesson 19, arithmetic in Lesson 20.)</p>
+</div>
+<div class="ex">
+<div><span class="k">num sa ge pom le ge</span>　<span class="t">The 3 apples have quantity 3 (distinct countable members).</span></div>
+<div><span class="k">num si ta la ta le ge le ga</span>　<span class="t">Classic trap: {x | x=3} has quantity 1 — "three 3's" collapse into one by set extensionality.</span></div>
+</div>
+
+<details class="prac"><summary>▸ Exercise 7</summary>
+<p>Say "exactly 5 fish are sleeping".</p>
+<p class="sv">Answer: <span class="ifx">gi ta pa pis ta som ta</span> (5 ta's: are fish and are sleeping). Key point: a quantity takes the form <code>N V F</code> — V is the variable, and the predication must go into F; <b>don't</b> write <span class="ifx">gi ta som pis ta</span> (then <code>pis</code> is taken as another argument of the predicate — meaning is off).</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 8 · How, where, with what: events and roles</h2>
+<div class="goal"><b>Goal:</b> understand how "events" are expressed; use <span class="ifx">kas</span> and role words (<span class="ifx">dok</span> agent/<span class="ifx">pat</span> patient/<span class="ifx">tel</span> goal, <span class="ifx">pin</span> space-time location, <span class="ifx">kun</span> general role), and the framework <span class="ifx">mi…kas</span> to attach "how/where/with what".</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>"I eat bread in the park with a fork" — so much info — I'd have to add lots of slots to "eat"!</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>No need to change "eat" itself! We treat "eat bread" as one <b>event</b> (an ordinary "thing"), then attach tool, place, time to that event.</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Events are "individuals" too</h4>
+<p>Davidson had a neat trick: view an action as a <b>hidden event individual</b>, then "with a fork" "in the park" are descriptions of that event. <b>In Inflora an event is an ordinary individual e</b>, with no special category.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>kas and role words</h4>
+<p><span class="ifx">kas</span> (content): <span class="ifx">kas te ko F</span> = "event te's content is proposition F". It attaches the whole clause "eat bread" to the event, <b>without adding slots to "eat"</b>.</p>
+<p>Role words: <span class="ifx">dok</span> agent, <span class="ifx">pat</span> patient, <span class="ifx">tel</span> goal (direct, event first); <span class="ifx">pin</span> unified location "the event is at some place/time" (space or time); the reversed <span class="ifx">tem</span> "x is the time of y", <span class="ifx">lok</span> "x is the location of y"; and the general <span class="ifx">kun</span> "in e, y plays role z" — <b>any peripheral role goes through it, no need to coin a relation per word</b>.</p>
+<p>Framework <span class="ifx">mi</span>: <span class="ifx">mi te role-clause… kas ko F lo</span> strings roles and content together in one go. <b>The event variable <span class="ifx">te</span> may be omitted</b>: write <span class="ifx">mi role-clause… kas ko F lo</span>, and the parser introduces an implicit event ∃e.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Saving a place for a "known item": mo inside mi</h4>
+<p><span class="ifx">mi</span> has another trick: put an <b>already-known</b> item right after <span class="ifx">mi</span>, then use <span class="ifx">mo</span> in each clause to say "where to insert it". E.g. <span class="ifx">mi le pis ral mo kom le kat mo lo</span> = "this fish: is red, and is eaten by that cat" — the same "fish" drops into slots of two clauses. <span class="ifx">mo</span> here is the unknown slot filled by "fish" (the same thing as the "unknown slot" of Lesson 15).</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Fronting several items: mi's "item-row binding"</h4>
+<p><span class="ifx">mi</span> can also place <b>several items</b> before <span class="ifx">lo</span>, bound in order to <span class="ifx">mo/te/ti/to</span> (the first 4 need no naming, auto-assigned), and clauses refer back with these variables:</p>
+<p><span class="ifx">mi le kat le pis mak mo ral te kom mo te lo</span> = "cat(mo), fish(te): cat is black, fish is red, cat eats fish" ⇒ <span class="ifx">∃x∃y(x=cat ∧ y=fish ∧ mak(x) ∧ ral(y) ∧ kom(x,y))</span>. <span class="ifx">mo</span> always refers to the <b>1st</b>.</p>
+<p>More than 4? <span class="ifx">mo/te/ti/to</span> are only four; <b>from the 5th, name with <span class="ifx">ne R</span></b> (e.g. <span class="ifx">… le rum ne rum …</span>), with no limit.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Connecting inside mi too: default "and", explicit "or / implies / not"</h4>
+<p>Several clauses after mi, <b>with no connective written, default to "and"</b> (matching adjacent-formula conjunction); to change it, write <span class="ifx">pa</span> and / <span class="ifx">po</span> or / <span class="ifx">pe</span> implies between clauses, or negate a clause with <span class="ifx">no</span>. <b>Bindings are kept</b> — items bound earlier (<span class="ifx">ta/te…</span>) still refer to the same thing throughout. Group with <span class="ifx">ki…lo</span>.</p>
+<p><b>A small pitfall (errors)</b>: if mi's auto-assigned slots <span class="ifx">mo/te/ti/to</span> (or the event variable, or your explicitly-named heads) <b>collide with an outer <span class="ifx">ma/me/mu</span> binding of the same name</b>, the parser errors instead of silently overriding. Rename the mi head with <span class="ifx">ne R</span> to coexist.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Outer quantifier + mi auto-binding: stagger the names and have both</h4>
+<p>mi's auto-assigned slot names are fixed: <b>item rows</b> take the first few of <span class="ifx">mo/te/ti/to</span>, <b>event mode</b> takes <span class="ifx">te</span>. So as long as the outer <span class="ifx">ma/me/mu</span> binds a name <b>not colliding with that set</b>, you can "keep the outer quantifier and mi's auto heads". Safest: give all of <span class="ifx">mo/te/ti/to</span> to mi and name the outer with <span class="ifx">ne R</span>.</p>
+<p><b>Multi-head, watch chained collisions</b>: two unnamed heads take <span class="ifx">ta</span>, <span class="ifx">te</span> in turn; if the outer already binds <span class="ifx">te</span>, the 2nd head errors. For multi-head, always name the outer with <span class="ifx">ne R</span>.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Three layers of "fast": abrupt-onset / short-duration / surprisingly — don't mix</h4>
+<p>Chinese all says "suddenly", but logically these are three different things at different layers:</p>
+<ul>
+<li><b>Onset (objective · truth-valued)</b>: how <b>fast an event begins</b>, via an event predicate — <b>fast onset</b> <span class="ifx">zus</span> (abrupt), <b>slow onset</b> <span class="ifx">zum</span> (gradual): <span class="ifx">mi zus kas ko F lo</span> ⇒ ∃e(zus(e)∧content(e,F)); <span class="ifx">mi zum kas ko F lo</span> ⇒ ∃e(zum(e)∧content(e,F)). <b>Onset is a scale</b> (fast/slow are just its ends), distinct from "short duration" below.</li>
+<li><b>Short duration (objective · truth-valued)</b>: the event's <b>time is very short</b>, via <span class="ifx">sof</span> (x is a short time) with <span class="ifx">tem</span> (x is the time of y). <b>Note</b>: <span class="ifx">zus</span> is "fast onset", <span class="ifx">sof</span> is "short duration" — <b>not the same</b>: "suddenly a downpour began and lasted three days" is abrupt-onset but not short.</li>
+<li><b>Surprisingly (subjective · not truth-valued)</b>: the speaker finds it unexpected, via a <span class="ifx">ke</span> parenthetical: <span class="ifx">ke zus F</span> (zus as a parenthetical, F the main clause).</li>
+</ul>
+<p class="sv">Remember: <b>to be objective and truth-valued, don't use ke</b>; <b>don't pass off sof (short duration) as zus (fast onset)</b>.</p>
+</div>
+
+<div class="ex">
+<div><span class="k">mi le kat kom mo po som mo lo</span>　<span class="t">that cat either eats or sleeps (mi clause disjunction po, bindings kept).</span></div>
+<div><span class="k">mi le kat kom mo no som mo lo</span>　<span class="t">that cat is eating, not sleeping (negation no inside an mi clause).</span></div>
+<div><span class="k">ma ta mi le kat ne rum kom ta mo lo</span>　<span class="t">for each person x: that cat (mi head rum) eats x (W2: ne R naming coexists with outer ta).</span></div>
+<div><span class="k">ma te mi le kat kom mo te lo</span>　<span class="t">for each x: that cat eats x (outer binds te, mi auto mo, staggered names coexist).</span></div>
+<div><span class="k">ma ne zok mi le kat le pis mak mo ral te kom mo ne zok te lo</span>　<span class="t">for each z: cat(mo) black, fish(te) red, cat eats z (outer ne zok, mo/te all given to mi).</span></div>
+<div><span class="k">mi zus kas ko no sif le pop le vok lo</span>　<span class="t">suddenly (abrupt: e has fast onset), people can no longer understand each other — objective, truth-valued.</span></div>
+<div><span class="k">ke zus no sif le pop le vok</span>　<span class="t">parenthetical: surprisingly (zus as parenthetical), people can no longer understand — "to my surprise", not truth-valued.</span></div>
+</div>
+
+<div class="ex">
+<div><span class="k">mi te kun le for le sap pin le park kas ko kom le mik le bam lo</span></div>
+<div class="t">I eat bread (with a fork · in the park).</div>
+<div class="g">≈ ∃ event e: role(e, fork, tool) and located(e, park) and content(e, 「I eat bread」)</div>
+<div style="margin-top:8px"><span class="k">me te pa kas te ko kom le mik le bam pa kun te le for le sap pin te le park</span></div>
+<div class="g">the expanded form without mi, same meaning (pa = and, juxtaposing the pieces).</div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>What if I want to add "today"?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Add one more location: <span class="ifx">pin te le nun</span> (the event is at "now"). <b>List it up front, without touching the verb</b> — that's the cleanliness of the event method.</div></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Adverbs: hanging "how" onto the event</h4>
+<p>Inflora has no separate "adverb" word class — an adverb is just a <b>predicate on the event</b> (the event individual e from Lesson 8). Put the adverb right after <span class="ifx">mi</span> and before <span class="ifx">kas</span> and it modifies that event: <span class="ifx">mi ADV kas ko F lo</span> ⇒ <span class="ifx">∃e(ADV(e) ∧ content(e,F))</span> — list it up front, never touch the verb, exactly like place/tool.</p>
+<ul>
+<li><b>Speed / manner</b>: <span class="ifx">kik</span> fast, <span class="ifx">lup</span> slow. E.g. <span class="ifx">mi kik kas ko kom le mik le bam lo</span> = I eat the bread a bit fast; <span class="ifx">mi lup kas ko som le kat lo</span> = the cat sleeps slowly.</li>
+<li><b>Doing well / degree</b>: <span class="ifx">bon</span> good (⇒ well). E.g. <span class="ifx">mi bon kas ko kom le mik le bam lo</span> = I eat the bread well. (Degree words <span class="ifx">val</span> very, <span class="ifx">mel</span> more are used on quality comparison — see 5.3.)</li>
+<li><b>Long / short duration</b>: <span class="ifx">lon</span> long, <span class="ifx">sof</span> short. E.g. <span class="ifx">mi lon kas ko som le kat lo</span> = the cat sleeps a long time. <b>Note</b> <span class="ifx">sof</span> means "lasts short", not to be confused with <span class="ifx">kik</span> (action fast) or <span class="ifx">zus</span> (onset quick) — see the "fast" three-way above.</li>
+</ul>
+<p class="sv">Vocabulary-consistent: <span class="ifx">kik/lup</span> (§2.2 evaluation·comparison supplement), <span class="ifx">bon</span> (5.3 evaluative quality), <span class="ifx">lon/sof/zus/zum</span> (5.13 temporal aspect) are all existing words. <b>Subjective adverbs</b> (surprisingly/probably) go via the <span class="ifx">ke</span> aside and do not enter the truth value; <b>objective adverbs</b> (the ones above) are event predicates and do.</p>
+</div>
+
+<div class="ex">
+<div><span class="k">mi kik kas ko kom le mik le bam lo</span>　<span class="t">I eat the bread a bit fast (e is fast).</span></div>
+<div><span class="k">mi lup kas ko som le kat lo</span>　<span class="t">The cat sleeps slowly (e is slow).</span></div>
+<div><span class="k">mi lon kas ko som le kat lo</span>　<span class="t">The cat sleeps a long time (e lasts long).</span></div>
+</div>
+
+<details class="prac"><summary>▸ Exercise 8</summary>
+<p>Write "Miko sleeps in the room" with the mi framework (Miko = mik, room = rum).</p>
+<p class="sv">Answer: <span class="ifx">mi te pin le rum kas ko som le mik lo</span>.</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 9 · Higher is mightier: propositions, concepts, and "properties of properties"</h2>
+<div class="goal"><b>Goal:</b> understand "packing a sentence into a thing" (ko), concepts (na), and why Inflora can "talk about properties themselves" (higher order), and can quantify over the whole universe at once (fe).</div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>First order vs higher order</h4>
+<p>First-order logic only says "all/exists" over <b>individuals</b> (cats, fish). <b>Higher-order</b> logic can also quantify over "properties", "relations", "propositions" themselves: e.g. "<b>all properties</b> P, the cat has P". Inflora can go up and up: over individuals, over properties, over "properties of properties"… with no ceiling — this is <b>unbounded order</b>.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Packing and quantification</h4>
+<ul>
+<li><span class="ifx">ko F</span>: "pack" sentence F into a proposition object (p).</li>
+<li><span class="ifx">na T</span>: turn <b>any term</b> T into a "concept" (intension, c). Most common <span class="ifx">na R</span> (the concept R); also any term: <span class="ifx">na ko F</span> (the concept of a proposition = "thought"), <span class="ifx">na si ta kom ta</span> (the concept of a set), <span class="ifx">na le kat</span> (the individual concept of that cat). <b>Order rises one</b>; <span class="ifx">na na …</span> is legal layer by layer.</li>
+<li><b>A variable as a property</b>: <span class="ifx">lu le kat ta</span> says "<b>property</b> ta applies to the cat" — making ta "a property of the cat". Quantifying over ta is "all/some properties".</li>
+<li><span class="ifx">fe</span>: push a quantifier's range up to "the whole universe" (any order). <span class="ifx">ma fe ta …</span> = "for everything x in the universe, …".</li>
+</ul>
+</div>
+
+<div class="ex">
+<div><span class="k">sif le mik ko kom le kat le pis</span>　<span class="t">the fact "the cat eats fish" (a proposition object).</span></div>
+<div><span class="k">ma ta lu le kat ta</span>　<span class="t">every property of the cat holds (∀ property P, P(cat)).</span></div>
+<div><span class="k">ma ta pi lu le mik ta lu le tik ta</span>　<span class="t">you and I have exactly the same properties ⇒ equal (Leibniz).</span></div>
+<div><span class="k">ma fe ta la ta ta</span>　<span class="t">everything in the universe is equal to itself (fe spans the whole domain U).</span></div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>So that <span class="ifx">ta</span> in <span class="ifx">lu le kat ta</span> is actually a "property"? But it looks just like an ordinary variable!</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>That's Inflora's essence: <b>a variable carries no type; how you use it decides</b>. Used as a set over an argument (<span class="ifx">lu le kat ta</span>), it is a "property"; merely fed to something, it is an "individual". By default it's treated as an individual — so old sentences keep their meaning.</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Why this is powerful</h4>
+<p>Because "proposition" and "property" become first-class citizens, you can <b>quantify over properties/relations</b> with variables — e.g. write "if two things have all the same properties they are equal" (Leibniz identity) as <span class="ifx">ma ta pi lu le mik ta lu le tik ta</span> (for every property ta, I have it iff you do). An ordinary first-order language cannot quantify over "properties" like that. As for operator modality <span class="ifx">nes</span>/<span class="ifx">pos</span>, it is only a notational operator (Lessons 11, 18); to talk strictly about "□p vs p" you must make possible worlds individuals (<span class="ifx">ma ti pe akc te ti …</span>) — don't treat it as a ready-made "quantify over propositions one by one" axiom.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Use vs mention: ko, structured quotation, plain-text quotation</h4>
+<p>Earlier, <span class="ifx">ko F</span> packs the <b>content</b> into a proposition ("he said <b>I ate</b>" = indirect report). To quote the <b>original wording/shape itself</b> verbatim, wrap it with the quotation word <span class="ifx">pu</span>: <span class="ifx">pu F+ fu; fu closes only the nearest pu; a pu at end of input may omit its fu</span> or <span class="ifx">yu D original D</span>, producing "that piece of text" itself (a term).</p>
+<ul><li><span class="ifx">dik le hil ko kom le mik</span> he said I ate (mentioning a proposition).</li>
+<li><span class="ifx">dik le hil pu kom le mik fu</span> he uttered the structured quotation "kom le mik".</li>
+<li><span class="ifx">vok yu pu kat pu</span> quote the plain text "kat".</li></ul>
+<p><b>Rule:</b> a bare <span class="ifx">pu</span> may not appear again inside a quotation (else open/close is ambiguous).</p></div>
+<details class="prac"><summary>▸ Exercise 9</summary>
+<p>Using <span class="ifx">ma ta</span> (for every property ta), say "every property, the fish has it". (Hint: use <span class="ifx">lu …</span> to apply ta to that fish.)</p>
+<p class="sv">Answer: <span class="ifx">ma ta lu le pis ta</span>.</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 10 · Speaking well: force, plurality, and "reading between the lines"</h2>
+<div class="goal"><b>Goal:</b> express imperative/interrogative/topic/focus with pragmatic markers (<span class="ifx">ha ho ya ye …</span>), do cross-sentence reference with <span class="ifx">du da</span>, and handle "plural" with <span class="ifx">de sa</span>.</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>I notice Teacher Ke likes to add a small word at the start, like <span class="ifx">ha</span>, <span class="ifx">ho</span>… what are those?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>You caught it. Those are <b>pragmatic markers</b> — they don't change a sentence's truth, only "what the sentence is for" (a command? a question? emphasis?).</div></div>
+
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Truth value vs speech act</h4>
+<p>"The cat is sleeping" can be true or false; but "<b>Go to sleep!</b>" is a command, not truth-apable. This kind of "what the utterance is doing" is a <b>speech act</b>, marked in logic by "pragmatic markers".</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Pragmatics · discourse · plural</h4>
+<ul>
+<li><b>Force and discourse environment</b>: force <span class="ifx">ha</span> directive, <span class="ifx">he</span> commissive, <span class="ifx">ho</span> interrogative. Pragmatics = <b>force</b> (<span class="ifx">ha</span>/<span class="ifx">he</span>/<span class="ifx">ho</span>) + <b>information structure</b> (<span class="ifx">ya</span> topic, <span class="ifx">ye</span> focus, on terms); <b>degree</b> is expressed by content words <span class="ifx">zor</span> probably, <span class="ifx">fof</span> maybe via a <span class="ifx">ke</span> parenthetical (takes no CV, not a pragmatic axis); <span class="ifx">wa</span> (discourse environment / domain declaration) and <span class="ifx">we</span> (parenthetical proposition projection) belong to the <b>discourse layer</b> and <b>structure layer</b> respectively. Information structure (<b>term markers</b>): <span class="ifx">ya</span> topic (<span class="ifx">ya T</span>), <span class="ifx">ye</span> focus (<span class="ifx">ye T</span>) — stick directly on the term to foreground (no truth change).</li>
+<li>Discourse anaphora: <span class="ifx">du F</span> pushes a proposition (<span class="ifx">P1,P2…</span>), <span class="ifx">da [Num]</span> refers back (<span class="ifx">da</span>=nearest, <span class="ifx">da be</span>=2nd from top, non-destructive), <span class="ifx">so F</span> resets the stack.</li>
+<li>Plural: <span class="ifx">de T F</span> distributes F to each in T; <span class="ifx">sa R</span> an indefinite plural set.</li>
+</ul>
+</div>
+
+<div class="ex">
+<div><span class="k">ha kom le kat le pis</span>　<span class="t">(imperative) Eat fish!</span></div>
+<div><span class="k">ho som le kat</span>　<span class="t">(question) Is the cat sleeping?</span></div>
+<div><span class="k">de ta si kat som ta</span>　<span class="t">every cat sleeps.</span></div>
+<div><span class="k">vis le mik sa kat</span>　<span class="t">I see some cats.</span></div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>Can Inflora say something like "some critics admire only each other"?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Yes, and this is where it beats ordinary first-order logic — treat "a group of critics" as a set (<span class="ifx">this is exactly where <b>sa-groups</b> (Lesson 19) plus quantifiers shine: first pack "a group of critics" into a sa-group, then quantify over "any (distinct) two of them" saying "they admire each other". This is <b>plural logic</b>; this lesson only touches it — Lesson 19 covers sa / de in full.me XX …</span>), then say "any two of them admire each other". That's plural logic; we only touch on it.</div></div>
+
+<details class="prac"><summary>▸ Exercise 10</summary>
+<p>"(question) Is the fish sleeping?"</p>
+<p class="sv">Answer: <span class="ifx">ho som le pis</span>.</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 11 · Overview: from sentences to a story</h2>
+<div class="goal"><b>Goal:</b> combine the skeletons of the first ten lessons, meet sequential narration; the full Babel story and time indexing wait for Lesson 25.</div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Today just the shape of a story, no long analysis. Consecutive formulas can be asserted in turn; events, propositions and cause all combine.</div></div>
+<div class="ex"><div><span class="k">vel le pop ko kon na tor</span>　<span class="t">People want to build a tower (treating "tower" as the concept na tor to be produced — it presupposes no existing tower; see Lesson 18 "creation verbs take na").</span></div><div><span class="k">kak ko ki no sif le pop le vok lo ko ki mot le pop lo</span>　<span class="t">Because they can't understand each other, people scatter.</span></div></div>
+<p class="nar">This is only a preview. The time logic of the full Babel narrative ("first understand, later not") and explicit event time indexing are handled in Lesson 25. Modal expression also continues later in this lesson.</p>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>Teacher, what about words like "necessary" "possible"? Aren't they common in logic?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Good question, and this lesson's "easter egg". Inflora's basic quantifiers range only over the <b>actual world</b>. For "necessary/possible", three approaches:</div></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Three modal moves</h4>
+<ul>
+<li><b>① As operators</b>: treat <span class="ifx">nes</span>(necessary), <span class="ifx">pos</span>(possible) as "proposition→proposition" words: <span class="ifx">nes ko F</span> = necessarily F, <span class="ifx">pos ko F</span> = possibly F. Convenient for writing axioms, but semantically just "notation".</li>
+<li><b>② Use concepts</b>: <span class="ifx">na</span> builds intensional objects, to express "know/believe a concept".</li>
+<li><b>③ Spell out possible worlds</b> (most rigorous): treat "worlds" as individuals linked by the accessibility relation <span class="ifx">akc</span> — <span class="ifx">ma ti pe akc te ti rek ti</span> = "in all reachable worlds it rains" = necessary.</li>
+</ul>
+</div>
+
+<div class="ex">
+<div><span class="k">nes ko ma ta pe kat ta mof ta</span>　<span class="t">necessarily: all cats die.</span></div>
+<div><span class="k">pos ko rek</span>　<span class="t">it may rain.</span></div>
+<div><span class="k">ma ti pe akc te ti rek ti</span>　<span class="t">(relative to te) necessarily it rains.</span></div>
+</div>
+
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>Can you distinguish "possibly necessary" and "necessarily possible"?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Of course: <span class="ifx">pos ko nes ko rek</span> (possibly necessarily rain) and <span class="ifx">nes ko pos ko rek</span> (necessarily possibly rain) are two different sentences, with different trees. The beauty of logic is exactly this precision.</div></div>
+
+<h3>🎓 Milestone summary (first ten lessons): three pillars</h3>
+<div class="kcard gram"><span class="tag">Review</span>
+<ul>
+<li><b>Shape = word class</b>: the shape tells content/function, the parser consults no dictionary.</li>
+<li><b>Contents carry no type</b>: how many arguments a content word takes decides its arity and order on the spot; meaning is yours.</li>
+<li><b>Single parse + unbounded order</b>: each sentence has exactly one structure; and "order" can climb forever — properties, properties of properties, the whole universe.</li>
+</ul>
+<p>These ten lessons first open up Inflora's <b>main trunk</b>: shape, predication, variables & quantifiers, propositional connectives, sets, relative clauses, numerals, events, higher order, pragmatics, modality. <b>Don't stop here — that's only half the skeleton</b>: from Lesson 12 on we fill in names, tense/aspect/mood, voice, questions, cause, parentheticals, concepts, plurality, arithmetic, the type system, phatic words, derivation, item lists, and dynamic semantics.</p>
+</div>
+
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>Teacher, can I talk to cats in Inflora?</div></div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>The cat won't care; it only knows <span class="ifx">som</span>.</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>(laughs) Well, that counts as a sentence too — <span class="ifx">som</span> ("sleeping", 0-ary, no subject named). OK, the first ten lessons pause here; remember to run the sentences you've learned through the <b>parser</b> to see their <b>logical analysis</b> and <b>tree</b>. More than a dozen lessons remain, filling in the details one by one. 🐾</div></div>
+
+<hr class="hr">
+<h2>Lesson 12 · How names are made: en / len / l'</h2>
+<div class="goal"><b>Goal:</b> turn any word into a "name"; distinguish "that cat" from "the one called X".</div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>Why is <span class="ifx">le kat</span> "that cat", but <span class="ifx">le Tom</span> "the guy called Tom"?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Because <b>kat has meaning</b> (it is a cat), while <b>Tom is itself a name</b> — it inherently equals the predicate "x is called Tom". But to use a <b>meaningful word</b> as a name, I need a dedicated "naming" part.</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Names are "a posteriori" labels</h4>
+<p>A name isn't meaning: "called X" is a <b>label</b> attached to an object (a posteriori, lexical layer), not a logical axiom. So it should be a <b>word-formation part</b>, not a function word.</p></div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>en predicate + len / l' definite</h4>
+<ul><li><span class="ifx">en X</span>: the predicate "x is called X" (<code>e→p</code>).</li>
+<li><span class="ifx">len X</span> = <span class="ifx">l' X</span> = <span class="ifx">le en X</span>: "the one called X" (term <code>e</code>).</li>
+<li>Any word can be a name: <span class="ifx">len kat</span> = the one called "kat" (≠ cat).</li></ul></div>
+<div class="ex">
+<div><span class="k">en Tom le mik</span>　<span class="t">I am Tom.</span>　<span class="g">⇒ N⟨Tom⟩(me)</span></div>
+<div><span class="k">som len Tom</span>　<span class="t">the one called Tom is sleeping.</span></div>
+<div><span class="k">kom len kat le pis</span>　<span class="t">the one called "kat" eats fish.</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 12</summary><p>"The one called Mary has come" (come kam).</p><p class="sv">Answer: <span class="ifx">kam len Mary</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 13 · Tense · aspect · mood: giving actions time</h2>
+<div class="goal"><b>Goal:</b> express past/present/future, progressive/perfect/habitual, necessary/possible with the unified "propositional operator <span class="ifx">X ko F</span>".</div>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>"I ate" "I am eating" — do verbs conjugate?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Inflora predicates <b>carry no tense</b> (like a math equation). The neat part: <b>tense, aspect, mood all use the same trick</b> — "an operator acting on a proposition" <span class="ifx">X ko F</span>.</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Prior-style tense + aspect + modality</h4>
+<p><b>Tense</b>: the operator P "P(F)" = F once was. <b>Aspect</b>: how an action unfolds (progressive/perfect/habitual). <b>Mood</b>: necessary□ / possible◇. All "turn a proposition into a proposition".</p></div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>TAM operator table (all written X ko F)</h4>
+<ul><li><b>Tense</b>: <span class="ifx">pas</span> past / <span class="ifx">nun</span> present / <span class="ifx">fut</span> future.</li>
+<li><b>Aspect</b>: <span class="ifx">kuk</span> progressive / <span class="ifx">fek</span> perfect / <span class="ifx">sit</span> habitual.</li>
+<li><b>Mood</b>: <span class="ifx">nes</span> necessary□ / <span class="ifx">pos</span> possible◇.</li>
+<li><b>Nestable</b> (mood⊃tense⊃aspect⊃content), and negatable by <span class="ifx">no</span>. (<span class="ifx">nes</span>/<span class="ifx">pos</span> are only <b>notational</b> modality operators; the systematic three routes appear in Lesson 18.)</li></ul></div>
+<div class="ex">
+<div><span class="k">pas ko kom le mik le bam</span>　<span class="t">I ate bread.</span></div>
+<div><span class="k">kuk ko kom le mik le bam</span>　<span class="t">I am eating bread.</span></div>
+<div><span class="k">fut ko kam le tik</span>　<span class="t">You will come.</span></div>
+<div><span class="k">pas ko (kuk ko kom le mik le bam)</span>　<span class="t">I was eating then (past·progressive).</span></div>
+<div><span class="k">nes ko mof le pop</span>　<span class="t">necessarily: people die.</span></div>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>By the way: lining events up on a timeline — ter</h4>
+<p>Above, <span class="ifx">pas</span>/<span class="ifx">fut</span> only say "past/future" loosely. To string <b>several events in order</b> into a timeline, use the ordinary content word <span class="ifx">ter</span>: <span class="ifx">ter ko F ko G ko H</span> means F before G, G before H. It takes as many propositions as there are <span class="ifx">ko F</span>, and is <b>not a tense operator</b> — it only orders. (See the "timeline" of Lesson 25.)</p></div>
+<div class="ex"><div><span class="k">ter ko som le mik ko kom le mik le bam</span>　<span class="t">I sleep first, then eat bread.</span></div></div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>White-box route: events + time entities</h4>
+<p>To anchor a concrete time, use time entities <span class="ifx">pastem</span> past/<span class="ifx">nuntem</span> present/<span class="ifx">futtem</span> future, with <span class="ifx">pin</span> (located at…, space-time):</p></div>
+<div class="ex"><div><span class="k">me te pa kas te ko kom le mik le bam pin te le pastem</span>　<span class="t">In the past (that time) I ate bread.</span></div></div>
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Complex tense inside <span class="ifx">mi…lo</span> (linking Lesson 8 events)</h4>
+<p>Lesson 8 attaches place/tool/time as roles on the event e; this lesson's TAM are <b>propositional operators</b> <span class="ifx">X ko F</span>. The two stack: an event has roles, and its "content" carries tense/aspect. Three common patterns:</p>
+<ul>
+<li><b>Time anchor + aspectful content</b>: <span class="ifx">mi te pin te le pastem kas ko (kuk ko kom le mik le bam) lo</span> = at that past moment I was eating bread (event anchored at <span class="ifx">pastem</span>, content progressive). <b>Gotcha</b>: the inner TAM must be grouped with <span class="ifx">( … )</span> or <span class="ifx">ki…lo</span>, otherwise the <span class="ifx">ko</span> boundary of <span class="ifx">kas ko</span> is cut at the inner <span class="ifx">ko</span> (same greediness as Lesson 8's ko; ungrouped it degenerates to the wrong shape <span class="ifx">kas(e,[kuk()],[kom…])</span>).</li>
+<li><b>TAM wrapping the frame</b>: <span class="ifx">pas ko mi te pin te le rum kas ko kom le mik le bam lo</span> = in the past, in the room, I eat bread (the whole thing past). <span class="ifx">pas</span> applies to the whole <span class="ifx">mi…lo</span> proposition.</li>
+<li><b>Roles + aspect together</b>: <span class="ifx">mi te pin te le rum kun le mik le sap kas ko (fek ko kom le bam) lo</span> = in the room, with a tool, I <b>finished eating</b> the bread (perfective).</li>
+</ul>
+<p class="sv">Timeline: <span class="ifx">ter ko (mi … lo) ko (mi … lo)</span> chains several tensed events in order (see Lesson 25). Rule of thumb: <b>the frame handles "where / with what / how fast", the operator handles "when / progressive-or-perfect / necessary-or-possible"; stack them for complex tense.</b></p>
+</div>
+
+<div class="ex">
+<div><span class="k">mi te pin te le pastem kas ko (kuk ko kom le mik le bam) lo</span>　<span class="t">At some past time, I was eating bread.</span></div>
+<div><span class="k">pas ko mi te pin te le rum kas ko kom le mik le bam lo</span>　<span class="t">In the past, in the room, I eat bread.</span></div>
+<div><span class="k">mi te pin te le rum kun le mik le sap kas ko (fek ko kom le bam) lo</span>　<span class="t">In the room, with a tool, I finished eating the bread.</span></div>
+</div>
+
+<details class="prac"><summary>▸ Exercise 13</summary><p>"I will sleep."</p><p class="sv">Answer: <span class="ifx">fut ko som le mik</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 14 · Voice: active, passive and perspective</h2>
+<div class="goal"><b>Goal:</b> see that "logic has no voice"; handle "passive" with agent-dropping / event roles / stative words / perspective.</div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>"The fish is eaten by the cat" — can I just swap the arguments of <span class="ifx">kom le kat le pis</span>?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Danger! <span class="ifx">kom le pis le kat</span> is "<b>the fish eats the cat</b>"! <b>Swapping the arguments flips the meaning.</b> In logic, "the cat eats fish" and "the fish is eaten by the cat" are <b>the same formula</b> — there is no voice layer.</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Passive splits into three independent things</h4>
+<p>① agent dropped ("was eaten"); ② make agent/patient explicit ("eaten by the cat"); ③ mere perspective (topic/focus). Each has its own mechanism.</p></div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Four treatments</h4>
+<ul><li><b>Drop agent</b>→ <span class="ifx">me ta</span>: <span class="ifx">me ta kom ta le pis</span> (the fish was eaten).</li>
+<li><b>Make patient explicit</b>→ event + <span class="ifx">pat</span>: <span class="ifx">me te pa kas te ko kom le kat le pis pat te le pis</span>.</li>
+<li><b>State</b>→ a stative word: <span class="ifx">mof le pis</span> (the fish is dead).</li>
+<li><b>Perspective</b>→ <span class="ifx">ya</span> topic/<span class="ifx">ye</span> focus.</li></ul></div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>"Existence" is the quantifier me, not the predicate zes</h4>
+<p>zes = the predicate "x exists"; me = the quantifier "there is some". To say "there is an eaten fish", use me, not zes.</p></div>
+<div class="ex">
+<div><span class="k">kom le pis le kat</span>　<span class="t">⚠ the fish eats the cat (arguments swapped, not passive!)</span></div>
+<div><span class="k">me ta kom ta le pis</span>　<span class="t">the fish was eaten (by someone).</span></div>
+<div><span class="k">me te pa kas te ko kom le kat le pis pat te le pis</span>　<span class="t">the fish eaten by the cat (patient explicit).</span></div>
+<div><span class="k">mof le pis</span>　<span class="t">the fish is dead (a state).</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 14</summary><p>"The fish was eaten (by someone)."</p><p class="sv">Answer: <span class="ifx">me ta kom ta le pis</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 15 · Questions, negation, and the "unknown slot"</h2>
+<div class="goal"><b>Goal:</b> ask with ho (yes/no and wh-questions), dig out the slot to ask about with mo; negate with no / ni.</div>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>I want to ask "the cat eats __?" — that "__", how do I write it? Can't just leave it blank.</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Exactly — "leave it blank"! That hole has a name, mo — the unknown slot. It plainly says "I'm missing a piece here, waiting to be filled, waiting for an answer."</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Statements are "closed", questions "leave a hole"</h4>
+<p>A statement must be full, no gaps, to be true or false; a question deliberately leaves a gap, asking "what goes here". Logically: if a sentence has an unfilled slot (a free variable _), it is an "open formula", not yet truth-apable; once filled, it becomes a truth-apable proposition.</p>
+<p>One line to remember: a gap = open formula (legal, but not yet true/false, usable as a "question / template to fill"); no gap = closed statement, truth-apable.</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>mo: the unknown slot _</h4>
+<p>mo does one thing — insert a free variable _ at some argument position: it is neither bound, nor quantified, nor "there is some ∃".</p>
+<p>Yes/no question: put ho at the start, no hole: <span class="ifx">ho som le kat</span> (is the cat sleeping?).<br>
+Wh-question: ho at the start + dig a hole with mo: <span class="ifx">ho kom le kat mo</span> (the cat eats __? = eats what?). Here mo is the slot asking "what".<br>
+Mid-slot: non-final positions too: <span class="ifx">ho dat le kat mo le hun</span> (the cat gives __ to the dog?). If you just skip it, it reads "the cat gives the dog" (the latter taken as the second argument) — the meaning drifts, so a mid-slot hole can only use mo.</p>
+<p>Note: kep is the content word "x asks y" (ask a person), not the question operator; the real question operator is ho (with mo as needed).</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Negation · two kinds</h4>
+<p>Whole-sentence negation no F: negate the whole ¬. Predicate negation ni R_neg R_head = "the R_head that is not R_neg".</p>
+</div>
+<div class="ex">
+<div><span class="k">ho som le kat</span>　<span class="t">(yes/no) is the cat sleeping?</span></div>
+<div><span class="k">ho kom le kat mo</span>　<span class="t">(wh) the cat eats __? = eats what?</span></div>
+<div><span class="k">ho dat le kat mo le hun</span>　<span class="t">(wh·mid-slot) the cat gives __ to the dog?</span></div>
+<div><span class="k">kom le kat le pis</span>　<span class="t">a statement must be closed: the cat eats fish (truth-apt).</span></div>
+<div><span class="k">no som le kat</span>　<span class="t">the cat is not sleeping.</span></div>
+<div><span class="k">lu le pis ni mof zop</span>　<span class="t">the fish belongs to "non-dead animals".</span></div>
+</div>
+<div class="kcard logic"><span class="tag">Note</span><h4>mo is a general "hole" (not a half-sentence)</h4>
+<p>mo is the anonymous free variable _; any argument position of any formula can use it to leave a hole — <span class="ifx">kom le kat mo</span> is the open formula kom(cat, _), itself syntactically legal, just not yet truth-apable (no truth value). It has two most common special uses: ① as the question point in a ho question; ② filled by a known item inside an mi framework (see Lesson 8). If you actually want to assert, drop mo and simply write one fewer slot: to say "it's raining" write rek, not rek mo (rek mo is also legal, just an open formula with no truth value).</p>
+</div>
+<details class="prac"><summary>▸ Exercise 15</summary>
+<p>① Ask "is the fish sleeping?" ② Ask "the cat gives __ to the dog?" ③ Write "I ask you" with the content word kep.</p>
+<p class="sv">Answer: ① <span class="ifx">ho som le pis</span> ② <span class="ifx">ho dat le kat mo le hun</span> ③ <span class="ifx">kep le mik le tik</span>.</p>
+</details>
+<hr class="hr">
+
+<h2>Lesson 16 · Cause, condition, and degree comparison</h2>
+<div class="goal"><b>Goal:</b> use kak because, sik if, kan can, and degree words for "more/very/most".</div>
+
+<div class="dlg a-ayan"><div class="av">Ayan</div><div class="bub"><span class="who">Ayan</span>"Because it rains, the ground is wet" — is that one sentence or two?</div></div>
+<div class="dlg a-ke"><div class="av">Ke</div><div class="bub"><span class="who">Teacher Ke</span>Syntactically one: <span class="ifx">kak</span> joins <b>two propositions</b> ("it rains", "the ground is wet") into one causal proposition. Likewise <span class="ifx">sik</span> joins "if… then…". Note they join <b>packaged propositions</b> (write <span class="ifx">ko F</span>), not single nouns.</div></div>
+<div class="dlg a-miko"><div class="av">Miko</div><div class="bub"><span class="who">Miko</span>And <b>degree</b> like "bigger" / "biggest"?</div></div>
+<div class="dlg a-ke"><div class="av">Ke</div><div class="bub"><span class="who">Teacher Ke</span>Use comparison words: <span class="ifx">mel</span> more-than, <span class="ifx">las</span> less-than, <span class="ifx">pim</span> most, <span class="ifx">tom</span> least — and they still take "than what / within which group", so they are open-arity content words.</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Cause / condition are "relations between propositions"</h4>
+<p>"Because A, so B" and "if A then B" both connect two propositions; comparison is about "degree".</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Connectives and degree</h4>
+<p>kak P Q = because P, Q; sik P Q = if P then Q; kan can (P, Q wrapped with ko F).<br>
+Degree: mak big min small val very mel more-than… las less-than pim most tom least.</p>
+</div>
+<div class="ex">
+<div><span class="k">kak ko ki rek lo ko ki gel le pop lo</span>　<span class="t">because it rains, people are cold.</span></div>
+<div><span class="k">sik ko ki rek lo ko ki gel le pop lo</span>　<span class="t">if it rains, people are cold.</span></div>
+<div><span class="k">mak le tor</span>　<span class="t">the tower is big.</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 16</summary><p>"Because it rains, the sky is cold" (sky kel).</p><p class="sv">Answer: <span class="ifx">kak ko ki rek lo ko ki gel le kel lo</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 17 · Parenthetical · mood · pragmatics (ke and pragmatic markers)</h2>
+<div class="goal"><b>Goal:</b> tell apart <b>parenthesis/annotation (ke)</b>, <b>pragmatic markers (ha/ho/ya/ye…)</b>, and <b>real semantics</b> — three granularities.</div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Truth value vs speech act</h4>
+<p>"The cat is sleeping" can be true/false; "Go to sleep!" is a command, not truth-apable. This "what the utterance does" is a <b>speech act</b>, marked with pragmatic operators; some info is just "mentioned in passing" as a parenthetical (not in the main truth), marked with <b>ke</b> as an interjection.</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Three granularities</h4>
+<p><b>Parenthesis / annotation</b> ke A B: what is asserted is B, A is only a passing remark — not in the truth value, and not touched by negation ("survives negation"). Unlike pa A B (both true, fighting together): no ke A B negates only B, A stays as it was.<br>
+<b>Pragmatics & discourse environment</b> (take only F, non-truth): force ha directive, he commissive, ho interrogative (assertion = unmarked); degree is expressed by the content words zor probably / fof maybe via ke; wa (discourse environment / domain declaration) is the discourse layer, we (parenthetical proposition projection) is the structure layer — neither is a pragmatic axis. Same axis at most one; force/information structure only at top-level utterance, not inside ko; degree modifies only statements.<br>
+<b>Pragmatic · term markers</b> (info structure): ya topic, ye focus, stuck directly on any term: ya T = topic term, ye T = focus term. No truth change, only a label on that term; can attach anywhere (subject, object, adverbial). E.g. kom le mik ye le bam (what I eat is bread), som ya le kat (as for that cat, it is sleeping).<br>
+<b>Real semantics</b>: to make info "count", write it into the formula itself (time via pas ko F, not as a passing parenthetical).</p>
+</div>
+<div class="ex">
+<div><span class="k">ke kal le rum kom le mik le bam</span>　<span class="t">(parenthetical) I eat bread — by the way, the room is hot.</span></div>
+<div><span class="k">no ke kal le rum kom le mik le bam</span>　<span class="t">(negation hits only the main clause) I don't eat bread, but "the room is hot" holds regardless, untouched by negation.</span></div>
+<div><span class="k">ha kom le kat le pis</span>　<span class="t">(directive) Eat fish!</span></div>
+<div><span class="k">som ya le kat</span>　<span class="t">(topic·on the term) as for that cat, it is sleeping.</span></div>
+<div><span class="k">kom le mik ye le bam</span>　<span class="t">(focus·on the term) what I eat is bread — the focus sticks right on that term.</span></div>
+<div><span class="k">ke zor le mik ko som le kat som le kat</span>　<span class="t">(degree·probably) the cat is probably sleeping.</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 17</summary><p>"(topic) the cat eats fish" — stick the topic marker onto "cat".</p><p class="sv">Answer: <span class="ifx">kom ya le kat le pis</span> (as for the cat, it eats fish).</p></details>
+<hr class="hr">
+
+<h2>Lesson 18 · Concept, intension, and modality</h2>
+<div class="goal"><b>Goal:</b> tell extension (set) from intension (concept na), and express "necessary/possible" in three ways.</div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Extension vs intension; modality</h4>
+<p>"Set" looks at which members (extension); "concept" at by what definition (intension). "Necessary/possible" is relative to "possible worlds": a proposition holds in all/some possible worlds.</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Three modal routes</h4>
+<p>① Operator: nes ko F necessarily□, pos ko F possibly◇.<br>
+② Intension: na T builds a concept, for "know/believe": sif le mik na pif (know the concept "fire"). na takes any term — sif le mik na si ti kom le tik ti (know "which ones you eat" concept, know-what); sif le mik na ko kom le tik le bam ("the thought that you ate bread").<br>
+③ Possible worlds (most rigorous): worlds as individuals, accessibility akc: ma ti pe akc te ti rek ti = (relative to te) necessarily it rains.</p>
+</div>
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Object of creation verbs: use na (concept), not le</h4>
+<p>Verbs like "make, build, design, draw, write, plan": the object is really a concept — the thing isn't made yet. So the object uses na (concept c(e)), meaning "make the concept instantiated (produce an instance satisfying it)" — the concept is a "criterion/spec", not a container holding an individual; what's made is the instance, and it doesn't presuppose it exists (can fail):</p>
+<p>fak le mik na pel = "I make a table" ⇒ fak(mik, c⟨pel⟩). Even if the table never gets made, this can still be true (it says "I'm instantiating the concept 'table' — producing an instance satisfying it", not "there is a table and I'm making it").</p>
+<p>Contrast: using le pel (ι definite) presupposes "that table" already exists uniquely; mid-making it doesn't exist yet, reference fails, the sentence is false. Verbs on existing objects (eat/wipe/repair a table) still use le. Two readings by sense: "draw a picture"→na, "draw on the wall"→le.</p>
+</div>
+<div class="ex">
+<div><span class="k">sif le mik na pif</span>　<span class="t">I know the concept "fire".</span></div>
+<div><span class="k">fak le mik na pel</span>　<span class="t">I make a table (instantiating the concept "table"; true even if it's never finished).</span></div>
+<div><span class="k">nes ko ma ta pe kat ta mof ta</span>　<span class="t">necessarily: all cats die.</span></div>
+<div><span class="k">pos ko rek</span>　<span class="t">it may rain.</span></div>
+<div><span class="k">ma ti pe akc te ti rek ti</span>　<span class="t">(world form) necessarily it rains.</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 18</summary><p>"It may rain."</p><p class="sv">Answer: <span class="ifx">pos ko rek</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 19 · Plural and "one and many"</h2>
+<div class="goal"><b>Goal:</b> use sa for "plural group" (with cardinal: exactly N / at least N), de for "distribute one by one", and understand "many is not one".</div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Plural: treat "a group" as one whole</h4>
+<p>Ordinary quantifiers talk about "each/some individual"; plural talks about "these" as a whole (like "the students surrounded the building"). "Many" cannot be losslessly split into a pile of objects — "many is not one".</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>sa / de</h4>
+<p>sa R: an indefinite plural set (a bunch of R); sa N R: a group of exactly N R (N = be two, ge three…); sa nu N R: a group of at least N R (≥N, no upper bound). Three tiers on one line: sa R / sa N R / sa nu N R. Groups can also take a relative clause: sa [N|nu N] R F_tu = "a group of R satisfying F", tu is the center (isomorphic to le/si R F_tu, only the outer layer is "a group") — e.g. sa ge kat kom tu le pis = "three fish-eating cats (a group)"; when followed by other arguments close with fo.<br>
+de V T F: distribute F to each V in set T (= ∀ distribution).<br>
+Collective vs distributive: the predicate acting directly on a group term = collective (a group as a whole, e.g. sharing one cup); de = distributive (each on its own).<br>
+Item list di A B C do: pack several terms, apply the predicate to each (= distribution). P … di A B do … ≙ each is P. Two lists = cross-multiplied (Cartesian); no nesting, group with si.</p>
+</div>
+<div class="ex">
+<div><span class="k">de ta si kat som ta</span>　<span class="t">every cat sleeps.</span></div>
+<div><span class="k">vis le mik sa kat</span>　<span class="t">I see some cats (a group).</span></div>
+<div><span class="k">lu le pis sa zop</span>　<span class="t">the fish ∈ (a group of animals).</span></div>
+<div><span class="k">pot sa be pop le nap</span>　<span class="t">two people share one cup (collective).</span></div>
+<div><span class="k">kom sa nu gi pop sa be pis</span>　<span class="t">at least five people (a group) co-eat exactly two fish (lower-bounded, no upper bound).</span></div>
+<div><span class="k">dat le mik sa ge kat kom tu le pis fo le hun</span>　<span class="t">give three fish-eating cats (a group) to the dog (sa with a relative clause + fo close).</span></div>
+<div><span class="k">de ta sa be pop pot ta sa ga nap</span>　<span class="t">the two each drink one cup (distributive·one cup each).</span></div>
+<div><span class="k">pot sa be pop sa be nap</span>　<span class="t">the two share two cups (collective·2 cups).</span></div>
+<div><span class="k">de ta sa be pop pot ta sa be nap</span>　<span class="t">the two each drink two cups (distributive; cup-groups may overlap).</span></div>
+<div><span class="k">bon di le malus le musa do</span>　<span class="t">apples and bananas are both tasty (list·per item).</span></div>
+<div><span class="k">kom di le mik le pem do le bam</span>　<span class="t">my friend and I both eat bread (list·broadcast).</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 19</summary><p>"Every fish sleeps."</p><p class="sv">Answer: <span class="ifx">de ta si pis som ta</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 20 · Advanced numerals and arithmetic</h2>
+<div class="goal"><b>Goal:</b> meet decimal/scientific/fraction/base markers, and do arithmetic as "open content words".</div>
+
+<div class="dlg a-miko"><div class="av">Miko</div><div class="bub"><span class="who">Miko</span>Is "2+3=5" a special function word for plus?</div></div>
+<div class="dlg a-ke"><div class="av">Ke</div><div class="bub"><span class="who">Teacher Ke</span>No! <span class="ifx">vak</span> is just an ordinary <b>ternary content word</b> "x plus y gives z": <span class="ifx">vak le be le ge le gi</span> = 2+3=5. Arithmetic is a "relation", so it lives among content words, not function words.</div></div>
+<div class="dlg a-ayan"><div class="av">Ayan</div><div class="bub"><span class="who">Ayan</span>How about numbers like 0.5 or 2×10³?</div></div>
+<div class="dlg a-ke"><div class="av">Ke</div><div class="bub"><span class="who">Teacher Ke</span>Use numeral markers: <span class="ifx">ze</span> decimal point, <span class="ifx">yo</span> scientific ( <span class="ifx">M yo E</span> = M×10^E ), <span class="ifx">zo</span> fraction, <span class="ifx">za</span> minus. They are "parts of a number", attached around the digits.</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Arithmetic is a "relation"</h4>
+<p>"2+3=5" is really the ternary relation add(2,3,5). So arithmetic words are ordinary content words (CVC), no need for function words.</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Values and operations</h4>
+<p>Markers: za negative, ze decimal point, yo scientific (M yo E = M×10^E, yo za E negative exponent), zo fraction bar, zu base.<br>
+Arithmetic (open content words): <span class="ifx">vak</span> add, <span class="ifx">sok</span> subtract, <span class="ifx">pol</span> multiply, <span class="ifx">dip</span> divide, <span class="ifx">vul</span> power, <span class="ifx">nul</span> opposite. The Latin borrowing forms <span class="ifx">adis</span> add, <span class="ifx">subta</span> subtract, <span class="ifx">multi</span> multiply, <span class="ifx">divis</span> divide are also available (Vocabulary §5 lists both sets; use either, or mix).</p>
+</div>
+<div class="ex">
+<div><span class="k">la le be le be</span>　<span class="t">2 = 2.</span></div>
+<div><span class="k">vak le be le ge le gi</span>　<span class="t">2 + 3 = 5.</span></div>
+<div><span class="k">pol le be le ge le bo</span>　<span class="t">2 × 3 = 6.</span></div>
+<div><span class="k">vis le mik le be</span>　<span class="t">I see the number 2.</span></div>
+<div><span class="k">be yo ge ta som ta</span>　<span class="t">scientific yo: exactly 2×10³ = 2000 are sleeping.</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 20</summary><p>"2 × 3 = 6"</p><p class="sv">Answer: <span class="ifx">pol le be le ge le bo</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 21 · Types and orders: why it "single-parses, single principal type"</h2>
+<div class="goal"><b>Goal:</b> gather the scattered "types / orders" into a system — the six types, how order is computed, the cross-layer iron law "set ≠ concept", and why each sentence has one structure and one principal type, and can climb to unbounded order.</div>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>I notice some things can "belong to", some can't; some can be "known", some can't. Is there a "type" system behind this?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Exactly — this is Inflora's skeleton. You've been using it all along, just unnamed. Today we name it.</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Six types</h4>
+<p>Individual e (cat, fish, event) · proposition p (true/false) · concept c(τ) (intension) · function τ→ρ (predicate/relation) · ordered pair τ×ρ · cumulative universe U. Here set = property = relation = τ→p (a predicate is a set); concept c(τ) is a separate layer (intension ≠ extension).</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>How order is computed</h4>
+<p>ord(e)=0, ord(p)=0; ord(c(τ))=ord(τ)+1; ord(τ→ρ)=max(ord τ+1, ord ρ); ord(U)=ω.<br>
+So e, p are order 0; e→p (set/property) order 1; (e→p)→p order 2… no maximum — this is "unbounded order / ω order".</p>
+</div>
+<div class="ex">
+<div><span class="k">kom le kat le pis</span>　<span class="t">the cat eats fish: three items as individuals e, order 0.</span></div>
+<div><span class="k">sif le mik na pif</span>　<span class="t">I know "fire": na pif is a concept c(e), order 1.</span></div>
+<div><span class="k">sif le mik ko kom le kat le pis</span>　<span class="t">I know "the cat eats fish": ko F packs the proposition p into an object.</span></div>
+<div><span class="k">no la ku le mik le tik ku le tik le mik</span>　<span class="t">ordered pair e×e: ⟨me,you⟩≠⟨you,me⟩.</span></div>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Cross-layer iron law + single parse / single principal type</h4>
+<p>A set can "belong to" (lu): lu le mik si pop ✓. A concept cannot: lu le mik na pop ✗ — syntactically parseable, but a type error (a concept is not τ→p).<br>
+Single parse / single principal type: variables carry no type; "application" fixes order (lu le kat ta → ta is a property); unconstrained defaults to individual; unification (MGU) guarantees one structure and one principal type per sentence. So old sentences' meanings don't change at all.</p>
+</div>
+<div class="ex">
+<div><span class="k">lu le mik si pop</span>　<span class="t">✓ I∈humanity (si pop is the set τ→p).</span></div>
+<div><span class="k">lu le mik na pop</span>　<span class="t">✗ type error: na pop is a concept c, not a set (readable, but ill-typed).</span></div>
+</div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>The machine can read lu le mik na pop, so why call it wrong?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Because "can it be read (grammar)" and "is it type-correct" are two different things. The parser handles only structure; type checking is another layer. Inflora honestly separates the two: being readable doesn't mean the type is right — far more honest than "muddling it into false".</div></div>
+<details class="prac"><summary>▸ Exercise 21</summary><p>Write "I belong to humanity", and explain why you can't use na (hint: is humanity a set or a concept?).</p><p class="sv">Answer: <span class="ifx">lu le mik si pop</span>. Humanity must be a set (si pop, τ→p); na pop is a concept (intension, c), another layer, which lu doesn't accept — a cross-layer type error.</p></details>
+<hr class="hr">
+
+<h2>Lesson 22 · Greetings and mood: phatic words and interjections</h2>
+<div class="goal"><b>Goal:</b> learn greetings, thanks, apologies — words that "have no content, only perform a social action" — and emotional particles like ah / mh / laughter; understand they are "truthless, top-level utterances only".</div>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>How do you say "thanks" "hello"? They don't seem to describe anything, or be true/false.</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Right — they have no truth value, describe no state of affairs, only perform a "social action" (greeting, thanks, apology). This is a closed class of special words, not coinable. Two groups: phatic words and emotional/interjection words.</div></div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Phatic (8, learn in pairs)</h4>
+<p>Shape is o + yV/wV, o an independent word with a space in between; o is always low tone, the following word any tone. Fixed 8 pairs:</p>
+<p>o ya hello · o ye goodbye · o yo thanks · o yu you're welcome · o wa congratulations · o we please / polite · o wi it's fine / never mind · o wo sorry / self-deprecating.</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Emotional / interjections (11)</h4>
+<p>Vh (lengthened/aspirated): ah surprise · eh acknowledgement (mm, not truth-bearing) · uh pain · ih disgust · oh realization.<br>
+hVh laughter (stackable, longer = longer, e.g. hihih): hah · heh · hih · huh · hoh. Special mh thinking (hmm…).</p>
+</div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Why they "don't enter logic"</h4>
+<p>They can't be negated by no, can't be joined with another sentence by pa, can't be governed by a quantifier — because they aren't propositions at all. They occur only as top-level utterances standing alone (can be strung together). To express a "contentful" speech act (command, question, promise), use ha/ho/he… with a proposition.</p>
+</div>
+<div class="ex">
+<div><span class="k">o ya</span>　<span class="t">hello.</span></div>
+<div><span class="k">o yo</span>　<span class="t">thanks.</span></div>
+<div><span class="k">o wo</span>　<span class="t">sorry.</span></div>
+<div><span class="k">ah</span>　<span class="t">(surprise) ah!</span></div>
+<div><span class="k">mh</span>　<span class="t">(thinking) hmm…</span></div>
+<div><span class="k">hihih</span>　<span class="t">(laughter) hihi — stackable, longer = longer.</span></div>
+<div><span class="k">o yo eh o ye</span>　<span class="t">thanks. mm. goodbye. (several utterances in a row)</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 22</summary><p>Write "thanks, goodbye" (two utterances in a row).</p><p class="sv">Answer: <span class="ifx">o yo o ye</span> (thanks → goodbye). Note: there is a space between o and ya/ye, two words.</p></details>
+<hr class="hr">
+
+<h2>Lesson 23 · What if words run out: compounding, borrowing, derivation</h2>
+<div class="goal"><b>Goal:</b> when the lexicon lacks a concept (city, brick, gram, second, computer…), learn three ways to coin a content word yourself — compounding, borrowing, derivation — and know they're all used as ordinary content words.</div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>The lexicon is only a few hundred words; I want to say "city" "brick" — I can't work around it every time.</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Three paths: compound (glue existing roots), borrow (import from another language), derive (root + category suffix). Coined words are ordinary content words; attach arguments as usual.</div></div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Three ways to coin</h4>
+<p>① Compound: two (or more) native roots joined, no epenthetic vowel, right-headed. E.g. makvik city = mak(big)+vik(village); faklap brick = fak(make)+lap(stone).<br>
+② Borrowing: import a foreign word directly, exempt from CVC (polysyllabic, foreign sounds). E.g. grama gram, sekunda second, the name Tom.<br>
+③ Derivation: root + category suffix, one cell one meaning. E.g. dis(proximate)+-op(person)→disop this person; kis(question)+-op→kisop who.</p>
+</div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Why you can coin freely</h4>
+<p>Because Inflora's content words carry no pre-loaded type and the lexicon takes no part in parsing: the parser only recognizes the "shape" (compound/borrowed words are just polysyllabic content words) and "how many arguments are attached"; meaning is yours. So coining doesn't affect grammar — a new content word still single-parses.</p>
+</div>
+<div class="ex">
+<div><span class="k">mak le makvik</span>　<span class="t">the city is big (mak big + vik village).</span></div>
+<div><span class="k">fak le mik le faklap</span>　<span class="t">I make bricks (faklap brick).</span></div>
+<div><span class="k">vis le mik le disop</span>　<span class="t">I see this person (disop derivation: dis+op).</span></div>
+<div><span class="k">en Tom le mik</span>　<span class="t">I am Tom (borrowing/proper name, exempt from CVC).</span></div>
+</div>
+<details class="prac"><summary>▸ Exercise 23</summary><p>How do you say "that city is big"? (city=makvik, big=mak)</p><p class="sv">Answer: <span class="ifx">mak le makvik</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 24 · Item lists and mapping: how to use di…do</h2>
+<div class="goal"><b>Goal:</b> use the item list di … do to say "several things are all such-and-such" at once, tell apart per-item (distributive), Cartesian, and broadcast, and know how one-to-one mapping is written.</div>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>"Apples and bananas and oranges are all tasty" — do I have to write bon le … three times? Exhausting.</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>No. Pack the items into di … do, write the predicate once, and the parser applies it to each item for you.</div></div>
+<div class="kcard logic"><span class="tag">Logic primer</span><h4>Item list = per-item application</h4>
+<p>A predicate usually takes a fixed few items. If you give one slot a "string" of items, it's like saying it once for each item and conjoining all the results. It's not new semantics — just expanded into ordinary pa conjunctions.</p>
+</div>
+<div class="kcard gram"><span class="tag">Grammar</span><h4>How to use di … do</h4>
+<p>Per-item (single list): P … di A B C do … ≙ apply P once to each of A, B, C (apples, bananas, oranges all tasty).<br>
+Broadcast: one list + one fixed item = every item holds of that fixed item: kom di le mik le pem do le bam = my friend and I both eat bread.<br>
+Cartesian (multiple lists): two lists are independent, cross-multiplied: {I, friend}×{bread, egg} = all four combinations conjoined.<br>
+No direct nesting: di cannot contain di (errors); to "group", use the set si.<br>
+One-to-one mapping: a list is inherently "per-slot independent", can't zip; for correspondence write the conjunction by hand: pa rap le mik le malus rap le pem le musa.</p>
+</div>
+<div class="ex">
+<div><span class="k">bon di le malus le musa do</span>　<span class="t">apples, bananas are both tasty (per item).</span></div>
+<div><span class="k">kom di le mik le pem do le bam</span>　<span class="t">my friend and I both eat bread (broadcast).</span></div>
+<div><span class="k">kom di le mik le pem do di le bam le ker do</span>　<span class="t">I/friend × bread/egg, all four are eaten (Cartesian).</span></div>
+<div><span class="k">rap le mik di le malus le musa do</span>　<span class="t">I like apples and bananas (object list).</span></div>
+<div><span class="k">lu le mik si ta pa la ta le malus la ta le ton</span>　<span class="t">I ∈ {apple, orange} — for a "set" use si, not di.</span></div>
+<div><span class="k">pa rap le mik le malus rap le pem le musa</span>　<span class="t">I-apple, friend-banana, one-to-one (paired).</span></div>
+<div class="g">expansion: bon di A B do ⇒ (bon A ∧ bon B); two lists ⇒ conjunction of all combinations.</div>
+</div>
+<div class="dlg a-ayan"><div class="av">A</div><div class="bub"><span class="who">Ayan</span>So "apples, bananas, oranges are all tasty", how do you write it formally?</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>bon di le malus le musa le kitrus do. One predicate, one list — clean and neat.</div></div>
+<details class="prac"><summary>▸ Exercise 24</summary><p>Use a list to say "I eat both bread and egg".</p><p class="sv">Answer: <span class="ifx">kom le mik di le bam le ker do</span>.</p></details>
+<hr class="hr">
+
+<h2>Lesson 25 · Wrap-up: a long story and next steps</h2>
+<div class="goal"><b>Goal:</b> blend everything learned into one long story, and know where to practice next.</div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Today all reviewed material. Read this <b>"Tower of Babel"</b> — how a sky-reaching tower got built, and how it fell apart. Watch predication, quantification (sa groups), proposition packing (ko), cause (kak), TAM (kuk), negation (no).</div></div>
+<p class="nar">【Synopsis】Long ago, people gathered in one place, too many to count. They wanted to build together a huge tower reaching the sky. But suddenly, no one could understand anyone's words — the tower could no longer be built, people scattered everywhere, and language grew diverse. Below, the whole story is laid out as one timeline, using the content word ter to string the steps in order; each step uses only grammar you've learned.</p>
+<p class="nar">【Timeline】The whole story is a timeline ordered by sequence. Use the content word <span class="ifx">ter</span> to string several events <b>in turn</b>: <span class="ifx">ter ko F ko G ko H …</span> means F before G, G before H, taking as many propositions as there are <span class="ifx">ko F</span> — it only orders, <b>it is not a tense operator</b>. The whole line is still one sentence; below it's split by content just for clarity.</p>
+<div class="kcard gram"><span class="tag">Timeline</span><h4>The ko clauses joined by ter (together one sentence)</h4>
+<table>
+<thead><tr><th>#</th><th>Inflora</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>①</td><td><span class="ifx">ter ko mul le pop</span></td><td>the people are many</td></tr>
+<tr><td>②</td><td><span class="ifx">ko kam le pop</span></td><td>the people gather</td></tr>
+<tr><td>③</td><td><span class="ifx">ko sif le pop le vok</span></td><td>understand each other's language</td></tr>
+<tr><td>④</td><td><span class="ifx">ko ki vel le pop ko me te pa mak te pa sup te le kel pa tor te kon le pop te lo</span></td><td>want a sky-reaching giant tower, and start building it</td></tr>
+<tr><td>⑤</td><td><span class="ifx">ko ki kuk ko kon sa pop na tor lo</span></td><td>building that tower</td></tr>
+<tr><td>⑥</td><td><span class="ifx">ko mi zus kas ko no sif le pop le vok lo</span></td><td>language abruptly becomes mutually unintelligible</td></tr>
+<tr><td>⑦</td><td><span class="ifx">ko no kon le pop na tor</span></td><td>the tower can no longer be built</td></tr>
+<tr><td>⑧</td><td><span class="ifx">ko gak le pop</span></td><td>people scatter</td></tr>
+<tr><td>⑨</td><td><span class="ifx">ko mul le laf</span></td><td>languages become many</td></tr>
+</tbody></table>
+<p class="sv">From ① to ⑨ is one timeline: many → gather → understand language → want and build the tower → building → language abruptly changes → tower can't be built → scatter → languages diversify.</p>
+</div>
+<p class="small">The whole sentence (copy it as a block into the parser): <span class="k">ter ko mul le pop ko kam le pop ko sif le pop le vok ko ki vel le pop ko me te pa mak te pa sup te le kel pa tor te kon le pop te lo ko ki kuk ko kon sa pop na tor lo ko mi zus kas ko no sif le pop le vok lo ko no kon le pop na tor ko gak le pop ko mul le laf</span></p>
+<p class="small">Notes: <code>ko mi … lo</code> occupies one proposition argument as a whole; <code>kas ko …</code> stays inside the event framework, and <code>ko no kon</code> after <code>lo</code> begins the next stage. Desire and TAM operators carry inner propositions, marked with <code>ko ki … lo</code>. <span class="ifx">ter ko F ko G ko H</span> expands to F before G, G before H. To anchor a concrete time use <span class="ifx">tem</span> (first item time, second event); to loosely say past/future use <span class="ifx">pas ko F</span> / <span class="ifx">fut ko G</span>.</p>
+<div class="dlg a-miko"><div class="av">M</div><div class="bub"><span class="who">Miko</span>Wow, so much stuck together and still readable!</div></div>
+<div class="dlg a-ke"><div class="av">K</div><div class="bub"><span class="who">Ke</span>Because the skeleton is always those few beams. You've now built the main engine of Inflora's grammar: shape, predication, variable quantifiers, propositional connectives, sets, relative clauses, numerals, events, higher order, pragmatics, names, TAM, cause, plurality, arithmetic, modality, types & orders, phonology. Just two lessons remain, filling in "structured/plain-text quotation" (Lesson 26) and "dynamic semantics · donkey sentences" (Lesson 27).</div></div>
+<h3>🎓 Three pillars (one more look)</h3>
+<div class="kcard gram"><span class="tag">Review</span>
+<ul><li><b>Shape = word class</b>: CVC content / CV function, shape tells identity, the parser consults no dictionary.</li>
+<li><b>Contents carry no type</b>: how many arguments a content word takes, and what order, is decided by usage; meaning is yours.</li>
+<li><b>Single parse + unbounded order</b>: each sentence has one structure; order can climb forever — properties, properties of properties, the whole universe.</li></ul>
+<p>Next: read the <em>Vocabulary</em> to pick words, use the <em>Parser</em> to run sentences and see <b>logical analyses and trees</b>; to go deeper, see the <em>Spec</em> on plural logic (§8.2), event semantics (§8.3), modality (§8.4), TAM (§8.5).</p></div>
+<hr class="hr">
+
+<h2>Lesson 26 · Structured and plain-text quotation</h2>
+<div class="goal"><b>Goal:</b> tell apart the two "quotation" channels — <b>structured quotation</b> <span class="ifx">pu … fu</span> (bring in a piece of <b>well-formed Inflora formula</b> as "proposition/content", nestable) and <b>plain-text quotation</b> <span class="ifx">yu D … D</span> (bring in raw <b>text</b> as a "text item", unparsed); and use <span class="ifx">dop</span> for "perspective-shifting" reporting.</div>
+
+<div class="dlg a-ayan"><div class="av">Yan</div><div class="bub"><span class="who">Yan</span>"He said: the cat eats the fish" — how is that different from just <span class="ifx">kom le kat le pis</span>?</div></div>
+<div class="dlg a-ke"><div class="av">Ke</div><div class="bub"><span class="who">Teacher Ke</span>Writing it directly <b>asserts</b> the cat eats the fish; "say + quotes" <b>quotes content</b> — the content itself becomes a thing being talked about. There are two quotation channels, depending on whether you quote a <b>well-formed proposition</b> or <b>raw text</b>.</div></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Structured quotation: <span class="ifx">pu … fu</span></h4>
+<p><span class="ifx">pu F+ fu</span> brings in a piece of <b>well-formed Inflora formula</b> <span class="ifx">F</span> (yielding a "content/proposition" item). Inside a quotation the <b>variables, types and discourse stack are independent</b>; <span class="ifx">fu</span> closes only the <b>nearest</b> <span class="ifx">pu</span>, so it can nest — a quotation may contain another quotation as some predicate's argument, with the inner one writing <span class="ifx">fu</span> explicitly. A <span class="ifx">pu</span> at end of input may omit its <span class="ifx">fu</span>.</p>
+<p><b>Rule</b>: a <b>bare</b> <span class="ifx">pu</span> may not appear inside a quotation (otherwise open/close is ambiguous).</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Plain-text quotation: <span class="ifx">yu D … D</span></h4>
+<p><span class="ifx">yu D raw D</span>: after <span class="ifx">yu</span> write a <b>boundary word</b> <span class="ifx">D</span>, then read up to the <b>next same D</b>; the interior is <b>not parsed at all</b> — it may be a foreign language, an ill-formed sentence, even an unfinished utterance; the result is just a "text item". The boundary word may not appear inside that text.</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Right brackets may be omitted at end of input · <span class="ifx">fo</span> exception</h4>
+<p><span class="ifx">pu…fu</span> / <span class="ifx">mi…lo</span> / <span class="ifx">di…do</span> — at <b>end of input</b>, the right bracket <span class="ifx">fu/lo/do</span> may be omitted and the parser closes automatically; mid-sentence they must be written. (<span class="ifx">fo</span> is the exception: it is an omissible, stackable <b>predicate right-bracket</b>, not one of these open/close pairs.)</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Perspective-shifting report: <span class="ifx">dop</span> (vs <span class="ifx">dik</span>)</h4>
+<p>To report what someone said, use <span class="ifx">dik</span> (<b>no perspective shift</b>): the content is understood in <b>your (the reporter's)</b> frame, and you write <span class="ifx">hil</span> to refer to the speaker. <span class="ifx">dop</span> is the <b>perspective-shifting</b> "say": the first person <span class="ifx">mik</span> in the content is understood as the <b>reported speaker</b> (his "I" = himself). Both are <span class="ifx">S ko F</span>. Other deictics (you / here / come / go…) do not shift by default — just <b>reinterpret</b> them relative to the reported situation; this is a <b>usage convention</b>, it changes neither grammar nor parsing.</p>
+</div>
+
+<div class="ex">
+<div><span class="k">vok pu kom le mik fu</span>　<span class="t">Structured quotation: utter the well-formed formula "<b>kom le mik</b>".</span></div>
+<div><span class="k">vok pu kom le kat som le pis fu</span>　<span class="t">Multi-clause quotation: take "the cat eats, the fish sleeps" as one content.</span></div>
+<div><span class="k">vok yu pu This is English pu</span>　<span class="t">Plain-text quotation: quote " This is English " verbatim (unparsed; may contain a foreign language).</span></div>
+<div><span class="k">dik le hil ko kom le mik le pis</span>　<span class="t">dik (no shift): he said <u>I (you)</u> eat fish.</span></div>
+<div><span class="k">dop le hil ko kom le mik le pis</span>　<span class="t">dop (shift): he said <u>he himself</u> eats fish.</span></div>
+</div>
+
+<details class="prac"><summary>▸ Exercise 26</summary>
+<p>① Quote "the cat is sleeping" as a structured quotation (who says it doesn't matter; use <span class="ifx">vok</span> as the verb). ② Quote any English sentence with a plain-text quotation.</p>
+<p class="sv">Answer: ① <span class="ifx">vok pu som le kat fu</span>; ② <span class="ifx">vok yu pu Hello world pu</span>.</p>
+</details>
+
+<hr class="hr">
+
+<h2>Lesson 27 · Dynamics and unfolding: donkey sentences, dynamic context and operator unfolding</h2>
+<div class="goal"><b>Goal:</b> use a famously hard case — the <b>donkey sentence</b> — to feel two routes: <b>an opaque predicate + the logic-operator unfolding mod</b>, and the <b>dynamic profile <span class="ifx">wi</span></b>; and learn to use "Unfold operators" to unwind opaque operators like <span class="ifx">din</span> and <span class="ifx">mos</span> into their defining formulas (display only — the truth value is unchanged). New words: <span class="ifx">fom</span> farmer, <span class="ifx">tuk</span> beat; donkey is the loan <span class="ifx">asinus</span>, "own" is <span class="ifx">hol</span> (have).</div>
+
+<div class="dlg a-ayan"><div class="av">Yan</div><div class="bub"><span class="who">Yan</span>"Every farmer who owns a donkey beats it" — that's just one sentence, what's so hard?</div></div>
+<div class="dlg a-ke"><div class="av">Ke</div><div class="bub"><span class="who">Teacher Ke</span>The hard part is "<b>it</b>": it must be bound across the quantifier "a donkey" (linguists call this donkey anaphora / unselective binding). In a purely static reading, "it" slips out of the quantifier's scope and becomes an open formula — <b>no truth value</b>. So "it" needs a binding that reaches across the quantifier. Two routes both work.</div></div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Route A: the ordinary predicate <span class="ifx">din</span> (black box) + unfolding mod</h4>
+<p><span class="ifx">din</span> is just an <b>ordinary predicate</b>; <span class="ifx">din ko F</span> applies it to a <span class="ifx">ko</span> proposition term (i.e. <span class="ifx">din(⌜F⌝)</span>) — <b>opaque/black-box</b> by default; what it does with <span class="ifx">F</span> (its dynamic/donkey interpretation) is <b>fixed</b> by <span class="ifx">din</span>'s own predicate semantics, and only opens up into the defining formula under "Unfold operators" (raising an antecedent ∃ to ∀ and binding the pronoun).</p>
+<div class="ex"><div><span class="k">din ko ma ta pe pa fom ta me te pa asinus te hol ta te tuk ta te</span>　<span class="t">Donkey (din): every farmer who owns a donkey beats it. Folded <span class="ifx">din(⌜∀x((fom∧∃y(asinus∧hol))→tuk(x,te))⌝)</span>; unfolded <span class="ifx">∀x∀y((fom(x)∧asinus(y)∧hol(x,y))→tuk(x,y))</span>.</span></div></div>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Route B: the <span class="ifx">wi</span> dynamic profile</h4>
+<p>Write <span class="ifx">wi</span> at the start to switch to the <b>dynamic reading</b>: individuals introduced under a quantifier can be referred back to by a later pronoun and, where needed, are raised to universal force. It applies to the <b>whole discourse</b> (until <span class="ifx">so</span> resets it).</p>
+<div class="ex"><div><span class="k">wi ma ta pe pa fom ta me te pa asinus te hol ta te tuk ta te</span>　<span class="t">Donkey (wi): same meaning. Yields <span class="ifx">∀x∀y((fom(x)∧asinus(y)∧hol(x,y))→tuk(x,y))</span>.</span></div></div>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>How the two routes compare</h4>
+<p><b>Same</b>: for this "closed" donkey sentence the two routes give the <b>identical</b> truth value <span class="ifx">∀x∀y(…→tuk)</span>; they share the same dynamic engine.</p>
+<p><b>Different</b>: <span class="ifx">din</span>'s content lives in a <span class="ifx">ko</span> proposition; its dynamic binding is <b>fixed by the predicate's semantics</b> (black box) and revealed by the unfolding mod; it is closed into <b>a single proposition</b>, so nothing leaks out — the safest; but <span class="ifx">din</span> is now a <b>proposition predicate</b>, no longer producing a countable relation term. <span class="ifx">wi</span> switches the <b>discourse-wide</b> dynamic profile, so a pronoun can reach back across sentences; powerful, but its capture radius is the whole discourse, so watch out for accidental capture of a same-named variable far away; it is not a "fold/unfold", and cannot be used as a term.</p>
+<p class="sv">Rule of thumb: <b>in-sentence donkey → use <span class="ifx">din</span> (foldable/unfoldable, safe); only use <span class="ifx">wi</span> when you must reach across sentences (global, use with care).</b> That is exactly the division "an opaque predicate framework + an optional mod already handles donkey sentences; but for a good <b>global</b> dynamic-semantics extension, use the particle <span class="ifx">wi</span>".</p>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>A few complex variants</h4>
+<div class="ex">
+<div><span class="k">wi ma ta pe ki pa fom ta pa me te pa asinus te hol ta te me ti pa vas ti hol ta ti lo tuk ta te</span>　<span class="t">Two indefinites: a farmer who owns a donkey and a horse beats his donkey ("it" binds to the donkey; the horse stays existential).</span></div>
+<div><span class="k">din ko ma ta pe pa fom ta me te pa asinus te hol ta te no tuk ta te</span>　<span class="t">Negation: no farmer beats the donkey he owns ⇒ <span class="ifx">∀x∀y(…→¬tuk)</span>.</span></div>
+<div><span class="k">din ko me ta pa fom ta me te pa asinus te pa hol ta te tuk ta te</span>　<span class="t">Existential: some (particular) farmer owns a donkey and beats it ⇒ <span class="ifx">∃x(fom(x)∧∃y(asinus(y)∧hol∧tuk))</span>.</span></div>
+</div>
+</div>
+
+<div class="kcard gram"><span class="tag">Grammar</span><h4>Vague quantity <span class="ifx">mos</span> and the "logic-operator unfolding mod"</h4>
+<p><span class="ifx">mos si A si B</span> = "most A are B" (a majority). By default it is <b>opaque</b>; with "Unfold operators" it opens into a cardinal comparison: <span class="ifx">|A∩B| &gt; |A∖B|</span>, i.e. <span class="ifx">∃n∃m∃k( num(A,n) ∧ num(A∩B,m) ∧ subta(n,m,k) ∧ mel(m,k) )</span>. The same mod also unfolds <span class="ifx">din</span>. <b>Unfolding changes display only; the truth value is unchanged.</b> Whereas <span class="ifx">mul</span> (many) / <span class="ifx">lit</span> (few) are genuinely vague, so the mod does not force an exact unfolding on them.</p>
+<div class="ex">
+<div><span class="k">mos si kat si som</span>　<span class="t">Most cats sleep. Folded <span class="ifx">mos({x|kat(x)},{y|som(y)})</span>; unfolds to the majority formula.</span></div>
+<div><span class="k">mul si kat</span>　<span class="t">These cats are many (<span class="ifx">mul</span> is vague, not force-unfolded).</span></div>
+<div><span class="k">lit si kat</span>　<span class="t">These cats are few (<span class="ifx">lit</span> is vague, not force-unfolded).</span></div>
+</div>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Hard case 1: the proportional "most" donkey sentence</h4>
+<p>One notch harder: "<b>Most</b> farmers who own a donkey beat it" — a <span class="ifx">most</span> sentence. Three difficulties stack:</p>
+<ul>
+<li><b>1. A proportional quantifier is not <span class="ifx">∀</span>/<span class="ifx">∃</span></b>: "most" counts a proportion, which first-order <span class="ifx">ma/me</span> cannot express.</li>
+<li><b>2. Still donkey anaphora</b>: "it" still points at the donkey.</li>
+<li><b>3. Pairing ambiguity (duplex)</b>: a farmer may own several donkeys, so "most" is ambiguous between counting "farmers" and counting "farmer×donkey pairs" — this is exactly the pair-proportion problem.</li>
+</ul>
+<p><b>Solution</b>: <span class="ifx">mos</span> is a <b>proportion operator between sets</b> (opaque by default, unfolds to <span class="ifx">|A∩B|&gt;|A∖B|</span>): <span class="ifx">mos si fom si lup</span> = most farmers are slow, <span class="ifx">mos si kat si som</span> = most cats sleep. To write "most <b>farmers beat their donkey</b>", model "farmer-and-his-donkey" as a <b>pair set</b> built with <span class="ifx">si</span> and count it with <span class="ifx">num</span> (<span class="ifx">din</span> itself no longer yields a relation term) — the tools exist, but the pairs must be modelled explicitly; this is a harder tier than the basic donkey sentence (honestly: not a one-line fold).</p>
+<div class="ex">
+<div><span class="k">mos si fom si lup</span>　<span class="t">Most farmers are slow (<span class="ifx">mos({x|fom},{y|lup})</span>; unfolds to the majority formula).</span></div>
+<div><span class="k">mos si kat si som</span>　<span class="t">Most cats sleep.</span></div>
+</div>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Extra: "situation reification" — treating one situation as an individual and counting it</h4>
+<p>The "pair proportion" above actually has a more elegant route that avoids building "ordered pairs". Lesson 8 said <b>an event is just an ordinary individual</b>; likewise <b>one "situation" can be treated as an individual</b>, with participants hung on it by <b>role words</b>: <span class="ifx">dok</span> agent, <span class="ifx">pat</span> patient, <span class="ifx">tel</span> theme, <span class="ifx">kun</span> general role — direction is carried by the <b>role</b>, not by any "tuple order".</p>
+<p>So "a situation of a farmer owning a donkey" is an event individual <span class="ifx">ta</span>, with <span class="ifx">dok ta le fom</span> (its agent is some farmer) and <span class="ifx">pat ta le asinus</span> (its patient is some donkey) attaching the participants. Collect these "situations" into a set and use <span class="ifx">num</span> to count "how many such situations there are":</p>
+<div class="ex">
+<div><span class="k">num si ta ki pa dok ta le mik pat ta le pis lo le be</span>　<span class="t">The number of <b>situations</b> whose agent is me and patient is the fish is exactly 2 ⇒ <code>num({x | dok(x,ι⟨mik⟩) ∧ pat(x,ι⟨pis⟩)}, 2)</code>. (Note: the set body must be wrapped in <span class="ifx">ki…lo</span>, or a trailing <span class="ifx">le be</span> gets swallowed by the last predicate.)</span></div>
+</div>
+<p class="sv"><b>Why it's elegant</b>: counting "farmer×donkey" as <b>situations</b> (not ordered pairs) naturally dodges "product/ordered-pair" — the kinds of type changes that shake the foundations. "Most / usually / pair proportion" then uniformly becomes — let n = number of donkey-owning situations, m = number of "and beat the donkey" situations, and compare with <span class="ifx">num</span>+<span class="ifx">mel</span>: <span class="ifx">mel m (n subta m)</span> ("more beat than didn't"). This is exactly the underlying reading of the proportion tier <span class="ifx">mos</span>. <b>It is an optional reading only; the single type e is unchanged.</b></p>
+<p><b>The full "most" proportion (a construction schema, not a one-line atom):</b> let A = the set of "a farmer owns some donkey" situations, B = the set of "the same farmer also beats that donkey" situations (the two sets matched by the <b>same 〈farmer,donkey〉 pair</b>); then
+<code>most ≙ me n me m ( num(A, n) ∧ num(B, m) ∧ mel m (n subta m) )</code> — i.e. "the number of beating situations &gt; the number of non-beating ones". <b>usually is completely isomorphic</b>, just replacing "farmer beats donkey" with "event X happens": <code>usually ≙ most( {situations: contain X}, {situations: contain X and Y} )</code>. It is called a "schema" because numerator and denominator must be two batches of <b>the same pairs</b> of situations; in practice you must align the pairs explicitly — it is not a one-line folded atom.</p>
+<div class="ex">
+<div><span class="k">me ta pa subta le bo le be ta mel le be ta</span>　<span class="t">Proportion arithmetic (n=6, m=2): "beat 2 &gt; didn't-beat 4?" <b>No</b> ⇒ ∃k(6−2=k ∧ 2&gt;k), not "most".</span></div>
+<div><span class="k">me ta pa subta le bo le gi ta mel le gi ta</span>　<span class="t">Proportion arithmetic (n=6, m=5): "beat 5 &gt; didn't-beat 1?" <b>Yes</b> ⇒ ∃k(6−5=k ∧ 5&gt;k), "most".</span></div>
+</div>
+</div>
+
+<div class="kcard gram"><span class="tag">Advanced</span><h4>Hard case 2: crossed anaphora (the Bach–Peters "pilot" sentence)</h4>
+<p>A famous hard sentence: <i>"The pilot who shot at it hit the missile that chased him."</i> The difficulty is <b>two crossed pronouns</b>: "it" = the <b>missile</b> (introduced only later in the sentence), "him" = the <b>pilot</b> (introduced at the front). Whichever direction you parse, one reference is used before it is introduced, and ordinary scope rules cannot fix it — this is <b>Bach–Peters crossed anaphora</b>.</p>
+<p><b>Solution</b>: a <span class="ifx">din</span> block binds <b>both sides at once</b>; the two crossed roles appear as <b>the same pair of variables in opposite positions</b>, so the "it/him" swap holds automatically. With existing words (cat and dog seeing and beating each other): "the cat that saw the dog beat the dog that saw the cat" — <span class="ifx">vis(cat,dog) ∧ vis(dog,cat)</span> crossed; inside the block <span class="ifx">x,y</span> are bound together, so crossed anaphora has no ordering problem. The <span class="ifx">wi</span> version gives the same truth value.</p>
+<div class="ex">
+<div><span class="k">din ko ma ta ma te pe pa kat ta pa hun te pa vis ta te vis te ta tuk ta te</span>　<span class="t">Crossed anaphora: for every cat and dog that see each other, the cat beats the dog. Folded <span class="ifx">din(⌜…⌝)</span> (black box); unfold to see the definition <span class="ifx">∀x∀y((kat∧hun∧vis∧vis)→tuk)</span>.</span></div>
+<div><span class="k">wi ma ta ma te pe pa kat ta pa hun te pa vis ta te vis te ta tuk ta te</span>　<span class="t">Same sentence via the <span class="ifx">wi</span> dynamic profile: <span class="ifx">∀x∀y((kat(x)∧hun(y)∧vis(x,y)∧vis(y,x))→tuk(x,y))</span>.</span></div>
+</div>
+<p class="sv">Summary: the donkey family (standard → two-indefinite/negation/existential → proportional "most" → crossed anaphora) rises in difficulty; <span class="ifx">din</span> (block-level, foldable/unfoldable, usable as a countable term) covers all in-sentence cases, cross-sentence needs <span class="ifx">wi</span>, and the "most" proportion/pairing tier needs explicit <span class="ifx">mos</span> + pair counting.</p>
+</div>
+
+<details class="prac"><summary>▸ Exercise 27</summary>
+<p>Write "no farmer beats the donkey he owns" with <span class="ifx">din</span>, and state its unfolded quantifier form.</p>
+<p class="sv">Answer: <span class="ifx">din ko ma ta pe pa fom ta me te pa asinus te hol ta te no tuk ta te</span> (unfolds to <span class="ifx">∀x∀y((fom(x)∧asinus(y)∧hol(x,y))→¬tuk(x,y))</span>). Hint: negate only "beat", don't negate "owns a donkey" too.</p>
+</details>
+
+<hr class="hr">
+
+<h2>Appendix · Quick reference</h2>
+<div class="kcard gram"><span class="tag">Quick</span><h4>Plural · definite · ordinal</h4>
+<table>
+<thead><tr><th>Form</th><th>Reading</th><th>What</th></tr></thead>
+<tbody>
+<tr><td><span class="ifx">sa R</span></td><td>a bunch of R (some subset, ∃)</td><td>group term</td></tr>
+<tr><td><span class="ifx">sa N R</span></td><td>a group of <b>exactly</b> N R</td><td>group term</td></tr>
+<tr><td><span class="ifx">sa nu N R</span></td><td>a group of <b>at least</b> N R (no upper bound)</td><td>group term</td></tr>
+<tr><td><span class="ifx">le R</span></td><td>that R (definite)</td><td>individual term</td></tr>
+<tr><td><span class="ifx">le N R</span></td><td>those N R (definite group)</td><td>group term</td></tr>
+<tr><td><span class="ifx">zi N</span></td><td>the N-th (ordinal, order from context)</td><td>individual term</td></tr>
+<tr><td><span class="ifx">zi N R</span></td><td>the N-th R (e.g. the third cat)</td><td>individual term</td></tr>
+</tbody></table>
+<p class="sv">Mnemonic: <b>sa</b> = "an indefinite group", <b>le</b> = "that / those N (definite)", <b>zi</b> = "the Nth (ordered)". A numeral <b>N</b> means "exactly" by default; for "at least" add <b>nu</b>.</p>
+</div>
+<div class="kcard logic"><span class="tag">Quick</span><h4>Sugar at a glance (all expand to core, see Spec §3.5)</h4>
+<table>
+<thead><tr><th>#</th><th>Sugar</th><th>Surface → core / one line</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>discourse·juxtaposition</td><td><span class="ifx">du</span> push / <span class="ifx">da</span> refer; adjacent formulas = successive assertion</td></tr>
+<tr><td>R2</td><td>pragmatics & discourse</td><td>force <span class="ifx">ha/he/ho</span>, degree content words <span class="ifx">zor/fof</span>, domain <span class="ifx">wa</span>, projection <span class="ifx">we</span>; info structure <span class="ifx">ya/ye</span> (R2′)</td></tr>
+<tr><td>R2′</td><td>term markers</td><td><span class="ifx">ya</span> topic / <span class="ifx">ye</span> focus (same ref, truth unchanged)</td></tr>
+<tr><td>R3′</td><td>framework</td><td><span class="ifx">mi</span> … <span class="ifx">lo</span>: bind items/events; clauses default ∧, can pa/po/pe/pi, no, ki…lo; <span class="ifx">mo</span> positional insert, omit → implicit event ∃e</td></tr>
+<tr><td>R4</td><td>parenthetical</td><td><span class="ifx">ke A B</span> truth = B (A not in truth value)</td></tr>
+<tr><td>R5</td><td>stacked relatives</td><td><span class="ifx">le/si R F_tu₁ F_tu₂…</span> = conjunctive restriction (tu = center variable); optional <span class="ifx">fo</span> (predicate right-bracket)</td></tr>
+<tr><td>R6</td><td>subject fronting</td><td>use <span class="ifx">mi SUBJ Pred-clause lo</span> (e.g. <span class="ifx">mi le kat kom le pis lo</span>)</td></tr>
+<tr><td>R7</td><td>set noun</td><td><span class="ifx">si R</span> = {x|R(x)} (bare predicate as term, like <span class="ifx">le R</span>; general abstraction <span class="ifx">si V F</span> must write V)</td></tr>
+<tr><td>R8</td><td>quantity</td><td><span class="ifx">N V F</span> / <span class="ifx">N si V F</span> = exactly N; <span class="ifx">nu N V F</span> = ≥N</td></tr>
+<tr><td>R9</td><td>connectives</td><td><span class="ifx">pa/po/pe/pi</span> binary, nest for more terms</td></tr>
+<tr><td>R10</td><td>distribution</td><td><span class="ifx">de V T F</span> ≙ <span class="ifx">ma V pe lu V T F</span></td></tr>
+<tr><td>R11</td><td>item list</td><td><span class="ifx">di A B do</span> per-item application; multi-list = Cartesian; holding propositions·after a one-place operator distributes</td></tr>
+<tr><td>R12</td><td>group·definite</td><td><span class="ifx">sa R</span> / <span class="ifx">sa N R</span> / <span class="ifx">sa nu N R</span> / <span class="ifx">sa R F_tu</span>; <span class="ifx">le R</span> / <span class="ifx">le Num R</span></td></tr>
+<tr><td>R13</td><td>predicate layer</td><td>arity = #T; bare variable = propositional atom; apply with <span class="ifx">lu T V</span>; free variable = open formula</td></tr>
+<tr><td>R14</td><td>numeral literals</td><td><span class="ifx">za</span> negative · <span class="ifx">ze</span> decimal · <span class="ifx">yo</span> scientific · <span class="ifx">zo</span> fraction · <span class="ifx">zu</span> base</td></tr>
+<tr><td>R15</td><td>auto-propositionalize</td><td><span class="ifx">ka F G</span> ≙ <span class="ifx">ka ko F ko G</span></td></tr>
+<tr><td>R16</td><td>framework distribution</td><td><span class="ifx">O ko di F₁…Fₙ do</span> ≙ <span class="ifx">O(F₁)∧…∧O(Fₙ)</span> (O = pas/nun/fut/kuk/fek/sit/nes/pos …)</td></tr>
+</tbody></table>
+</div>
+<div class="kcard gram"><span class="tag">Quick</span><h4>Function words · semantic domains at a glance (as in Spec §4 / Vocabulary 1)</h4>
+<table><thead><tr><th>Domain</th><th>Words</th></tr></thead><tbody>
+<tr><td>Variables · terms</td><td><span class="ifx">ta te ti to tu mo</span></td></tr>
+<tr><td>Quantification</td><td><span class="ifx">ma me mu</span></td></tr>
+<tr><td>Logical connectives · negation</td><td><span class="ifx">pa po pe pi no ni</span></td></tr>
+<tr><td>Proposition · truth</td><td><span class="ifx">ko ka fi fa</span></td></tr>
+<tr><td>Concept · naming · definiteness</td><td><span class="ifx">na ne le</span></td></tr>
+<tr><td>Set · relation</td><td><span class="ifx">si la li lu su se</span></td></tr>
+<tr><td>Structure · annotation · delimiting · quotation</td><td><span class="ifx">ki lo di·do mi ke we fo ku pu fu yu</span></td></tr>
+<tr><td>Order / universe</td><td><span class="ifx">fe</span></td></tr>
+<tr><td>Pragmatics · force & information structure</td><td><span class="ifx">ha he ho · ya ye</span></td></tr>
+<tr><td>Discourse · context</td><td><span class="ifx">du da so wa</span></td></tr>
+<tr><td>Plural · distribution</td><td><span class="ifx">de sa nu</span></td></tr>
+<tr><td>Numeral markers</td><td><span class="ifx">zi za ze yo zo zu</span></td></tr>
+</tbody></table>
+<p class="sv">Remember: <b>wa</b> is the discourse layer (domain declaration), <b>we</b> is the structure layer (parenthetical projection); neither is a pragmatic axis. Pragmatics is only <b>force ha/he/ho</b> and <b>information structure ya/ye</b>.</p>
+</div>
+<p class="center big">🐾 Congratulations — you've gone from "zero" to "can read, write and parse". Class dismissed!</p>
+<hr class="hr">
+<p class="center sv">— The Inflora Course of Logic Valley · v0.7.8 · all 27 lessons · complete —<br>Companion works: <em>Inflora Spec v0.3.8</em>, <em>Inflora Vocabulary v0.3.7</em>, <em>Inflora Parser v0.7.8</em>.</p>
+</div></body></html>

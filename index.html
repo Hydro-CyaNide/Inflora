@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inflora — an unbounded-order logical language</title>
+<style>
+  :root{ --green:#2f855a; --ink:#243b53; --sub:#5b6470; --line:#e2e8f0; --bg:#f7f9fb; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+        color:var(--ink); background:var(--bg); line-height:1.6; }
+  header{ background:linear-gradient(135deg,#2f855a,#276749); color:#fff; padding:56px 24px 44px; }
+  .wrap{ max-width:960px; margin:0 auto; }
+  header h1{ margin:0 0 .2em; font-size:2.1rem; letter-spacing:.5px; }
+  header p{ margin:.2em 0; opacity:.92; max-width:640px; }
+  main{ max-width:960px; margin:0 auto; padding:32px 24px 64px; }
+  h2{ font-size:1.05rem; text-transform:uppercase; letter-spacing:.08em; color:var(--sub);
+      border-bottom:1px solid var(--line); padding-bottom:.4em; margin:2.2em 0 1em; }
+  h2:first-of-type{ margin-top:0; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+  a.card{ display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--line);
+          border-radius:10px; padding:16px 18px; transition:.15s ease; }
+  a.card:hover{ border-color:var(--green); box-shadow:0 6px 18px rgba(47,133,90,.12); transform:translateY(-2px); }
+  a.card .t{ font-weight:700; color:var(--ink); }
+  a.card .d{ font-size:.86rem; color:var(--sub); margin-top:.25em; }
+  a.card .ext{ font-size:.72rem; color:var(--green); font-weight:700; letter-spacing:.05em; margin-top:.5em; display:inline-block; }
+  a.card.parser{ border-color:#c6f6d5; background:#f0fff4; }
+  a.card.parser .ext{ color:#276749; }
+  footer{ max-width:960px; margin:0 auto; padding:0 24px 48px; color:var(--sub); font-size:.82rem; }
+  code{ background:#edf2f7; padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  .etyl{ font-size:.82rem; letter-spacing:.2px; opacity:.9; margin:.15em 0 .75em; max-width:640px; }
+  .etyl .e{ background:rgba(255,255,255,.18); padding:.03em .34em; border-radius:4px; font-weight:600; }
+  .etyl .cn{ font-weight:700; margin-right:.6em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Inflora</h1>
+    <p class="etyl"><span class="cn">中文名「茵花语」</span>词源 · <span class="e">inf</span>(inite order) + <span class="e">lo</span>(gic) + <span class="e">la</span>(nguage)</p>
+    <p>An unbounded-order (ω-order) logical language — a formal logic you can speak, where every sentence parses to a formula and a bundled parser checks it on the spot.</p>
+    <p style="font-size:.9rem;opacity:.8;">A compact conlang, with documents in English and Chinese, plus a runnable JavaScript parser.</p>
+  </div>
+</header>
+
+<main>
+  <h2>English</h2>
+  <div class="grid">
+    <a class="card" href="Inflora_Glossary_v0.3.8_en.html"><span class="t">Glossary</span><span class="d">The single source of terminology (v0.3.8).</span><span class="ext">HTML</span></a>
+    <a class="card" href="Inflora_Spec_v0.3.8_en.html"><span class="t">Specification</span><span class="d">Full grammar, type system, semantics (v0.3.8).</span><span class="ext">HTML</span></a>
+    <a class="card" href="Inflora_Vocabulary_v0.3.7_en.html"><span class="t">Vocabulary</span><span class="d">Function words, numerals, native roots (v0.3.7).</span><span class="ext">HTML</span></a>
+    <a class="card" href="Inflora_Course_v0.7.8_en.html"><span class="t">Course</span><span class="d">27 lessons, from zero to parsing (v0.7.8).</span><span class="ext">HTML</span></a>
+    <a class="card parser" href="inflora_parser_v0.7.8_en.html"><span class="t">Parser ▸ Interactive</span><span class="d">Type a sentence, see tokens, AST and logical form (English UI &amp; messages).</span><span class="ext">RUN IN BROWSER</span></a>
+  </div>
+
+  <h2>中文 · Chinese</h2>
+  <div class="grid">
+    <a class="card" href="Inflora_设定_v0.3.8.html"><span class="t">设定 · Specification</span><span class="d">完整语法、类型系统与语义（v0.3.8）。</span><span class="ext">HTML</span></a>
+    <a class="card" href="Inflora_词表_v0.3.7.html"><span class="t">词表 · Vocabulary</span><span class="d">功能词、数字、本土词根（v0.3.7）。</span><span class="ext">HTML</span></a>
+    <a class="card" href="Inflora_课程_v0.7.8.html"><span class="t">课程 · Course</span><span class="d">27 课，从零到解析（v0.7.8）。</span><span class="ext">HTML</span></a>
+    <a class="card parser" href="inflora_parser_v0.7.8.html"><span class="t">解析器 ▸ 交互</span><span class="d">输入句子，查看词元、AST 与逻辑解析式（中文界面）。</span><span class="ext">浏览器运行</span></a>
+  </div>
+
+  <h2>Source</h2>
+  <div class="grid">
+    <a class="card" href="inflora_parser_v0.7.8.js"><span class="t">Parser engine · JS</span><span class="d">Standalone module (Chinese messages). API: parse / logic / tokenize / format.</span><span class="ext">JS</span></a>
+    <a class="card" href="inflora_parser_v0.7.8_en.js"><span class="t">Parser engine · JS (English)</span><span class="d">Same engine, English diagnostics &amp; labels.</span><span class="ext">JS</span></a>
+  </div>
+</main>
+
+<footer>
+  Inflora v0.3.8 · unbounded order (ω-order) · single parse · contents carry no type · shape = word class.
+</footer>
+</body>
+</html>
